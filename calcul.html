@@ -80,6 +80,9 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 .n.big { grid-column: 1 / -1; background: var(--navy); }
 .n.big b { color: #fff; font-size: 40px; }
 .n.big span { color: #c4d1ea; }
+.n.rdvcost { grid-column: 1 / -1; background: var(--sky); }
+.n.rdvcost b { color: var(--navy); font-size: 40px; }
+.n.rdvcost span { color: var(--ink); }
 .bars { margin-top: 14px; display: grid; gap: 10px; }
 .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 12px; font-size: 15px; }
 .bar .track { height: 26px; background: var(--sky); border-radius: 8px; overflow: hidden; }
@@ -217,6 +220,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
         <div class="n"><b id="clients">–</b><span id="clientsSay">nouveaux clients</span></div>
         <div class="n"><b id="gain">–</b><span>profit de ces clients</span></div>
         <div class="n"><b id="cost">–</b><span>coût d'Agendo</span></div>
+        <div class="n rdvcost"><b id="perRdv">–</b><span id="perRdvSay">par rendez-vous booké</span></div>
         <div class="n big"><b id="net">–</b><span id="netSay">–</span></div>
       </div>
       <div class="bars" aria-hidden="true">
@@ -276,6 +280,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     var net = gain - cost;
 
     $("rdv").textContent = fmt.format(rdv);
+    // Prix d'un rendez-vous booké avec Agendo : coût total ÷ nombre de rendez-vous.
+    var perRdv = rdv ? cost / rdv : 0;
+    $("perRdv").textContent = rdv ? "≈ " + eur(perRdv) : "–";
+    $("perRdvSay").textContent = rdv
+      ? "par rendez-vous booké avec un dirigeant (" + eur(cost) + " ÷ " + fmt.format(rdv) + " rendez-vous)" + (profit > 0 ? ". Un seul client signé vous rapporte " + eur(profit) + "." : ".")
+      : "par rendez-vous booké";
     $("clients").textContent = fmt.format(clients);
     $("clientsSay").textContent = "nouveaux clients signés en " + s.months + " mois";
     $("gain").textContent = eur(gain);
