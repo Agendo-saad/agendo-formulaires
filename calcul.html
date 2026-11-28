@@ -132,6 +132,37 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
   <div class="grid">
     <section class="card" aria-label="Vos choix">
       <div class="q">
+        <label for="price">Combien vous chargez par client ?</label>
+        <div class="money"><input id="price" type="text" inputmode="numeric" value="3 000"><span>€</span></div>
+      </div>
+
+      <div class="q">
+        <div class="label" id="payLabel">Comment vos clients paient ?</div>
+        <div class="chips" data-group="pay" role="group" aria-labelledby="payLabel">
+          <button class="chip" type="button" data-v="unique">Paiement unique</button>
+          <button class="chip" type="button" data-v="versements">En plusieurs versements</button>
+          <button class="chip" type="button" data-v="mensuel">Chaque mois</button>
+        </div>
+        <div class="say" id="paySay"></div>
+        <div id="stayBox" class="hide stay">
+          <label for="stay">Vos clients restent combien de mois en moyenne ?</label>
+          <div class="money small"><input id="stay" type="text" inputmode="numeric" value="6"><span>mois</span></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="margin">Quelle marge vous gardez ?</label>
+        <p class="help">Ce qu'il vous reste une fois vos coûts payés.</p>
+        <div class="money small"><input id="margin" type="text" inputmode="numeric" value="50"><span>%</span></div>
+      </div>
+
+      <div class="q">
+        <label for="close">Sur 10 rendez-vous, combien vous en closez ?</label>
+        <div class="range"><input id="close" type="range" min="0.5" max="8" step="0.5" value="2"><output id="closeOut" for="close">2</output></div>
+        <div class="say" id="closeSay"></div>
+      </div>
+
+      <div class="q">
         <div class="label" id="monthsLabel">Si vous travaillez avec nous pendant…</div>
         <div class="chips" data-group="months" role="group" aria-labelledby="monthsLabel">
           <button class="chip" type="button" data-v="1">1 mois</button>
@@ -158,12 +189,16 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       <div class="nums">
         <div class="n big"><b id="perRdv">–</b><span>par rendez-vous booké avec un dirigeant</span></div>
         <div class="n" style="grid-column: 1 / -1"><b id="rdv">–</b><span id="rdvSay">rendez-vous estimés</span></div>
+        <div class="n" style="grid-column: 1 / -1"><b id="perClient">–</b><span id="perClientSay">pour signer 1 client</span></div>
+        <div class="n rdvcost"><b id="profit">–</b><span id="profitSay">vous rapporte 1 client signé</span></div>
       </div>
       <details class="how">
         <summary>Comment on calcule</summary>
         <ul>
           <li>Prix d'un rendez-vous = prix d'Agendo sur la période ÷ nombre total de rendez-vous sur la même période.</li>
           <li id="howRdv"></li>
+          <li>Ce que rapporte 1 client = prix × marge (× nombre de mois si vos clients paient chaque mois).</li>
+          <li>Prix pour signer 1 client = prix d'un rendez-vous × nombre de rendez-vous qu'il vous faut pour signer.</li>
           <li>Ce sont des estimations, pas une garantie : les résultats dépendent de votre cible et de votre offre.</li>
         </ul>
         <label class="price">Prix Agendo par mois : <input id="agendo" type="text" inputmode="numeric" value="249"> €</label>
@@ -181,7 +216,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     normal:  { m: [2, 4, 5], say: "2 le 1er mois, 4 le 2e, puis 5 par mois." },
     top:     { m: [3, 5, 7], say: "3 le 1er mois, 5 le 2e, puis 7 par mois." }
   };
-  var state = { months: 6, scene: "prudent", agendo: 249 };
+  var state = { price: 3000, pay: "unique", stay: 6, margin: 50, close: 2, months: 6, scene: "prudent", agendo: 249 };
   var fmt = new Intl.NumberFormat("fr-FR");
   var eur = function (v) { return fmt.format(Math.round(v)) + " €"; };
   var num = function (s) { var v = parseFloat(String(s).replace(/\s/g, "").replace(",", ".").replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
@@ -196,6 +231,18 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     $("rdvSay").textContent = s.months === 1
       ? "rendez-vous estimés le 1er mois"
       : "rendez-vous estimés au total, du 1er au " + s.months + "e mois (pas par mois)";
+    var recurring = s.pay === "mensuel";
+    var profit = s.price * Math.min(s.margin, 100) / 100 * (recurring ? Math.max(s.stay, 1) : 1);
+    var perRdv = rdv ? cost / rdv : 0;
+    var rdvPerClient = s.close > 0 ? 10 / s.close : 0;
+    $("stayBox").classList.toggle("hide", !recurring);
+    $("paySay").textContent = recurring ? "Le prix indiqué est par mois." : s.pay === "versements" ? "Indiquez le prix total." : "";
+    $("closeOut").textContent = fmt.format(s.close);
+    $("closeSay").textContent = fmt.format(s.close) + " client" + (s.close > 1 ? "s" : "") + " sur 10 rendez-vous (" + fmt.format(s.close * 10) + " %)";
+    $("perClient").textContent = perRdv && rdvPerClient ? "≈ " + eur(perRdv * rdvPerClient) : "–";
+    $("perClientSay").textContent = "pour signer 1 client (il vous faut environ " + fmt.format(Math.round(rdvPerClient * 10) / 10) + " rendez-vous pour en signer 1)";
+    $("profit").textContent = profit > 0 ? eur(profit) : "–";
+    $("profitSay").textContent = "vous rapporte 1 client signé" + (recurring ? " (sur " + fmt.format(s.stay) + " mois)" : "") + (profit > 0 && perRdv && rdvPerClient ? ", soit " + fmt.format(Math.round(profit / (perRdv * rdvPerClient) * 10) / 10) + " fois ce qu'il vous a coûté" : "");
     $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say;
     document.querySelectorAll("[data-group]").forEach(function (g) {
       var key = g.getAttribute("data-group");
@@ -215,6 +262,11 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       render();
     });
   });
+  ["price", "stay", "margin"].forEach(function (k) {
+    $(k).addEventListener("input", function () { state[k] = num(this.value); render(); });
+    $(k).addEventListener("blur", function () { this.value = fmt.format(state[k]); });
+  });
+  $("close").addEventListener("input", function () { state.close = num(this.value); render(); });
   $("agendo").addEventListener("input", function () { state.agendo = num(this.value) || 249; render(); });
   $("agendo").addEventListener("blur", function () { this.value = fmt.format(state.agendo); });
   render();
