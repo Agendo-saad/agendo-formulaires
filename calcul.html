@@ -78,6 +78,9 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 .n.rdvcost { grid-column: 1 / -1; background: var(--sky); }
 .n.rdvcost b { color: var(--navy); font-size: 40px; }
 .n.rdvcost span { color: var(--ink); }
+.steps3 { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.steps3 li { font-size: 17px; }
+.steps3 li b { display: inline; font: 800 20px var(--display); color: var(--navy); }
 .bars { margin-top: 14px; display: grid; gap: 10px; }
 .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 12px; font-size: 15px; }
 .bar .track { height: 26px; background: var(--sky); border-radius: 8px; overflow: hidden; }
@@ -189,8 +192,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     <section class="answer" aria-live="polite" aria-label="Résultat">
       <div class="nums">
         <div class="n big"><b id="perRdv">–</b><span>vous coûte 1 appel booké avec un dirigeant</span></div>
-        <div class="n rdvcost"><b id="perMonth">–</b><span id="perMonthSay">gagnés par mois en moyenne</span></div>
-        <div class="n" style="grid-column: 1 / -1"><b id="rdv">–</b><span id="rdvSay">rendez-vous estimés</span></div>
+        <div class="n rdvcost"><b id="gainTotal">–</b><span id="gainSay">gagnés</span>
+          <ol class="steps3">
+            <li><b id="s1">–</b> <span id="s1Say">rendez-vous</span></li>
+            <li><b id="s2">–</b> <span id="s2Say">clients signés</span></li>
+            <li><b id="s3">–</b> <span>par client</span></li>
+          </ol>
+        </div>
       </div>
       <details class="how">
         <summary>Comment on calcule</summary>
@@ -198,7 +206,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
           <li>Prix d'un rendez-vous = prix d'Agendo sur la période ÷ nombre total de rendez-vous sur la même période.</li>
           <li id="howRdv"></li>
           <li>Ce que rapporte 1 client = prix × marge (× nombre de mois si vos clients paient chaque mois).</li>
-          <li>Profit par mois = rendez-vous par mois en moyenne × votre taux de closing × ce que rapporte 1 client.</li>
+          <li>Argent gagné = clients signés (rendez-vous × votre taux de closing, arrondi) × ce que rapporte 1 client.</li>
           <li>Ce sont des estimations, pas une garantie : les résultats dépendent de votre cible et de votre offre.</li>
         </ul>
         <label class="price">Prix Agendo par mois : <input id="agendo" type="text" inputmode="numeric" value="249"> €</label>
@@ -227,10 +235,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     for (var i = 1; i <= s.months; i++) rdv += m[Math.min(i - 1, m.length - 1)];
     var cost = s.months * s.agendo;
     $("perRdv").textContent = rdv ? "≈ " + eur(cost / rdv) : "–";
-    $("rdv").textContent = fmt.format(rdv);
-    $("rdvSay").textContent = s.months === 1
-      ? "rendez-vous estimés le 1er mois"
-      : "rendez-vous estimés au total, du 1er au " + s.months + "e mois (pas par mois)";
     var recurring = s.pay === "mensuel";
     var profit = s.price * Math.min(s.margin, 100) / 100 * (recurring ? Math.max(s.stay, 1) : 1);
     var perRdv = rdv ? cost / rdv : 0;
@@ -239,14 +243,16 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     $("closeOut").textContent = fmt.format(s.close);
     $("closeSay").textContent = fmt.format(s.close) + " client" + (s.close > 1 ? "s" : "") + " sur 10 rendez-vous (" + fmt.format(s.close * 10) + " %)";
     $("profitOut").textContent = profit > 0 ? eur(profit) + (recurring ? " (sur " + fmt.format(s.stay) + " mois)" : "") : "–";
-    // Profit moyen par mois = rendez-vous par mois × taux de closing × profit d'un client.
-    var perMonth = rdv / s.months * s.close / 10 * profit;
-    $("perMonth").textContent = perMonth > 0 ? "≈ " + eur(perMonth) : "–";
-    var cpm = rdv / s.months * s.close / 10; // clients signés par mois
-    var rythme = cpm <= 0 ? "" : cpm < 0.95
-      ? "environ 1 client tous les " + fmt.format(Math.round(1 / cpm * 10) / 10) + " mois"
-      : "environ " + fmt.format(Math.round(cpm * 10) / 10) + " client" + (cpm >= 1.5 ? "s" : "") + " par mois";
-    $("perMonthSay").textContent = "gagnés par mois en moyenne. Avec ≈ " + fmt.format(Math.round(rdv / s.months * 10) / 10) + " rendez-vous par mois et " + fmt.format(s.close) + " signés sur 10, vous signez " + rythme + ", et chaque client vous rapporte " + eur(profit) + ".";
+    // Sur la période choisie : rendez-vous → clients signés → argent gagné (nombres ronds, faciles à lire).
+    var clients = Math.round(rdv * s.close / 10);
+    $("gainTotal").textContent = clients > 0 && profit > 0 ? "≈ " + eur(clients * profit) : "–";
+    $("gainSay").textContent = "gagnés en " + s.months + " mois";
+    $("s1").textContent = fmt.format(rdv);
+    $("s1Say").textContent = "rendez-vous au total, du 1er au " + s.months + "e mois";
+    $("s2").textContent = "≈ " + fmt.format(clients);
+    $("s2Say").textContent = "client" + (clients > 1 ? "s" : "") + " signé" + (clients > 1 ? "s" : "") + " (vous en signez " + fmt.format(s.close) + " sur 10)";
+    $("s3").textContent = eur(profit);
+    $("s3").nextElementSibling.textContent = "gagnés par client" + (recurring ? " (sur " + fmt.format(s.stay) + " mois)" : "");
     $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say;
     document.querySelectorAll("[data-group]").forEach(function (g) {
       var key = g.getAttribute("data-group");
