@@ -68,11 +68,6 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 
 /* Résultat */
 .answer { position: sticky; top: 18px; }
-.verdict { border-radius: var(--r); padding: 26px 24px; color: #fff; background: var(--good); }
-.verdict.mid { background: var(--mid); }
-.verdict.bad { background: var(--bad); }
-.verdict .tag { font: 600 14px var(--body); letter-spacing: .6px; text-transform: uppercase; opacity: .9; }
-.verdict h2 { font: 800 clamp(26px, 3.2vw, 36px)/1.15 var(--display); margin: 6px 0 0; text-wrap: balance; }
 .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: 14px; }
 .n { background: var(--card); padding: 16px 18px; min-width: 0; }
 .n b { display: block; font: 800 30px/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -169,16 +164,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       </div>
 
       <div class="q">
-        <div class="label" id="delayLabel">Entre le premier appel et la signature ?</div>
-        <div class="chips" data-group="delay" role="group" aria-labelledby="delayLabel">
-          <button class="chip" type="button" data-v="0">Moins d'une semaine</button>
-          <button class="chip" type="button" data-v="1">1 à 4 semaines</button>
-          <button class="chip" type="button" data-v="2">1 à 3 mois</button>
-          <button class="chip" type="button" data-v="3">Plus de 3 mois</button>
-        </div>
-      </div>
-
-      <div class="q">
         <div class="label" id="monthsLabel">Si vous travaillez avec nous pendant…</div>
         <div class="chips" data-group="months" role="group" aria-labelledby="monthsLabel">
           <button class="chip" type="button" data-v="1">1 mois</button>
@@ -203,11 +188,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     </section>
 
     <section class="answer" aria-live="polite" aria-label="Résultat">
-      <div class="verdict" id="verdict">
-        <div class="tag" id="vTag">–</div>
-        <h2 id="vText">–</h2>
-      </div>
-
       <div class="scale" aria-hidden="true">
         <h3>Profit par client</h3>
         <div class="marker"><b id="mark"></b></div>
@@ -232,7 +212,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
         <ul>
           <li>Profit par client = prix × marge (× nombre de mois si vos clients paient chaque mois).</li>
           <li id="howRdv"></li>
-          <li>Un rendez-vous devient client après votre délai de signature : ceux qui signeraient après la période ne sont pas comptés.</li>
           <li>Nouveaux clients arrondis vers le bas.</li>
           <li>Ce sont des estimations, pas une garantie : les résultats dépendent de votre cible et de votre offre.</li>
         </ul>
@@ -252,8 +231,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     normal:  { m: [2, 4, 5], say: "2 le 1er mois, 4 le 2e, puis 5 par mois." },
     top:     { m: [3, 5, 7], say: "3 le 1er mois, 5 le 2e, puis 7 par mois." }
   };
-  var DELAY_SAY = ["moins d'une semaine", "1 à 4 semaines", "1 à 3 mois", "plus de 3 mois"];
-  var state = { price: 3000, pay: "unique", stay: 6, margin: 50, close: 2, delay: 1, months: 6, scene: "prudent", agendo: 249 };
+  var state = { price: 3000, pay: "unique", stay: 6, margin: 50, close: 2, delay: 0, months: 6, scene: "prudent", agendo: 249 };
   var fmt = new Intl.NumberFormat("fr-FR");
   var eur = function (v) { return fmt.format(Math.round(v)) + " €"; };
   var num = function (s) { var v = parseFloat(String(s).replace(/\s/g, "").replace(",", ".").replace(/[^\d.]/g, "")); return isNaN(v) ? 0 : v; };
@@ -293,28 +271,8 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     $("net").textContent = (net >= 0 ? "+" : "−") + eur(Math.abs(net));
     $("netSay").textContent = net >= 0
       ? "gagnés en " + s.months + " mois" + (cost > 0 ? ", soit " + fmt.format(Math.round(gain / cost * 10) / 10) + " € pour 1 € investi" : "")
-      : "sur " + s.months + " mois avec ces estimations" + (s.delay >= 2 && s.months < 6 ? " (signature longue : regardez sur 6 mois)" : "");
+      : "sur " + s.months + " mois avec ces estimations";
 
-    var v = $("verdict"), tag, text;
-    v.classList.remove("mid", "bad");
-    if (profit <= 0) {
-      tag = "À compléter"; v.classList.add("mid");
-      text = "Indiquez votre prix et votre marge.";
-    } else if (profit < LOW) {
-      tag = "Pas adapté pour l'instant"; v.classList.add("bad");
-      text = "Un client vous rapporte " + eur(profit) + " de profit. En dessous de 1 150 €, ce n'est pas assez rentable pour vous.";
-    } else if (profit < HIGH) {
-      var ok = recurring || s.close >= GOOD_CLOSE;
-      tag = ok ? "Ça peut passer" : "Risqué"; v.classList.add("mid");
-      text = ok
-        ? "Un client vous rapporte " + eur(profit) + ". C'est juste, mais " + (recurring ? "vos clients paient chaque mois" : "vous closez bien") + " : ça peut marcher."
-        : "Un client vous rapporte " + eur(profit) + ". Ça passe seulement si vous closez bien (3 sur 10 ou plus) ou si vos clients paient chaque mois.";
-    } else {
-      tag = "Client idéal";
-      text = "Un client vous rapporte " + eur(profit) + " : un seul client paie déjà " + fmt.format(Math.floor(profit / s.agendo)) + " mois d'Agendo.";
-    }
-    $("vTag").textContent = tag;
-    $("vText").textContent = text;
     $("mark").style.left = Math.min(99, Math.max(1, profit / 5400 * 100)) + "%";
 
     var max = Math.max(gain, cost, 1);
@@ -326,7 +284,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     $("closeOut").textContent = fmt.format(s.close);
     $("closeSay").textContent = fmt.format(s.close) + " client" + (s.close > 1 ? "s" : "") + " sur 10 rendez-vous (" + fmt.format(s.close * 10) + " %)";
     $("sceneSay").textContent = "Sur " + s.months + " mois, ça fait " + fmt.format(rdv) + " rendez-vous au total.";
-    $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say + " Délai de signature : " + DELAY_SAY[s.delay] + ".";
+    $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say;
 
     document.querySelectorAll("[data-group]").forEach(function (g) {
       var key = g.getAttribute("data-group");
