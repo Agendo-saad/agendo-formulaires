@@ -189,7 +189,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     <section class="answer" aria-live="polite" aria-label="Résultat">
       <div class="nums">
         <div class="n big"><b id="perRdv">–</b><span>vous coûte 1 appel booké avec un dirigeant</span></div>
-        <div class="n rdvcost"><b id="perMonth">–</b><span id="perMonthSay">de profit par mois</span></div>
+        <div class="n rdvcost"><b id="perMonth">–</b><span id="perMonthSay">gagnés par mois en moyenne</span></div>
         <div class="n" style="grid-column: 1 / -1"><b id="rdv">–</b><span id="rdvSay">rendez-vous estimés</span></div>
       </div>
       <details class="how">
@@ -242,7 +242,11 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     // Profit moyen par mois = rendez-vous par mois × taux de closing × profit d'un client.
     var perMonth = rdv / s.months * s.close / 10 * profit;
     $("perMonth").textContent = perMonth > 0 ? "≈ " + eur(perMonth) : "–";
-    $("perMonthSay").textContent = "de profit en plus par mois en moyenne, grâce aux clients signés (≈ " + fmt.format(Math.round(rdv / s.months * 10) / 10) + " rendez-vous par mois, " + fmt.format(s.close) + " sur 10 signés)";
+    var cpm = rdv / s.months * s.close / 10; // clients signés par mois
+    var rythme = cpm <= 0 ? "" : cpm < 0.95
+      ? "environ 1 client tous les " + fmt.format(Math.round(1 / cpm * 10) / 10) + " mois"
+      : "environ " + fmt.format(Math.round(cpm * 10) / 10) + " client" + (cpm >= 1.5 ? "s" : "") + " par mois";
+    $("perMonthSay").textContent = "gagnés par mois en moyenne. Avec ≈ " + fmt.format(Math.round(rdv / s.months * 10) / 10) + " rendez-vous par mois et " + fmt.format(s.close) + " signés sur 10, vous signez " + rythme + ", et chaque client vous rapporte " + eur(profit) + ".";
     $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say;
     document.querySelectorAll("[data-group]").forEach(function (g) {
       var key = g.getAttribute("data-group");
