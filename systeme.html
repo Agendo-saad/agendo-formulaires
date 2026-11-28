@@ -109,6 +109,7 @@ section { margin-bottom: 56px; }
 .g { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
 .g b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin-bottom: 6px; }
 .g span { font-size: 15px; color: var(--muted); }
+.gets .g:last-child { grid-column: span 2; } /* 7 cartes : la dernière remplit la ligne */
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 
 footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
@@ -125,6 +126,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
   .step::after, .flow { display: none !important; }
   .example { padding: 24px 18px; }
   .months, .gets { grid-template-columns: minmax(0, 1fr); }
+  .gets .g:last-child { grid-column: auto; }
   .m .bar { height: 50px; }
   .ab div { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
@@ -218,7 +220,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       <div class="g"><b>Messages et relances</b><span>Écrits avec votre ton, envoyés pour vous</span></div>
       <div class="g"><b>Chaque réponse traitée</b><span>Lue et suivie : aucune réponse n’est oubliée</span></div>
       <div class="g"><b>8 posts LinkedIn</b><span>Écrits pour vous à partir de vos idées</span></div>
-      <div class="g"><b>Un profil plus convaincant</b><span>Des textes proposés pour votre profil LinkedIn</span></div>
       <div class="g"><b>Un rapport chaque mois</b><span>Vos chiffres, les tests faits, ce qu'on change le mois suivant</span></div>
       <div class="g"><b>Un suivi chaque semaine</b><span>On vérifie que tout avance et on corrige si besoin</span></div>
     </div>
