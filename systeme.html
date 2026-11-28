@@ -42,6 +42,21 @@ h1 em { font-style: normal; color: var(--navy-2); }
 .lead { font-size: 19px; color: var(--muted); margin: 0 0 36px; max-width: 46ch; }
 h2 { font: 800 clamp(24px, 3vw, 32px)/1.15 var(--display); margin: 0 0 18px; text-wrap: balance; }
 section { margin-bottom: 56px; }
+/* Méthode Rythme 125 : mise en avant */
+.rythme { background: var(--navy); color: #fff; border-radius: var(--r); padding: 30px 28px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.rythme .tag { display: inline-block; background: #f2a541; color: var(--navy); font: 700 13px var(--body); letter-spacing: .6px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+.rythme h2 { color: #fff; margin-bottom: 10px; }
+.rythme h2 b { color: #f2a541; }
+.rythme p { margin: 0 0 10px; color: #c9d5ec; font-size: 17px; }
+.rythme p strong { color: #fff; }
+.weeks { display: grid; gap: 14px; }
+.wk { background: rgba(255,255,255,.07); border-radius: 14px; padding: 14px 16px; }
+.wk span { display: block; font-size: 14.5px; color: #c9d5ec; margin-bottom: 8px; }
+.wk span b { color: #fff; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 54px; }
+.bars i { flex: 1; border-radius: 4px 4px 0 0; background: #8a97b0; }
+.wk.good .bars i { background: #f2a541; }
+
 
 /* Les 4 étapes */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
@@ -115,6 +130,7 @@ section { margin-bottom: 56px; }
 footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
 @media (max-width: 960px) {
+  .rythme { grid-template-columns: minmax(0, 1fr); }
   .steps, .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step:nth-child(2)::after, .step:nth-child(2) .flow { display: none; }
   .three, .lab, .two { grid-template-columns: minmax(0, 1fr); }
@@ -145,6 +161,20 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 <main class="wrap">
   <h1>Comment on remplit <em>votre agenda</em> grâce à LinkedIn</h1>
   <p class="lead">Tout se fait depuis votre compte LinkedIn, sans que vous ayez à y passer du temps.</p>
+
+  <section class="rythme" aria-label="La méthode Rythme 125">
+    <div>
+      <span class="tag">Notre méthode</span>
+      <h2>La méthode <b>Rythme 125</b></h2>
+      <p><strong>Environ 125 invitations chaque semaine, toutes les semaines, sans jamais s'arrêter.</strong></p>
+      <p>La plupart des dirigeants prospectent en dents de scie : beaucoup quand l'agenda est vide, rien quand ils sont occupés. À chaque arrêt, tout repart de zéro.</p>
+      <p>Sur LinkedIn, c'est la régularité qui paie : les relations s'accumulent, les conversations naissent des relances, et les rendez-vous arrivent chaque mois. Le rythme reste sous les limites de LinkedIn pour protéger votre compte.</p>
+    </div>
+    <div class="weeks" aria-hidden="true">
+      <div class="wk"><span><b>En dents de scie</b> : des semaines pleines, puis plus rien</span><div class="bars"><i style="height:90%"></i><i style="height:10%"></i><i style="height:3%"></i><i style="height:70%"></i><i style="height:5%"></i><i style="height:3%"></i><i style="height:3%"></i><i style="height:85%"></i><i style="height:15%"></i><i style="height:3%"></i><i style="height:60%"></i><i style="height:3%"></i></div></div>
+      <div class="wk good"><span><b>Rythme 125</b> : la même cadence chaque semaine</span><div class="bars"><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i></div></div>
+    </div>
+  </section>
 
   <section aria-label="Les 4 étapes">
     <div class="steps">
