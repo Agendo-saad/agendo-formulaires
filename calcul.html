@@ -157,13 +157,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     <section class="answer" aria-live="polite" aria-label="Résultat">
       <div class="nums">
         <div class="n big"><b id="perRdv">–</b><span>par rendez-vous booké avec un dirigeant</span></div>
-        <div class="n"><b id="rdv">–</b><span id="rdvSay">rendez-vous estimés</span></div>
-        <div class="n"><b id="cost">–</b><span id="costSay">payés à Agendo</span></div>
+        <div class="n" style="grid-column: 1 / -1"><b id="rdv">–</b><span id="rdvSay">rendez-vous estimés</span></div>
       </div>
       <details class="how">
         <summary>Comment on calcule</summary>
         <ul>
-          <li>Prix d'un rendez-vous = ce que vous payez à Agendo sur la période ÷ nombre de rendez-vous.</li>
+          <li>Prix d'un rendez-vous = prix d'Agendo sur la période ÷ nombre total de rendez-vous sur la même période.</li>
           <li id="howRdv"></li>
           <li>Ce sont des estimations, pas une garantie : les résultats dépendent de votre cible et de votre offre.</li>
         </ul>
@@ -194,9 +193,9 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     var cost = s.months * s.agendo;
     $("perRdv").textContent = rdv ? "≈ " + eur(cost / rdv) : "–";
     $("rdv").textContent = fmt.format(rdv);
-    $("rdvSay").textContent = "rendez-vous estimés en " + s.months + " mois";
-    $("cost").textContent = eur(cost);
-    $("costSay").textContent = "payés à Agendo en " + s.months + " mois";
+    $("rdvSay").textContent = s.months === 1
+      ? "rendez-vous estimés le 1er mois"
+      : "rendez-vous estimés au total, du 1er au " + s.months + "e mois (pas par mois)";
     $("howRdv").textContent = "Rendez-vous : " + SCENES[s.scene].say;
     document.querySelectorAll("[data-group]").forEach(function (g) {
       var key = g.getAttribute("data-group");
