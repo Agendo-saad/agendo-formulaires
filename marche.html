@@ -241,7 +241,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     var months = onLi / PER_MONTH, v = $("verdict"), t, txt, cls;
     var dur = months >= 24 ? "≈ " + Math.floor(months / 12) + " ans" : months >= 1 ? "≈ " + Math.round(months) + " mois" : "moins d'1 mois";
     if (months >= 12) { cls = "good"; t = "Marché assez grand"; txt = dur + " de prospection au rythme 125, sans jamais contacter 2 fois la même personne."; }
-    else if (Math.round(months) >= 4) { cls = "good"; t = "Marché correct"; txt = dur + " de prospection au rythme 125, sans jamais contacter 2 fois la même personne."; }
+    else if (Math.round(months) >= 5) { cls = "good"; t = "Marché correct"; txt = dur + " de prospection au rythme 125, sans jamais contacter 2 fois la même personne."; }
     else { cls = "bad"; t = "Marché trop petit"; txt = dur + " de prospection seulement. Il faut élargir : plus de tailles, de secteurs ou de régions."; }
     v.className = "box verdict " + cls; $("vTitle").textContent = t; $("vText").textContent = txt;
 
