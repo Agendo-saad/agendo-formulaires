@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Votre marché est-il assez grand ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* À gauche : le client idéal du prospect. À droite : combien de décideurs, et pour combien de temps. */
+
+/* À gauche : 3 questions au prospect. À droite : la réponse, en gros. */
+:root {
+  --paper: #eef1f5;
+  --card: #ffffff;
+  --ink: #141c2b;
+  --muted: #5a6476;
+  --line: #d5dbe4;
+  --navy: #1f3864;
+  --navy-2: #2c4f8a;
+  --sky: #dfe7f4;
+  --good: #1f8a4c;
+  --mid: #a86a12;
+  --bad: #b3412e;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --r: 18px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.top { background: var(--navy); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { padding-block: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font: 800 24px/1 var(--display); }
+.top a { color: #c4d1ea; font-size: 14px; }
+h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px; letter-spacing: -.5px; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 30px; max-width: 52ch; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; margin-bottom: 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; min-width: 0; }
+.q { margin-bottom: 30px; }
+.q:last-child { margin-bottom: 0; }
+.q label, .q .label { display: block; font: 800 21px/1.2 var(--display); color: var(--navy); margin-bottom: 4px; }
+.q .help { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.money { display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); border-radius: 12px; padding: 6px 14px; max-width: 300px; }
+.money:focus-within { border-color: var(--navy-2); }
+.money input { border: 0; outline: 0; font: 800 30px var(--display); width: 100%; min-width: 0; color: var(--ink); background: transparent; font-variant-numeric: tabular-nums; }
+.money span { font: 800 26px var(--display); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 7px 14px; font: 500 15px var(--body); cursor: pointer; }
+.chip:hover { border-color: var(--navy-2); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip:focus-visible, .money input:focus-visible, input[type=range]:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.field { min-width: 0; }
+.field label { display: block; font: 600 14.5px var(--body); color: var(--ink); margin-bottom: 6px; }
+.field small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.fields .money { max-width: none; padding: 4px 10px; }
+.fields .money input { font-size: 24px; }
+.fields .money span { font-size: 20px; }
+.per { margin-top: 14px; background: var(--sky); border-radius: 12px; padding: 12px 16px; font-size: 16px; }
+.per b { font: 800 22px var(--display); color: var(--navy); }
+.range { display: flex; align-items: center; gap: 16px; }
+.range input { flex: 1; accent-color: var(--navy); height: 28px; min-width: 0; }
+.range output { font: 800 26px var(--display); color: var(--navy); min-width: 3.4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.say { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+
+textarea { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; font: 16px/1.4 var(--body); color: var(--ink); resize: vertical; min-height: 70px; }
+textarea:focus { outline: 0; border-color: var(--navy-2); }
+.answer { position: sticky; top: 18px; display: grid; gap: 14px; }
+.box { border-radius: var(--r); padding: 20px 22px; }
+.box.big { background: var(--navy); color: #fff; }
+.box.big b { display: block; font: 800 44px/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.box.big span { color: #c4d1ea; font-size: 16px; }
+.verdict { border: 2px solid; background: var(--card); }
+.verdict h2 { margin: 0 0 4px; font: 800 24px/1.15 var(--display); }
+.verdict p { margin: 0; font-size: 16.5px; }
+.verdict.good { border-color: var(--good); } .verdict.good h2 { color: var(--good); }
+.verdict.mid { border-color: var(--mid); } .verdict.mid h2 { color: var(--mid); }
+.verdict.bad { border-color: var(--bad); } .verdict.bad h2 { color: var(--bad); }
+.lines { background: var(--card); border: 1px solid var(--line); list-style: none; margin: 0; display: grid; gap: 8px; }
+.lines li b { font: 800 21px var(--display); color: var(--navy); font-variant-numeric: tabular-nums; }
+.warn { color: var(--bad); font-size: 15px; margin-top: 10px; }
+.how { font-size: 14px; color: var(--muted); }
+.how summary { cursor: pointer; color: var(--navy-2); font-weight: 600; }
+.how ul { padding-left: 18px; margin: 8px 0 0; }
+footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .answer { position: static; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Agendo</div>
+    <a href="systeme.html">Voir comment ça marche</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Votre marché est-il assez grand ?</h1>
+  <p class="lead">Combien de décideurs correspondent à votre client idéal, et pendant combien de temps on peut les contacter.</p>
+
+  <div class="grid">
+    <section class="card" aria-label="Votre client idéal">
+      <div class="q">
+        <label for="notes">Votre client idéal, en une phrase</label>
+        <textarea id="notes" placeholder="Ex. : dirigeants d'agences immobilières de 10 à 50 salariés en Île-de-France"></textarea>
+      </div>
+
+      <div class="q">
+        <div class="label" id="roleLabel">Qui décide chez eux ?</div>
+        <p class="help">Plusieurs choix possibles.</p>
+        <div class="chips" data-group="role" data-multi role="group" aria-labelledby="roleLabel">
+          <button class="chip" type="button" data-v="dir">Le dirigeant (gérant, PDG, fondateur)</button>
+          <button class="chip" type="button" data-v="com">Directeur commercial</button>
+          <button class="chip" type="button" data-v="mkt">Directeur marketing</button>
+          <button class="chip" type="button" data-v="rh">DRH</button>
+          <button class="chip" type="button" data-v="daf">DAF</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="label" id="sizeLabel">Quelle taille d'entreprise ?</div>
+        <div class="chips" data-group="size" data-multi role="group" aria-labelledby="sizeLabel">
+          <button class="chip" type="button" data-v="i">Indépendants (sans salarié)</button>
+          <button class="chip" type="button" data-v="s1">1 à 9 salariés</button>
+          <button class="chip" type="button" data-v="s2">10 à 49 salariés</button>
+          <button class="chip" type="button" data-v="s3">50 à 249 salariés</button>
+          <button class="chip" type="button" data-v="s4">250 salariés et plus</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="label" id="secLabel">Dans quel secteur ?</div>
+        <div class="chips" data-group="sec" data-multi data-all="all" role="group" aria-labelledby="secLabel">
+          <button class="chip" type="button" data-v="all">Tous les secteurs</button>
+          <button class="chip" type="button" data-v="serv">Conseil, comptabilité, juridique, agences</button>
+          <button class="chip" type="button" data-v="tech">Tech, informatique, digital</button>
+          <button class="chip" type="button" data-v="com">Commerce, distribution</button>
+          <button class="chip" type="button" data-v="btp">BTP, construction</button>
+          <button class="chip" type="button" data-v="ind">Industrie</button>
+          <button class="chip" type="button" data-v="imm">Immobilier</button>
+          <button class="chip" type="button" data-v="fin">Banque, assurance, finance</button>
+          <button class="chip" type="button" data-v="sante">Santé, social</button>
+          <button class="chip" type="button" data-v="trans">Transport, logistique</button>
+          <button class="chip" type="button" data-v="resto">Hôtels, restaurants</button>
+          <button class="chip" type="button" data-v="autre">Autres services (formation, artisans…)</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="label" id="nicheLabel">Votre cible, dans ce secteur, c'est…</div>
+        <p class="help">Ex. : seulement les cabinets d'expertise comptable = une petite niche.</p>
+        <div class="chips" data-group="niche" role="group" aria-labelledby="nicheLabel">
+          <button class="chip" type="button" data-v="tout">Tout le secteur</button>
+          <button class="chip" type="button" data-v="partie">Une bonne partie</button>
+          <button class="chip" type="button" data-v="niche">Une petite niche</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="label" id="zoneLabel">Où ?</div>
+        <div class="chips" data-group="zone" data-multi data-all="fr" role="group" aria-labelledby="zoneLabel">
+          <button class="chip" type="button" data-v="fr">France entière</button>
+          <button class="chip" type="button" data-v="idf">Île-de-France</button>
+          <button class="chip" type="button" data-v="aura">Auvergne-Rhône-Alpes</button>
+          <button class="chip" type="button" data-v="paca">Provence-Alpes-Côte d'Azur</button>
+          <button class="chip" type="button" data-v="occ">Occitanie</button>
+          <button class="chip" type="button" data-v="naq">Nouvelle-Aquitaine</button>
+          <button class="chip" type="button" data-v="hdf">Hauts-de-France</button>
+          <button class="chip" type="button" data-v="ge">Grand Est</button>
+          <button class="chip" type="button" data-v="pdl">Pays de la Loire</button>
+          <button class="chip" type="button" data-v="bre">Bretagne</button>
+          <button class="chip" type="button" data-v="nor">Normandie</button>
+          <button class="chip" type="button" data-v="bfc">Bourgogne-Franche-Comté</button>
+          <button class="chip" type="button" data-v="cvl">Centre-Val de Loire</button>
+          <button class="chip" type="button" data-v="cor">Corse</button>
+          <button class="chip" type="button" data-v="om">Outre-mer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="answer" aria-live="polite" aria-label="Résultat">
+      <div class="box big"><b id="onLi">–</b><span>décideurs de votre cible présents sur LinkedIn</span></div>
+      <div class="box verdict" id="verdict"><h2 id="vTitle">–</h2><p id="vText"></p></div>
+      <ul class="box lines">
+        <li><b id="l1">–</b> entreprises correspondent à votre cible</li>
+        <li><b id="l2">–</b> décideurs dans ces entreprises</li>
+        <li><b id="l3">–</b> d'entre eux sont sur LinkedIn</li>
+      </ul>
+      <div class="warn" id="warn"></div>
+      <details class="how">
+        <summary>Comment on calcule</summary>
+        <ul>
+          <li>Nombre d'entreprises en France par taille et par secteur : ordres de grandeur tirés des chiffres de l'INSEE.</li>
+          <li>Les postes autres que le dirigeant ne comptent que dans les entreprises de 10 salariés et plus.</li>
+          <li>Présence sur LinkedIn : estimation selon la taille de l'entreprise (plus elle est grande, plus ses dirigeants y sont).</li>
+          <li>Durée = décideurs sur LinkedIn ÷ 550 invitations par mois (méthode Rythme 125), sans jamais contacter 2 fois la même personne.</li>
+          <li>C'est une estimation pour juger la taille du marché, pas un chiffre exact.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <footer>Agendo · prospection LinkedIn pour dirigeants B2B</footer>
+</main>
+
+<script>
+(function () {
+  // Entreprises en France (ordres de grandeur INSEE), part de leurs dirigeants sur LinkedIn,
+  // et nombre de directeurs par poste (hors dirigeant) selon la taille.
+  var SIZES = {
+    i:  { n: 1200000, li: 0.35, other: 0 },
+    s1: { n: 900000,  li: 0.45, other: 0 },
+    s2: { n: 140000,  li: 0.65, other: 0.25 },
+    s3: { n: 22000,   li: 0.80, other: 0.7 },
+    s4: { n: 6800,    li: 0.90, other: 1.5 }
+  };
+  var SEC = { serv: .15, tech: .04, com: .21, btp: .14, ind: .08, imm: .04, fin: .03, sante: .09, trans: .04, resto: .12, autre: .06 };
+  var ZONE = { idf: .24, aura: .12, paca: .10, occ: .09, naq: .08, hdf: .07, ge: .07, pdl: .05, bre: .05, nor: .04, bfc: .03, cvl: .03, cor: .01, om: .02 };
+  var NICHE = { tout: 1, partie: 0.4, niche: 0.1 };
+  var PER_MONTH = 550;
+
+  var state = { role: ["dir"], size: ["s1", "s2"], sec: ["all"], niche: "tout", zone: ["fr"] };
+  var fmt = new Intl.NumberFormat("fr-FR");
+  var $ = function (id) { return document.getElementById(id); };
+  // Arrondi lisible : 2 chiffres significatifs (ex. 45 000, 3 200, 180).
+  function round(v) { if (v < 100) return Math.round(v); var p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
+  function sum(keys, table) { return keys.reduce(function (a, k) { return a + (table[k] || 0); }, 0); }
+
+  function render() {
+    var s = state;
+    var secShare = s.sec.indexOf("all") >= 0 ? 1 : sum(s.sec, SEC);
+    var zoneShare = s.zone.indexOf("fr") >= 0 ? 1 : sum(s.zone, ZONE);
+    var f = secShare * zoneShare * NICHE[s.niche];
+    var dir = s.role.indexOf("dir") >= 0, others = s.role.filter(function (r) { return r !== "dir"; }).length;
+    var firms = 0, people = 0, onLi = 0;
+    s.size.forEach(function (k) {
+      var z = SIZES[k], n = z.n * f, p = n * ((dir ? 1 : 0) + others * z.other);
+      firms += n; people += p; onLi += p * z.li;
+    });
+    $("l1").textContent = fmt.format(round(firms));
+    $("l2").textContent = fmt.format(round(people));
+    $("l3").textContent = fmt.format(round(onLi));
+    $("onLi").textContent = onLi ? "≈ " + fmt.format(round(onLi)) : "0";
+
+    var months = onLi / PER_MONTH, v = $("verdict"), t, txt, cls;
+    var dur = months >= 24 ? "≈ " + Math.floor(months / 12) + " ans" : months >= 1 ? "≈ " + Math.round(months) + " mois" : "moins d'1 mois";
+    if (months >= 12) { cls = "good"; t = "Marché assez grand"; txt = dur + " de prospection au rythme 125, sans jamais contacter 2 fois la même personne."; }
+    else if (months >= 6) { cls = "mid"; t = "Marché correct, mais serré"; txt = dur + " de prospection au rythme 125. Il faudra sans doute élargir la cible ensuite."; }
+    else { cls = "bad"; t = "Marché trop petit"; txt = dur + " de prospection seulement. Il faut élargir : plus de tailles, de secteurs, de régions ou de postes."; }
+    v.className = "box verdict " + cls; $("vTitle").textContent = t; $("vText").textContent = txt;
+
+    var warn = "";
+    if (!s.role.length || !s.size.length || !s.sec.length || !s.zone.length) warn = "Choisissez au moins un poste, une taille, un secteur et une région.";
+    else if (!dir && s.size.every(function (k) { return !SIZES[k].other; })) warn = "Dans les entreprises de moins de 10 salariés, c'est le dirigeant qui décide : ajoutez « Le dirigeant ».";
+    $("warn").textContent = warn;
+
+    document.querySelectorAll("[data-group]").forEach(function (g) {
+      var key = g.getAttribute("data-group"), val = state[key];
+      g.querySelectorAll(".chip").forEach(function (c) {
+        var cv = c.getAttribute("data-v");
+        c.setAttribute("aria-pressed", String(Array.isArray(val) ? val.indexOf(cv) >= 0 : val === cv));
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-group]").forEach(function (g) {
+    var key = g.getAttribute("data-group"), multi = g.hasAttribute("data-multi"), all = g.getAttribute("data-all");
+    g.addEventListener("click", function (e) {
+      var c = e.target.closest(".chip"); if (!c) return;
+      var cv = c.getAttribute("data-v");
+      if (!multi) { state[key] = cv; return render(); }
+      var list = state[key].slice(), i = list.indexOf(cv);
+      if (cv === all) list = [all];
+      else {
+        list = list.filter(function (x) { return x !== all; });
+        if (i >= 0) list.splice(list.indexOf(cv), 1); else list.push(cv);
+        if (!list.length && all) list = [all];
+      }
+      state[key] = list; render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
