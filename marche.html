@@ -86,6 +86,11 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 .how { font-size: 14px; color: var(--muted); }
 .how summary { cursor: pointer; color: var(--navy-2); font-weight: 600; }
 .how ul { padding-left: 18px; margin: 8px 0 0; }
+.cols { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+.chip.col { border-radius: 12px; text-align: left; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.chip.col b { font: 800 17px/1.2 var(--display); color: var(--navy); margin-bottom: 4px; }
+.chip.col span { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.chip.col[aria-pressed="true"] b, .chip.col[aria-pressed="true"] span { color: #fff; }
 footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .answer { position: static; } }
 </style>
@@ -118,24 +123,26 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
       <div class="q">
         <div class="label" id="secLabel">Dans quel secteur ?</div>
-        <p class="help">Toute entreprise entre dans une de ces familles. Pour un métier précis, prenez sa famille, puis « Une petite niche » juste en dessous.</p>
+        <p class="help">Cliquez la colonne où se trouve son métier. Métier précis = cliquez aussi « Une petite niche » juste en dessous.</p>
         <div class="chips" data-group="sec" data-multi data-all="all" role="group" aria-labelledby="secLabel">
           <button class="chip" type="button" data-v="all">Tous les secteurs</button>
-          <button class="chip" type="button" data-v="serv"><b>Conseil</b> · comptables, avocats, architectes, ingénieurs, agences marketing</button>
-          <button class="chip" type="button" data-v="adm"><b>Services aux entreprises</b> · intérim, recrutement, nettoyage, sécurité, location, voyages</button>
-          <button class="chip" type="button" data-v="tech"><b>Tech</b> · informatique, logiciels, télécoms, médias</button>
-          <button class="chip" type="button" data-v="com"><b>Commerce</b> · distribution, e-commerce, garages</button>
-          <button class="chip" type="button" data-v="btp"><b>BTP</b> · construction, artisans du bâtiment</button>
-          <button class="chip" type="button" data-v="ind"><b>Industrie</b> · fabrication, énergie, déchets</button>
-          <button class="chip" type="button" data-v="imm"><b>Immobilier</b></button>
-          <button class="chip" type="button" data-v="fin"><b>Finance</b> · banque, assurance</button>
-          <button class="chip" type="button" data-v="sante"><b>Santé</b> · médical, social</button>
-          <button class="chip" type="button" data-v="form"><b>Formation</b> · enseignement, écoles</button>
-          <button class="chip" type="button" data-v="trans"><b>Transport</b> · logistique</button>
-          <button class="chip" type="button" data-v="resto"><b>Restauration</b> · hôtels, restaurants, cafés</button>
-          <button class="chip" type="button" data-v="loisir"><b>Loisirs</b> · sport, culture, événementiel</button>
-          <button class="chip" type="button" data-v="perso"><b>Services aux particuliers</b> · beauté, coiffure, réparation, associations</button>
-          <button class="chip" type="button" data-v="agri"><b>Agriculture</b> · pêche</button>
+          <div class="cols">
+            <button class="chip col" type="button" data-v="serv"><b>Conseil</b><span>Consultants, coachs</span><span>Experts-comptables</span><span>Avocats, notaires</span><span>Architectes, ingénieurs</span><span>Agences marketing, web, pub</span></button>
+            <button class="chip col" type="button" data-v="adm"><b>Services aux entreprises</b><span>Intérim, recrutement</span><span>Nettoyage</span><span>Sécurité</span><span>Location de matériel</span><span>Agences de voyage</span></button>
+            <button class="chip col" type="button" data-v="tech"><b>Tech</b><span>Logiciels, SaaS</span><span>ESN, informatique</span><span>Télécoms</span><span>Médias, édition</span></button>
+            <button class="chip col" type="button" data-v="com"><b>Commerce</b><span>Magasins, distribution</span><span>E-commerce</span><span>Grossistes</span><span>Pharmacies</span><span>Garages, concessions auto</span></button>
+            <button class="chip col" type="button" data-v="btp"><b>BTP</b><span>Construction</span><span>Plombiers, électriciens</span><span>Menuisiers, peintres</span><span>Promoteurs</span></button>
+            <button class="chip col" type="button" data-v="ind"><b>Industrie</b><span>Usines, fabrication</span><span>Agroalimentaire</span><span>Imprimeries</span><span>Énergie, déchets</span></button>
+            <button class="chip col" type="button" data-v="imm"><b>Immobilier</b><span>Agences immobilières</span><span>Gestion locative, syndics</span><span>Foncières</span></button>
+            <button class="chip col" type="button" data-v="fin"><b>Finance</b><span>Banques</span><span>Assurances, courtiers</span><span>Gestion de patrimoine</span></button>
+            <button class="chip col" type="button" data-v="sante"><b>Santé</b><span>Dentistes, kinés, médecins</span><span>Cliniques, laboratoires</span><span>EHPAD, aide à domicile</span></button>
+            <button class="chip col" type="button" data-v="form"><b>Formation</b><span>Organismes de formation</span><span>Écoles privées</span><span>Auto-écoles</span></button>
+            <button class="chip col" type="button" data-v="trans"><b>Transport</b><span>Transport routier</span><span>Logistique, entrepôts</span><span>Taxis, VTC, déménagement</span></button>
+            <button class="chip col" type="button" data-v="resto"><b>Restauration</b><span>Restaurants, cafés</span><span>Hôtels</span><span>Traiteurs</span></button>
+            <button class="chip col" type="button" data-v="loisir"><b>Loisirs</b><span>Salles de sport</span><span>Événementiel</span><span>Culture, spectacles</span></button>
+            <button class="chip col" type="button" data-v="perso"><b>Services aux particuliers</b><span>Coiffure, beauté</span><span>Réparations</span><span>Associations</span></button>
+            <button class="chip col" type="button" data-v="agri"><b>Agriculture</b><span>Exploitations agricoles</span><span>Pêche</span><span>Viticulture</span></button>
+          </div>
         </div>
       </div>
 
