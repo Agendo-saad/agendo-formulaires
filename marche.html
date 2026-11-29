@@ -101,22 +101,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
 <main class="wrap">
   <h1>Votre marché est-il assez grand ?</h1>
-  <p class="lead">Combien de décideurs correspondent à votre client idéal, et pendant combien de temps on peut les contacter.</p>
+  <p class="lead">Combien de dirigeants correspondent à votre client idéal, et pendant combien de temps on peut les contacter.</p>
 
   <div class="grid">
     <section class="card" aria-label="Votre client idéal">
-      <div class="q">
-        <div class="label" id="roleLabel">Qui décide chez eux ?</div>
-        <p class="help">Plusieurs choix possibles.</p>
-        <div class="chips" data-group="role" data-multi role="group" aria-labelledby="roleLabel">
-          <button class="chip" type="button" data-v="dir">Le dirigeant (gérant, PDG, fondateur)</button>
-          <button class="chip" type="button" data-v="com">Directeur commercial</button>
-          <button class="chip" type="button" data-v="mkt">Directeur marketing</button>
-          <button class="chip" type="button" data-v="rh">DRH</button>
-          <button class="chip" type="button" data-v="daf">DAF</button>
-        </div>
-      </div>
-
       <div class="q">
         <div class="label" id="sizeLabel">Quelle taille d'entreprise ?</div>
         <div class="chips" data-group="size" data-multi role="group" aria-labelledby="sizeLabel">
@@ -130,19 +118,24 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
       <div class="q">
         <div class="label" id="secLabel">Dans quel secteur ?</div>
+        <p class="help">Toute entreprise entre dans une de ces familles. Pour un métier précis, prenez sa famille, puis « Une petite niche » juste en dessous.</p>
         <div class="chips" data-group="sec" data-multi data-all="all" role="group" aria-labelledby="secLabel">
           <button class="chip" type="button" data-v="all">Tous les secteurs</button>
-          <button class="chip" type="button" data-v="serv">Conseil, comptabilité, juridique, agences</button>
-          <button class="chip" type="button" data-v="tech">Tech, informatique, digital</button>
-          <button class="chip" type="button" data-v="com">Commerce, distribution</button>
-          <button class="chip" type="button" data-v="btp">BTP, construction</button>
-          <button class="chip" type="button" data-v="ind">Industrie</button>
+          <button class="chip" type="button" data-v="serv">Conseil, comptables, avocats, architectes, ingénieurs, agences marketing</button>
+          <button class="chip" type="button" data-v="adm">Intérim, recrutement, nettoyage, sécurité, location, voyages</button>
+          <button class="chip" type="button" data-v="tech">Tech, informatique, logiciels, télécoms, médias</button>
+          <button class="chip" type="button" data-v="com">Commerce, distribution, e-commerce, garages</button>
+          <button class="chip" type="button" data-v="btp">BTP, construction, artisans du bâtiment</button>
+          <button class="chip" type="button" data-v="ind">Industrie, fabrication, énergie, déchets</button>
           <button class="chip" type="button" data-v="imm">Immobilier</button>
           <button class="chip" type="button" data-v="fin">Banque, assurance, finance</button>
-          <button class="chip" type="button" data-v="sante">Santé, social</button>
+          <button class="chip" type="button" data-v="sante">Santé, médical, social</button>
+          <button class="chip" type="button" data-v="form">Enseignement, formation</button>
           <button class="chip" type="button" data-v="trans">Transport, logistique</button>
-          <button class="chip" type="button" data-v="resto">Hôtels, restaurants</button>
-          <button class="chip" type="button" data-v="autre">Autres services (formation, artisans…)</button>
+          <button class="chip" type="button" data-v="resto">Hôtels, restaurants, cafés</button>
+          <button class="chip" type="button" data-v="loisir">Sport, loisirs, culture, événementiel</button>
+          <button class="chip" type="button" data-v="perso">Services aux particuliers (beauté, coiffure, réparation…), associations</button>
+          <button class="chip" type="button" data-v="agri">Agriculture, pêche</button>
         </div>
       </div>
 
@@ -179,21 +172,19 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     </section>
 
     <section class="answer" aria-live="polite" aria-label="Résultat">
-      <div class="box big"><b id="onLi">–</b><span>décideurs de votre cible présents sur LinkedIn</span></div>
+      <div class="box big"><b id="onLi">–</b><span>dirigeants de votre cible présents sur LinkedIn</span></div>
       <div class="box verdict" id="verdict"><h2 id="vTitle">–</h2><p id="vText"></p></div>
       <ul class="box lines">
         <li><b id="l1">–</b> entreprises correspondent à votre cible</li>
-        <li><b id="l2">–</b> décideurs dans ces entreprises</li>
-        <li><b id="l3">–</b> d'entre eux sont sur LinkedIn</li>
+        <li><b id="l3">–</b> de leurs dirigeants sont sur LinkedIn</li>
       </ul>
       <div class="warn" id="warn"></div>
       <details class="how">
         <summary>Comment on calcule</summary>
         <ul>
           <li>Nombre d'entreprises en France par taille et par secteur : ordres de grandeur tirés des chiffres de l'INSEE.</li>
-          <li>Les postes autres que le dirigeant ne comptent que dans les entreprises de 10 salariés et plus.</li>
           <li>Présence sur LinkedIn : estimation selon la taille de l'entreprise (plus elle est grande, plus ses dirigeants y sont).</li>
-          <li>Durée = décideurs sur LinkedIn ÷ 550 invitations par mois (méthode Rythme 125), sans jamais contacter 2 fois la même personne.</li>
+          <li>Durée = dirigeants sur LinkedIn ÷ 550 invitations par mois (méthode Rythme 125), sans jamais contacter 2 fois la même personne.</li>
           <li>C'est une estimation pour juger la taille du marché, pas un chiffre exact.</li>
         </ul>
       </details>
@@ -214,12 +205,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     s3: { n: 22000,   li: 0.80, other: 0.7 },
     s4: { n: 6800,    li: 0.90, other: 1.5 }
   };
-  var SEC = { serv: .15, tech: .04, com: .21, btp: .14, ind: .08, imm: .04, fin: .03, sante: .09, trans: .04, resto: .12, autre: .06 };
+  var SEC = { serv: .13, adm: .05, tech: .04, com: .19, btp: .14, ind: .08, imm: .04, fin: .03, sante: .08, form: .02, trans: .04, resto: .10, loisir: .02, perso: .02, agri: .02 };
   var ZONE = { idf: .24, aura: .12, paca: .10, occ: .09, naq: .08, hdf: .07, ge: .07, pdl: .05, bre: .05, nor: .04, bfc: .03, cvl: .03, cor: .01, om: .02 };
   var NICHE = { tout: 1, partie: 0.4, niche: 0.1 };
   var PER_MONTH = 550;
 
-  var state = { role: ["dir"], size: ["s1", "s2"], sec: ["all"], niche: "tout", zone: ["fr"] };
+  var state = { size: ["s1", "s2"], sec: ["all"], niche: "tout", zone: ["fr"] };
   var fmt = new Intl.NumberFormat("fr-FR");
   var $ = function (id) { return document.getElementById(id); };
   // Arrondi lisible : 2 chiffres significatifs (ex. 45 000, 3 200, 180).
@@ -231,14 +222,12 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     var secShare = s.sec.indexOf("all") >= 0 ? 1 : sum(s.sec, SEC);
     var zoneShare = s.zone.indexOf("fr") >= 0 ? 1 : sum(s.zone, ZONE);
     var f = secShare * zoneShare * NICHE[s.niche];
-    var dir = s.role.indexOf("dir") >= 0, others = s.role.filter(function (r) { return r !== "dir"; }).length;
     var firms = 0, people = 0, onLi = 0;
     s.size.forEach(function (k) {
-      var z = SIZES[k], n = z.n * f, p = n * ((dir ? 1 : 0) + others * z.other);
+      var z = SIZES[k], n = z.n * f, p = n;
       firms += n; people += p; onLi += p * z.li;
     });
     $("l1").textContent = fmt.format(round(firms));
-    $("l2").textContent = fmt.format(round(people));
     $("l3").textContent = fmt.format(round(onLi));
     $("onLi").textContent = onLi ? "≈ " + fmt.format(round(onLi)) : "0";
 
@@ -246,12 +235,11 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     var dur = months >= 24 ? "≈ " + Math.floor(months / 12) + " ans" : months >= 1 ? "≈ " + Math.round(months) + " mois" : "moins d'1 mois";
     if (months >= 12) { cls = "good"; t = "Marché assez grand"; txt = dur + " de prospection au rythme 125, sans jamais contacter 2 fois la même personne."; }
     else if (months >= 6) { cls = "mid"; t = "Marché correct, mais serré"; txt = dur + " de prospection au rythme 125. Il faudra sans doute élargir la cible ensuite."; }
-    else { cls = "bad"; t = "Marché trop petit"; txt = dur + " de prospection seulement. Il faut élargir : plus de tailles, de secteurs, de régions ou de postes."; }
+    else { cls = "bad"; t = "Marché trop petit"; txt = dur + " de prospection seulement. Il faut élargir : plus de tailles, de secteurs ou de régions."; }
     v.className = "box verdict " + cls; $("vTitle").textContent = t; $("vText").textContent = txt;
 
     var warn = "";
-    if (!s.role.length || !s.size.length || !s.sec.length || !s.zone.length) warn = "Choisissez au moins un poste, une taille, un secteur et une région.";
-    else if (!dir && s.size.every(function (k) { return !SIZES[k].other; })) warn = "Dans les entreprises de moins de 10 salariés, c'est le dirigeant qui décide : ajoutez « Le dirigeant ».";
+    if (!s.size.length || !s.sec.length || !s.zone.length) warn = "Choisissez au moins une taille, un secteur et une région.";
     $("warn").textContent = warn;
 
     document.querySelectorAll("[data-group]").forEach(function (g) {
