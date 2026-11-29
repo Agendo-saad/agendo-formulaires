@@ -69,8 +69,6 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 .say { font-size: 15px; color: var(--muted); margin-top: 6px; }
 
 
-textarea { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; font: 16px/1.4 var(--body); color: var(--ink); resize: vertical; min-height: 70px; }
-textarea:focus { outline: 0; border-color: var(--navy-2); }
 .answer { position: sticky; top: 18px; display: grid; gap: 14px; }
 .box { border-radius: var(--r); padding: 20px 22px; }
 .box.big { background: var(--navy); color: #fff; }
@@ -107,11 +105,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
   <div class="grid">
     <section class="card" aria-label="Votre client idéal">
-      <div class="q">
-        <label for="notes">Votre client idéal, en une phrase</label>
-        <textarea id="notes" placeholder="Ex. : dirigeants d'agences immobilières de 10 à 50 salariés en Île-de-France"></textarea>
-      </div>
-
       <div class="q">
         <div class="label" id="roleLabel">Qui décide chez eux ?</div>
         <p class="help">Plusieurs choix possibles.</p>
