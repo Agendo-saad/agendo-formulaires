@@ -235,7 +235,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     if (!d.tests.length) return "";
     return '<section><h2>Les tests en cours</h2><p class="hint">On teste plusieurs messages en même temps, on garde celui qui obtient le plus de réponses.</p><div class="tests">' +
       d.tests.map(function (t) {
-        var done = t.statut && t.statut !== "running" && t.statut !== "en_cours";
+        var done = /termin|finished|done/i.test(t.statut || "");
         function v(k, txt, rate, sent) {
           var win = t.gagnant && String(t.gagnant).toUpperCase() === k;
           return '<div class="ver' + (win ? " win" : "") + '"><span class="tag">' + k + '</span><p>' + msg(txt) + '</p><div class="rate"><b>' + (rate == null ? "—" : rate + " %") + '</b>' + n(sent || 0) + ' envois</div></div>';
