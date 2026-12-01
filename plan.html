@@ -46,7 +46,6 @@ section { margin-bottom: 52px; }
 .g { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
 .g b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin-bottom: 6px; }
 .g span { font-size: 15px; color: var(--muted); }
-.gets .g:last-child { grid-column: span 2; }
 
 /* Les 2 formules */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
@@ -75,7 +74,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .plans, .gets { grid-template-columns: minmax(0, 1fr); }
-  .gets .g:last-child { grid-column: auto; }
   .goal { padding: 24px 20px; }
 }
 </style>
@@ -96,6 +94,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       <div class="g"><b>Chaque réponse traitée</b><span>Aucune réponse n'est oubliée</span></div>
       <div class="g"><b>8 posts LinkedIn</b><span>Écrits pour vous à partir de vos idées</span></div>
       <div class="g"><b>Un rapport chaque mois</b><span>Vos chiffres et ce qu'on change le mois suivant</span></div>
+      <div class="g"><b>Votre tableau de bord</b><span>Suivez tout en direct : prospects visés, réponses, rendez-vous</span></div>
       <div class="g"><b>Un suivi chaque semaine</b><span>On vérifie que tout avance et on corrige si besoin</span></div>
     </div>
   </section>
