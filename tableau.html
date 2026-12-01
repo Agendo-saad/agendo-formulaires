@@ -107,6 +107,33 @@ section { margin-bottom: 40px; }
 .simple li span { color: var(--muted); white-space: nowrap; }
 .empty { color: var(--muted); font-size: 15px; margin: 0; }
 
+/* Fiches des rendez-vous */
+.fiches { display: grid; gap: 12px; }
+.fiche { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; scroll-margin-top: 16px; }
+.fiche.open { border: 2px solid var(--navy); }
+.fiche > button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; cursor: pointer; }
+.fiche > button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.fiche .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 20px; }
+.fiche .t b { display: block; font: 700 17px/1.3 var(--body); overflow-wrap: anywhere; }
+.fiche .t span { display: block; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.fiche .go { font: 600 14px var(--body); color: var(--navy-2); white-space: nowrap; }
+.fiche .body { display: none; padding: 0 18px 20px; border-top: 1px solid var(--line); }
+.fiche.open .body { display: block; }
+.fiche .brief { background: var(--sky); border-radius: 12px; padding: 14px 16px; margin: 16px 0 6px; font-size: 15.5px; }
+.fiche h4 { font: 700 15.5px var(--body); margin: 18px 0 6px; color: var(--navy); }
+.fiche p { margin: 0 0 6px; font-size: 15px; }
+.fiche ul { margin: 0; padding-left: 20px; font-size: 15px; }
+.fiche li { margin: 0 0 5px; }
+.fiche .id { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 12px; font-size: 15px; }
+.fiche .id dt { color: var(--muted); }
+.fiche .id dd { margin: 0; overflow-wrap: anywhere; }
+.fiche .q small { display: block; color: var(--muted); }
+.fiche .q .no { color: #a86a12; }
+.fiche .convo { border-left: 3px solid var(--line); padding-left: 12px; font-size: 14.5px; color: #39404d; }
+.fiche .convo p { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.fiche .when { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 99px; margin-top: 12px; }
+.fiche .print { margin-top: 16px; font: 600 14px var(--body); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; color: var(--ink); }
+
 /* Démarrage */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .steps li { display: flex; gap: 12px; align-items: center; font-size: 16px; }
@@ -125,6 +152,11 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
   .two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
+  .fiche > button { grid-template-columns: 38px minmax(0, 1fr); }
+  .fiche .ico { width: 38px; height: 38px; font-size: 17px; }
+  .fiche .go { grid-column: 2; }
+  .fiche .id { grid-template-columns: minmax(0, 1fr); }
+  .fiche .id dt { margin-top: 6px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi.goal { grid-column: span 2; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -135,6 +167,10 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
   .ver .rate b { display: inline; margin-right: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .bar i { transition: none; } }
+@media print {
+  .top, .tabs, .more, footer, section:not(.print-me), .fiche:not(.open), .fiche .print { display: none !important; }
+  body { background: #fff; }
+}
 </style>
 </head>
 <body>
@@ -245,21 +281,79 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       }).join("") + '</div></section>';
   }
 
-  function bottom(d) {
-    var rdv = d.rendezvous.length
-      ? '<ul class="simple">' + d.rendezvous.map(function (r) { return '<li>' + esc(r.nom) + '<span>' + esc(date(r.date)) + '</span></li>'; }).join("") + '</ul>'
-      : '<p class="empty">Vos rendez-vous apparaîtront ici dès qu\'un prospect en réserve un.</p>';
+  function known(v) { return v && !/^non connu/i.test(String(v).trim()); }
+  function ul(items) { return items && items.length ? "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
+
+  function ficheBody(f) {
+    var b = f.fiche || {};
+    var rows = [["Nom", b.nom], ["Poste", b.poste], ["Entreprise", b.entreprise], ["Secteur", b.secteur], ["Lieu", b.lieu]]
+      .filter(function (r) { return known(r[1]); })
+      .map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+    var q = (b.qualification || []).map(function (x) {
+      return '<li class="q">' + esc(x.question) + '<small class="' + (known(x.reponse) ? "" : "no") + '">→ ' + esc(x.reponse) + "</small></li>";
+    }).join("");
+    var convo = (f.conversation || []).map(function (m) { return "<p><b>" + esc(m.who) + " :</b> " + esc(m.text) + "</p>"; }).join("");
+    return (known(b.date_rdv) ? '<span class="when">📅 ' + esc(b.date_rdv) + "</span>" : "") +
+      (b.en_bref ? '<div class="brief">' + esc(b.en_bref) + "</div>" : "") +
+      "<h4>Qui c'est</h4><dl class=\"id\">" + rows + "</dl>" + (linkedIn(f.profil) ? "<p>" + linkedIn(f.profil) + "</p>" : "") +
+      (known(b.son_entreprise) ? "<h4>Son entreprise</h4><p>" + esc(b.son_entreprise) + "</p>" : "") +
+      (known(b.ce_qui_l_interesse) ? "<h4>Ce qui l'intéresse</h4><p>" + esc(b.ce_qui_l_interesse) + "</p>" : "") +
+      (b.ce_qu_il_a_dit && b.ce_qu_il_a_dit.length ? "<h4>Ce qu'il a dit</h4>" + ul(b.ce_qu_il_a_dit) : "") +
+      (q ? "<h4>Vos questions de qualification</h4><ul>" + q + "</ul>" : "") +
+      (b.points_d_attention && b.points_d_attention.length ? "<h4>Points d'attention</h4>" + ul(b.points_d_attention) : "") +
+      (b.questions_a_poser && b.questions_a_poser.length ? "<h4>Questions à lui poser</h4>" + ul(b.questions_a_poser) : "") +
+      (convo ? "<h4>La conversation complète</h4><div class=\"convo\">" + convo + "</div>" : "") +
+      '<button class="print" type="button">Imprimer la fiche</button>';
+  }
+
+  function rdvSection(d) {
+    var fiches = d.fiches || [];
+    var withFiche = {};
+    fiches.forEach(function (f) { withFiche[f.conversation_id] = true; });
+    var others = (d.rendezvous || []).filter(function (r) { return !withFiche[r.conversation_id]; });
+    var html = '<section id="rdv" class="print-me"><h2>Vos rendez-vous</h2><p class="hint">Chaque prospect qui réserve un appel a sa fiche pour préparer l\'appel. Vous êtes aussi prévenu par e-mail.</p>';
+    if (!fiches.length && !others.length) return html + '<div class="card"><p class="empty">Vos rendez-vous apparaîtront ici dès qu\'un prospect en réserve un, avec sa fiche pour préparer l\'appel.</p></div></section>';
+    html += '<div class="fiches">' + fiches.map(function (f) {
+      var b = f.fiche || {};
+      var sub = [b.poste, b.entreprise].filter(known).join(" · ");
+      return '<article class="fiche" id="fiche-' + f.id + '"><button type="button" aria-expanded="false"><span class="ico" aria-hidden="true">📅</span><span class="t"><b>' + esc(f.nom || b.nom || "Prospect") + (f.essai ? ' <span class="pill">Essai</span>' : "") + "</b><span>" + esc(sub) + (sub ? " · " : "") + "réservé le " + esc(date(f.date)) + '</span></span><span class="go">Voir la fiche</span></button><div class="body">' + ficheBody(f) + "</div></article>";
+    }).join("") + "</div>";
+    if (others.length) html += '<div class="card" style="margin-top:12px"><ul class="simple">' + others.map(function (r) { return "<li>" + esc(r.nom) + "<span>" + esc(date(r.date)) + "</span></li>"; }).join("") + "</ul></div>";
+    return html + "</section>";
+  }
+
+  function reports(d) {
     var rep = d.rapports.length
       ? '<ul class="simple">' + d.rapports.map(function (r) { return '<li>' + esc(new Date(r.mois + "-15").toLocaleDateString("fr-FR", { month: "long", year: "numeric" })) + '<span>' + n(r.invitations) + ' invitations · ' + n(r.rdv) + ' RDV</span></li>'; }).join("") + '</ul>'
       : '<p class="empty">Votre premier rapport arrive à la fin de votre premier mois.</p>';
-    return '<section class="two"><div class="card"><h2>Vos rendez-vous</h2><p class="hint">Les prospects qui ont réservé un appel avec vous.</p>' + rdv + '</div>' +
-      '<div class="card"><h2>Vos rapports mensuels</h2><p class="hint">Le détail complet vous est aussi envoyé par e-mail.</p>' + rep + '</div></section>';
+    return '<section class="card"><h2>Vos rapports mensuels</h2><p class="hint">Le détail complet vous est aussi envoyé par e-mail.</p>' + rep + '</section>';
   }
 
-  function render(d) {
+  function openFiche(el, scroll) {
+    el.classList.add("open");
+    el.querySelector("button").setAttribute("aria-expanded", "true");
+    el.querySelector(".go").textContent = "Fermer";
+    if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function render(d, first) {
     setState(d);
     if (d.etat === "demarrage") { app.innerHTML = demarrage(d) + foot(); return; }
-    app.innerHTML = head(d) + kpis(d) + weeks(d) + prospects(d) + tests(d) + bottom(d) + foot();
+    var openIds = [].map.call(app.querySelectorAll(".fiche.open"), function (x) { return x.id; });
+    app.innerHTML = head(d) + kpis(d) + rdvSection(d) + weeks(d) + prospects(d) + tests(d) + reports(d) + foot();
+    app.querySelectorAll(".fiche").forEach(function (el) {
+      el.querySelector("button").addEventListener("click", function () {
+        if (el.classList.contains("open")) {
+          el.classList.remove("open"); this.setAttribute("aria-expanded", "false"); el.querySelector(".go").textContent = "Voir la fiche";
+        } else openFiche(el, false);
+      });
+      el.querySelector(".print").addEventListener("click", function () { window.print(); });
+      if (openIds.indexOf(el.id) > -1) openFiche(el, false);
+    });
+    if (first && location.hash.indexOf("#fiche-") === 0) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) openFiche(target, true);
+    }
     var lists = { next: d.prochains, recent: d.recents }, cur = "next", shown = 10;
     function draw() {
       var l = lists[cur];
@@ -286,7 +380,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       .then(function (x) {
         if (x.status === 404) return fail("Lien invalide", "Ce lien ne fonctionne pas ou a été changé. Écrivez-nous à agendo.prospection@gmail.com.");
         if (!x.ok) { if (first) fail("Tableau momentanément indisponible", "Réessayez dans quelques minutes."); return; }
-        var y = window.scrollY; render(x.j); if (!first) window.scrollTo(0, y);
+        var y = window.scrollY; render(x.j, first); if (!first) window.scrollTo(0, y);
       })
       .catch(function () { if (first) fail("Tableau momentanément indisponible", "Vérifiez votre connexion et réessayez."); });
   }
