@@ -35,6 +35,10 @@ h1 em { font-style: normal; color: var(--navy-2); }
 h2 { font: 800 clamp(24px, 3vw, 32px)/1.15 var(--display); margin: 0 0 18px; }
 section { margin-bottom: 52px; }
 
+/* Les formules ne se voient pas à l'arrivée : la 1re partie remplit l'écran, il faut descendre un peu. */
+.first { min-height: calc(100vh - 150px); min-height: calc(100svh - 150px); margin-bottom: 0; }
+.formules { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 70px; }
+
 /* Le résultat */
 .goal { background: var(--navy); color: #fff; border-radius: var(--r); padding: 30px 28px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 .goal b { font: 800 clamp(48px, 7vw, 80px)/1 var(--display); color: var(--gold); }
@@ -85,7 +89,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 <main class="wrap">
   <h1>Votre <em>plan</em></h1>
 
-  <section aria-label="Ce que vous recevez">
+  <section class="first" aria-label="Ce que vous recevez">
     <h2>Ce que vous recevez chaque mois</h2>
     <div class="gets">
       <div class="g"><b>Des rendez-vous</b><span>Directement dans votre agenda</span></div>
@@ -99,7 +103,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     </div>
   </section>
 
-  <section aria-label="Les formules">
+  <section class="formules" aria-label="Les formules">
     <h2>Les formules</h2>
     <div class="plans">
       <article class="plan">
