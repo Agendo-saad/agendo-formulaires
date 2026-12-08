@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Votre plan Agendo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Page montrée en fin d'appel : ce que le client reçoit, puis les 2 formules. Même style que systeme.html. */
+:root {
+  --paper: #eef1f5;
+  --card: #ffffff;
+  --ink: #141c2b;
+  --muted: #5a6476;
+  --line: #d5dbe4;
+  --navy: #1f3864;
+  --navy-2: #2c4f8a;
+  --gold: #f2a541;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --r: 18px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.top { background: var(--navy); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { padding-block: 14px; }
+.brand { font: 800 24px/1 var(--display); }
+h1 { font: 800 clamp(32px, 5vw, 58px)/1.05 var(--display); margin: 44px 0 30px; letter-spacing: -.5px; }
+h1 em { font-style: normal; color: var(--navy-2); }
+h2 { font: 800 clamp(24px, 3vw, 32px)/1.15 var(--display); margin: 0 0 18px; }
+section { margin-bottom: 52px; }
+
+/* Les formules ne se voient pas à l'arrivée : la 1re partie remplit l'écran, il faut descendre un peu. */
+.first { min-height: calc(100vh - 150px); min-height: calc(100svh - 150px); margin-bottom: 0; }
+.formules { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 70px; }
+
+/* Le résultat */
+.goal { background: var(--navy); color: #fff; border-radius: var(--r); padding: 30px 28px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.goal b { font: 800 clamp(48px, 7vw, 80px)/1 var(--display); color: var(--gold); }
+.goal span { font: 800 clamp(22px, 3vw, 30px)/1.2 var(--display); }
+.goal small { display: block; font: 400 14px var(--body); color: #b9c7e2; margin-top: 6px; }
+
+/* Ce que vous recevez */
+.gets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.g { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.g b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin-bottom: 6px; }
+.g span { font-size: 15px; color: var(--muted); }
+
+/* Les 2 formules */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 26px; min-width: 0; display: flex; flex-direction: column; }
+.plan.best { border: 2px solid var(--navy); position: relative; }
+.plan .tag { position: absolute; top: -14px; left: 24px; background: var(--gold); color: var(--navy); font: 700 13px var(--body); letter-spacing: .5px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
+.plan h3 { font: 800 24px/1.2 var(--display); margin: 0 0 14px; color: var(--navy); }
+.price { font: 800 clamp(40px, 5vw, 54px)/1 var(--display); }
+.price small { font: 500 18px var(--body); color: var(--muted); }
+.per { color: var(--muted); font-size: 15px; margin: 6px 0 20px; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.plan li { padding-left: 28px; position: relative; font-size: 16.5px; }
+.plan li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--navy-2); font-weight: 700; }
+.plan li.star::before { content: "★"; color: var(--gold); }
+
+/* Petite ligne des conditions de la garantie */
+.cond { margin: auto 0 0; padding-top: 16px; font-size: 13.5px; color: var(--muted); }
+.cond a { color: var(--navy-2); }
+
+footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+
+@media (max-width: 960px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .plans, .gets { grid-template-columns: minmax(0, 1fr); }
+  .goal { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><div class="brand">Agendo</div></div></header>
+
+<main class="wrap">
+  <h1>Votre <em>plan</em></h1>
+
+  <section class="first" aria-label="Ce que vous recevez">
+    <h2>Ce que vous recevez chaque mois</h2>
+    <div class="gets">
+      <div class="g"><b>Des rendez-vous</b><span>Directement dans votre agenda</span></div>
+      <div class="g"><b>500 à 600 invitations</b><span>Personnalisées, envoyées depuis votre LinkedIn</span></div>
+      <div class="g"><b>Messages et relances</b><span>Écrits avec votre ton, envoyés pour vous</span></div>
+      <div class="g"><b>Chaque réponse traitée</b><span>Aucune réponse n'est oubliée</span></div>
+      <div class="g"><b>8 posts LinkedIn</b><span>Écrits pour vous à partir de vos idées</span></div>
+      <div class="g"><b>Un rapport chaque mois</b><span>Vos chiffres et ce qu'on change le mois suivant</span></div>
+      <div class="g"><b>Votre tableau de bord</b><span>Suivez tout en direct : prospects visés, réponses, rendez-vous</span></div>
+      <div class="g"><b>Un suivi chaque semaine</b><span>On vérifie que tout avance et on corrige si besoin</span></div>
+    </div>
+  </section>
+
+  <section class="formules" aria-label="Les formules">
+    <h2>Les formules</h2>
+    <div class="plans">
+      <article class="plan best">
+        <span class="tag">1er mois garanti</span>
+        <h3>Mensuel</h3>
+        <div class="price">247 € <small>/ mois</small></div>
+        <p class="per">Sans engagement</p>
+        <ul>
+          <li>Tout ce qui est ci-dessus</li>
+          <li>Vous arrêtez quand vous voulez</li>
+          <li class="star"><strong>Aucun rendez-vous qualifié le 1<sup>er</sup> mois ?</strong> On vous rembourse les 247 €</li>
+        </ul>
+        <p class="cond">Garantie valable si vous publiez vos posts, gardez votre compte connecté et un lien de réservation ouvert. Rendez-vous qualifié : une personne qui correspond à la cible définie ensemble au démarrage.</p>
+      </article>
+      <article class="plan">
+        <h3>3 mois</h3>
+        <div class="price">647 € <small>une fois</small></div>
+        <p class="per">Soit environ 216 € par mois</p>
+        <ul>
+          <li>Tout ce qui est ci-dessus, pendant 3 mois</li>
+          <li>Près de 100 € d'économie</li>
+        </ul>
+      </article>
+      <article class="plan best">
+        <span class="tag">Garanti</span>
+        <h3>6 mois</h3>
+        <div class="price">1 297 € <small>une fois</small></div>
+        <p class="per">Soit environ 216 € par mois</p>
+        <ul>
+          <li>Tout ce qui est ci-dessus, pendant 6 mois</li>
+          <li>Près de 200 € d'économie</li>
+          <li class="star"><strong>20 appels réservés garantis</strong> : sinon on continue gratuitement jusqu'au 20<sup>e</sup></li>
+        </ul>
+        <p class="cond">Garantie valable si vous publiez vos posts, gardez votre compte connecté et un lien de réservation ouvert (<a href="cgv.html">voir les conditions</a>).</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>Agendo · prospection LinkedIn pour dirigeants B2B</footer>
+</main>
+</body>
+</html>
