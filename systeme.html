@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Une seule idée par bloc : 4 étapes, tri et tests, un exemple chiffré, ce que fait le client, la sécurité. */
+/* Pitch méthode Cole Gordon : promesse (actuel → désiré), 4 piliers « la plupart / nous », puis la livraison. Aucun chiffre de résultat promis. */
 :root {
   --paper: #eef1f5;
   --card: #ffffff;
@@ -37,7 +37,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 va
 .pulse i { width: 10px; height: 10px; border-radius: 50%; background: #45d483; animation: ping 2s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(69,212,131,.6); } 70% { box-shadow: 0 0 0 10px rgba(69,212,131,0); } 100% { box-shadow: 0 0 0 0 rgba(69,212,131,0); } }
 
-h1 { font: 800 clamp(32px, 5vw, 58px)/1.05 var(--display); margin: 44px 0 12px; letter-spacing: -.5px; text-wrap: balance; max-width: 18ch; }
+h1 { font: 800 clamp(30px, 3.6vw, 46px)/1.1 var(--display); margin: 44px 0 56px; letter-spacing: -.5px; text-wrap: balance; max-width: none; }
 h1 em { font-style: normal; color: var(--navy-2); }
 .lead { font-size: 19px; color: var(--muted); margin: 0 0 36px; max-width: 46ch; }
 h2 { font: 800 clamp(24px, 3vw, 32px)/1.15 var(--display); margin: 0 0 18px; text-wrap: balance; }
@@ -58,16 +58,6 @@ section { margin-bottom: 56px; }
 .wk.good .bars i { background: #f2a541; }
 
 
-/* Les 4 étapes */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 22px; position: relative; min-width: 0; }
-.step .num { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 21px var(--display); margin-bottom: 16px; }
-.step h3 { font: 800 22px/1.15 var(--display); margin: 0 0 8px; color: var(--navy); }
-.step p { margin: 0; color: var(--muted); font-size: 16px; }
-.step:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 45px; width: 22px; height: 3px; background: var(--navy-2); }
-.flow { position: absolute; right: -22px; top: 40px; width: 22px; height: 13px; overflow: hidden; }
-.flow i { position: absolute; top: 3px; left: -7px; width: 7px; height: 7px; border-radius: 50%; background: var(--navy-2); animation: run 1.4s linear infinite; }
-@keyframes run { to { left: 24px; } }
 
 /* Tri et tests */
 .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
@@ -87,18 +77,6 @@ section { margin-bottom: 56px; }
 .ab .lose b { color: var(--drop); }
 .ab .new { border-style: dashed; color: var(--muted); }
 
-/* Exemple chiffré */
-.example { background: var(--navy); color: #fff; border-radius: var(--r); padding: 32px 30px; }
-.example h2 { color: #fff; margin-bottom: 6px; }
-.example .sub { color: #c4d1ea; margin: 0 0 26px; font-size: 16px; }
-.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.f { background: rgba(255,255,255,.08); border-radius: 14px; padding: 20px 18px; min-width: 0; }
-.f b { display: block; font: 800 clamp(34px, 4vw, 48px)/1 var(--display); font-variant-numeric: tabular-nums; }
-.f span { display: block; margin-top: 8px; font-size: 16px; color: #dbe4f5; }
-.f.goal { background: #fff; color: var(--navy); }
-.f.goal span { color: var(--ink); }
-.note { margin: 18px 0 0; font-size: 14px; color: #b9c7e2; }
-
 /* Vous / protection / bonus */
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; min-width: 0; }
@@ -109,44 +87,74 @@ section { margin-bottom: 56px; }
 .box.you { border: 2px solid var(--navy); }
 
 
-/* Progression mois par mois */
-.months-title { font: 800 22px/1.2 var(--display); margin: 34px 0 16px; }
-.months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
-.m { background: rgba(255,255,255,.08); border-radius: 14px; padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.m .bar { height: 90px; display: flex; align-items: flex-end; margin-bottom: 12px; }
-.m .bar::before { content: ""; width: 100%; height: var(--h); background: #fff; border-radius: 8px 8px 3px 3px; opacity: .9; }
-.m b { font: 500 14px var(--body); color: #b9c7e2; }
-.m strong { font: 800 21px var(--display); }
-.m span { font-size: 15px; color: #dbe4f5; }
 
-/* Tout ce que vous recevez */
-.gets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.g { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
-.g b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin-bottom: 6px; }
-.g span { font-size: 15px; color: var(--muted); }
-.gets .g:last-child { grid-column: span 2; } /* 7 cartes : la dernière remplit la ligne */
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+/* Promesse */
+.promise { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 18px; align-items: stretch; margin: 0 0 48px; }
+.pfrom, .pto { border-radius: var(--r); padding: 22px 24px; }
+.pfrom { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.pto { background: var(--navy); color: #fff; }
+.pfrom b, .pto b { display: block; font: 700 13px var(--body); letter-spacing: .6px; text-transform: uppercase; margin-bottom: 8px; }
+.pto b { color: #f2a541; }
+.pfrom p, .pto p { margin: 0; font-size: 18px; }
+.today { margin: 0 0 10px; padding-left: 18px; font-size: 17px; display: grid; gap: 4px; }
+.tsum { font-size: 16px !important; color: var(--ink); }
+.pto strong { color: #fff; }
+.see { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+.see a { font: 600 15px var(--body); color: var(--navy); background: var(--sky); padding: 8px 14px; border-radius: 99px; text-decoration: none; }
+.see a::after { content: " →"; }
+.see a:hover { background: var(--navy); color: #fff; }
+/* Pages de démo ouvertes par-dessus la présentation (même onglet : rien à repartager sur Meet).
+   Chaque page reste chargée quand on la ferme : la recherche continue pendant qu'on présente. */
+.layer { position: fixed; inset: 0; z-index: 50; background: var(--paper); display: flex; flex-direction: column; }
+.layer[hidden] { display: none; }
+.layer .bar { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; }
+.layer .bar button { font: 600 15px var(--body); background: #fff; color: var(--navy); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+.layer .bar span { font-size: 14.5px; color: #c9d5ec; }
+.layer iframe { flex: 1; width: 100%; border: 0; }
+.demo-pill { position: fixed; right: 18px; bottom: 18px; z-index: 40; font: 600 15px var(--body); background: var(--navy); color: #fff; border: 0; border-radius: 99px; padding: 12px 18px; cursor: pointer; box-shadow: 0 8px 24px rgba(20,28,43,.25); }
+.demo-pill[hidden] { display: none; }
+.parrow { display: grid; place-items: center; font: 800 34px var(--display); color: var(--navy-2); }
 
-footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+/* Piliers */
+.pillar { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; margin-bottom: 22px; }
+.pillar .num { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 25px var(--display); }
+.pillar h2 { margin-bottom: 16px; }
+.pillar h2 small { display: block; font: 600 13px var(--body); letter-spacing: .6px; text-transform: uppercase; color: var(--navy-2); margin-bottom: 4px; }
+.vs { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.them, .us { border-radius: 14px; padding: 16px 18px; font-size: 16.5px; }
+.them { background: #f8eeec; border: 1px solid #ecd3ce; }
+.us { background: #eef8f2; border: 1px solid #c8e6d4; }
+.them b, .us b { display: block; font: 700 13px var(--body); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
+.them b { color: var(--drop); }
+.us b { color: var(--keep); }
+.them p, .us p { margin: 0; }
+.them strong { color: var(--drop); }
+.us strong { color: var(--keep); }
+.visual { margin-top: 18px; }
+.pillar .sieve { max-width: 220px; gap: 4px; }
+.pillar.future { border-style: dashed; }
+.kicker { font: 800 22px/1.2 var(--display); color: var(--navy); margin: 40px 0 16px; }
+
+/* Livraison */
+.delivery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.d { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.d b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin-bottom: 8px; }
+.d ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; display: grid; gap: 6px; }
+.small2 { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 14px; margin-top: 14px; }
 
 @media (max-width: 960px) {
   .rythme { grid-template-columns: minmax(0, 1fr); }
-  .steps, .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .step:nth-child(2)::after, .step:nth-child(2) .flow { display: none; }
-  .three, .lab, .two { grid-template-columns: minmax(0, 1fr); }
-  .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab, .vs, .small2 { grid-template-columns: minmax(0, 1fr); }
+  .delivery { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   body { font-size: 16px; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .step::after, .flow { display: none !important; }
-  .example { padding: 24px 18px; }
-  .months, .gets { grid-template-columns: minmax(0, 1fr); }
-  .gets .g:last-child { grid-column: auto; }
-  .m .bar { height: 50px; }
+  .promise { grid-template-columns: minmax(0,1fr); }
+  .parrow { transform: rotate(90deg); }
+  .pillar { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 18px; }
   .ab div { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .pulse i, .flow i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse i { animation: none; } }
 </style>
 </head>
 <body>
@@ -154,108 +162,91 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 <header class="top">
   <div class="wrap">
     <div class="brand">Agendo</div>
-    <div class="pulse"><i></i><span id="pulseText">Le système tourne en ce moment</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <h1>Comment on remplit <em>votre agenda</em> grâce à LinkedIn</h1>
-  <p class="lead">Tout se fait depuis votre compte LinkedIn, sans que vous ayez à y passer du temps.</p>
 
-  <section class="rythme" aria-label="La méthode Rythme 125">
+  <section class="promise" aria-label="L'objectif">
+    <div class="pfrom"><b>Aujourd'hui</b><ul class="today"><li>Vous attendez le bouche-à-oreille,</li><li>ou vous prospectez vous-même, quand vous avez le temps,</li><li>ou vous voulez simplement déléguer cette partie.</li></ul><p class="tsum">Résultat : de nouveaux clients certains mois, presque rien d'autres.</p></div>
+    <div class="parrow" aria-hidden="true">→</div>
+    <div class="pto"><b>L'objectif</b><p>Un agenda qui se remplit de rendez-vous avec des prospects qualifiés grâce à LinkedIn, <strong>sans que vous y passiez votre temps.</strong></p></div>
+  </section>
+
+  <article class="pillar">
+    <div class="num">1</div>
     <div>
-      <span class="tag">Notre méthode</span>
-      <h2>La méthode <b>Rythme 125</b></h2>
-      <p><strong>Environ 125 invitations par semaine, sans jamais s'arrêter.</strong></p>
-      <p>C'est la régularité qui remplit l'agenda.</p>
+      <h2>Méthode Rythme 125</h2>
+      <div class="vs">
+        <div class="them"><b>Ce que font la plupart</b><p>Ils prospectent quand ils ont le temps : beaucoup une semaine, rien les trois suivantes. Résultat : les conversations arrivent par vagues. <strong>Et au final, un mois plein, puis un mois vide.</strong></p></div>
+        <div class="us"><b>Ce qu'on fait à la place</b><p>Environ 125 invitations par semaine, sans jamais s'arrêter, avec des messages personnalisés, à votre image. Résultat : des conversations chaque semaine. <strong>Et au final, un agenda qui se remplit plus régulièrement.</strong></p></div>
+      </div>
+      <div class="visual rythme">
+        <div>
+          <span class="tag">Notre méthode</span>
+          <p><strong>C'est la régularité qui remplit l'agenda.</strong></p>
+        </div>
+        <div class="weeks" aria-hidden="true">
+          <div class="wk"><span><b>Ce que font la plupart</b></span><div class="bars"><i style="height:90%"></i><i style="height:10%"></i><i style="height:3%"></i><i style="height:70%"></i><i style="height:5%"></i><i style="height:3%"></i><i style="height:3%"></i><i style="height:85%"></i><i style="height:15%"></i><i style="height:3%"></i><i style="height:60%"></i><i style="height:3%"></i></div></div>
+          <div class="wk good"><span><b>Rythme 125</b></span><div class="bars"><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i></div></div>
+        </div>
+      </div>
     </div>
-    <div class="weeks" aria-hidden="true">
-      <div class="wk"><span><b>Ce que font la plupart</b></span><div class="bars"><i style="height:90%"></i><i style="height:10%"></i><i style="height:3%"></i><i style="height:70%"></i><i style="height:5%"></i><i style="height:3%"></i><i style="height:3%"></i><i style="height:85%"></i><i style="height:15%"></i><i style="height:3%"></i><i style="height:60%"></i><i style="height:3%"></i></div></div>
-      <div class="wk good"><span><b>Rythme 125</b></span><div class="bars"><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i><i style="height:62%"></i></div></div>
-    </div>
-  </section>
+  </article>
 
-  <section aria-label="Les 4 étapes">
-    <div class="steps">
-      <article class="step">
-        <div class="num">1</div>
-        <h3>On trouve vos futurs clients</h3>
-        <p>Chaque jour, on cherche les dirigeants qui correspondent à votre client idéal. On garde seulement les bons.</p>
-        <div class="flow"><i></i></div>
-      </article>
-      <article class="step">
-        <div class="num">2</div>
-        <h3>On les invite</h3>
-        <p>Environ 25 invitations personnalisées par jour, envoyées depuis votre LinkedIn.</p>
-        <div class="flow"><i></i></div>
-      </article>
-      <article class="step">
-        <div class="num">3</div>
-        <h3>On discute avec eux</h3>
-        <p>On envoie les messages, on relance et on répond à chaque réponse, avec votre ton.</p>
-        <div class="flow"><i></i></div>
-      </article>
-      <article class="step">
-        <div class="num">4</div>
-        <h3>Ils réservent un rendez-vous</h3>
-        <p>Les intéressés prennent rendez-vous directement dans votre agenda.</p>
-      </article>
+  <article class="pillar">
+    <div class="num">2</div>
+    <div>
+      <h2>Parler aux bonnes personnes</h2>
+      <div class="vs">
+        <div class="them"><b>Ce que font la plupart</b><p>Ils publient sur LinkedIn et attendent que les clients viennent. Résultat : quelques « j'aime » de gens qu'ils connaissent déjà. <strong>Et au final, aucun nouveau client.</strong></p></div>
+        <div class="us"><b>Ce qu'on fait à la place</b><p>On va chercher directement les dirigeants qui ressemblent à votre client idéal, et on trie fort. Résultat : vous parlez à des inconnus qualifiés. <strong>Et au final, des clients qui ne dépendent plus de votre réseau.</strong></p></div>
+      </div>
+      <p class="see"><a href="marche.html" data-open="marche">Voir votre marché</a><a href="demo.html" data-open="demo">Démo en direct</a></p>
     </div>
-  </section>
+  </article>
 
-  <section class="lab" aria-label="Tri et tests">
-    <div class="box">
-      <h2>On trie énormément</h2>
-      <p>Sur 100 profils trouvés, on n'en garde qu'environ la moitié. Les autres ne correspondent pas assez à votre cible ou ne sont pas actifs sur LinkedIn.</p>
-      <div class="sieve" id="sieve" aria-hidden="true"></div>
-      <div class="legend"><span class="k">gardés</span><span>retirés</span></div>
+  <p class="kicker">Et quand les prospects commencent à répondre…</p>
+
+  <article class="pillar future">
+    <div class="num">3</div>
+    <div>
+      <h2>Ne laisser filer aucune conversation</h2>
+      <div class="vs">
+        <div class="them"><b>Ce que font la plupart</b><p>Quand les réponses arrivent, ils répondent tard ou oublient de relancer. Résultat : la conversation refroidit. <strong>Et au final, des prospects intéressés sont perdus.</strong></p></div>
+        <div class="us"><b>Ce qu'on fait à la place</b><p>On répond et on relance avec votre ton, et les intéressés réservent directement dans votre agenda. Résultat : chaque conversation est suivie jusqu'au bout. <strong>Et au final, plus de rendez-vous avec les mêmes invitations.</strong></p></div>
+      </div>
+      <p class="see"><a href="demo.html#reponses" data-open="demo" data-hash="reponses">Voir les messages et les réponses</a></p>
     </div>
-    <div class="box">
-      <h2>On teste plusieurs combinaisons en même temps</h2>
-      <p>Différentes cibles, différents messages. On regarde ce qui obtient le plus de réponses : on garde le meilleur, on retire le reste, et on teste une nouvelle idée.</p>
-      <div class="ab">
+  </article>
+
+  <article class="pillar future">
+    <div class="num">4</div>
+    <div>
+      <h2>Des résultats qui progressent chaque mois</h2>
+      <div class="vs">
+        <div class="them"><b>Ce que font la plupart</b><p>Quand un message marche, ils le gardent pendant des mois. Résultat : il s'use et les réponses baissent. <strong>Et au final, ils doivent repartir de zéro.</strong></p></div>
+        <div class="us"><b>Ce qu'on fait à la place</b><p>On teste plusieurs messages et plusieurs cibles en même temps, on garde le meilleur et on remplace ce qui ne marche pas, chaque semaine. <strong>Et au final, des résultats qui progressent avec le temps au lieu de s'essouffler.</strong></p></div>
+      </div>
+      <p class="see"><a href="tests.html" data-open="tests">Voir les tests en cours</a></p>
+      <div class="visual ab">
         <div class="win"><span>Cible 1 + message A</span><b>Gardé</b></div>
         <div class="lose"><span>Cible 1 + message B</span><b>Retiré</b></div>
-        <div class="win"><span>Cible 2 + message A</span><b>Gardé</b></div>
         <div class="new"><span>Cible 2 + message C</span><b>En test</b></div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <section class="example" aria-label="Exemple sur un mois">
-    <h2>Ce que ça donne en un mois</h2>
-    <p class="sub">Exemple typique pour un client</p>
-    <div class="funnel">
-      <div class="f"><b>500 à 600</b><span>dirigeants invités</span></div>
-      <div class="f"><b>≈ 150</b><span>acceptent l'invitation</span></div>
-      <div class="f"><b>≈ 30</b><span>conversations</span></div>
-      <div class="f goal"><b>2 à 7</b><span>rendez-vous par mois</span></div>
+  <section aria-label="Concrètement" style="margin-top:48px">
+    <h2>Concrètement</h2>
+    <div class="delivery">
+      <div class="d"><b>Au début</b><ul><li>Vous remplissez des formulaires par courriel : votre cible, le ton de vos messages, vos 8 posts.</li><li>Vous connectez votre LinkedIn (environ 5 minutes).</li><li>Vous recevez l'accès à votre tableau de bord.</li></ul></div>
+      <div class="d"><b>Chaque semaine</b><ul><li>Environ 125 invitations envoyées depuis votre compte.</li><li>On gère les messages et les relances.</li></ul></div>
+      <div class="d"><b>Chaque mois</b><ul><li>500 à 600 invitations envoyées depuis votre compte.</li><li>8 posts LinkedIn rédigés pour vous.</li><li>Un rapport : invitations, réponses, conversations, rendez-vous.</li></ul></div>
     </div>
-
-    <h3 class="months-title">Le début est plus lent, puis ça se stabilise</h3>
-    <div class="months">
-      <div class="m"><div class="bar" style="--h:38%"></div><b>Mois 1</b><strong>On apprend</strong><span>On teste les cibles et les messages.</span></div>
-      <div class="m"><div class="bar" style="--h:66%"></div><b>Mois 2</b><strong>On ajuste</strong><span>On garde ce qui marche, on retire le reste. Les résultats montent.</span></div>
-      <div class="m"><div class="bar" style="--h:100%"></div><b>Mois 3 et après</b><strong>Plus stable</strong><span>Plus on a de données, plus les résultats sont réguliers.</span></div>
-    </div>
-    <p class="note">Ce sont des estimations, pas une garantie : les résultats dépendent de votre cible et de votre offre.</p>
-  </section>
-
-  <section class="two" aria-label="Ce qu'il faut savoir">
-    <div class="box you">
-      <h2>Vous, vous faites seulement ça</h2>
-      <ul>
-        <li>Remplir un court formulaire sur votre activité</li>
-        <li>Connecter votre LinkedIn (environ 5 minutes)</li>
-        <li>Faire vos rendez-vous</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h2>Votre compte est protégé</h2>
-      <ul>
-        <li>On reste sous les limites de LinkedIn</li>
-        <li>On démarre doucement, puis on augmente</li>
-      </ul>
+    <div class="small2">
+      <div class="box you"><h2>Vous, vous faites seulement ça</h2><ul><li>Remplir les formulaires que vous recevez par courriel après avoir commencé</li><li>Valider, puis publier les 8 posts LinkedIn qu'on vous envoie chaque mois par courriel</li><li>Faire vos rendez-vous</li></ul></div>
     </div>
   </section>
 
@@ -263,27 +254,48 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 </main>
 
 <script>
+window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir un nouvel onglet
 (function () {
-  // Tamis : 100 points, environ la moitié gardés (ordre fixe, pas de hasard).
-  var keep = [0,2,3,6,8,11,12,15,17,18,21,24,25,27,30,31,34,36,39,40,42,45,47,48,51,53,56,57,59,62,63,66,68,70,73,74,77,79,80,82,85,86,89,91,94,95,97,99];
-  var sv = document.getElementById("sieve");
-  for (var n = 0; n < 100; n++) { var i = document.createElement("i"); if (keep.indexOf(n) > -1) i.className = "k"; sv.appendChild(i); }
 
-  // Petit signe de vie : moment de la dernière action du robot (aucun chiffre ni nom affiché).
-  var API = "https://vukexgjesgtoweahbgse.supabase.co/functions/v1/vitrine";
-  var rtf = new Intl.RelativeTimeFormat("fr", { numeric: "auto" });
-  function load() {
-    fetch(API, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-      var l = d.last || {};
-      var t = [l.search, l.analyse, l.campaign, l.reply].filter(Boolean).sort().pop();
-      if (!t) return;
-      var s = (Date.now() - new Date(t).getTime()) / 1000;
-      var a = s < 60 ? "à l'instant" : s < 3600 ? rtf.format(-Math.round(s / 60), "minute") : s < 86400 ? rtf.format(-Math.round(s / 3600), "hour") : rtf.format(-Math.round(s / 86400), "day");
-      document.getElementById("pulseText").textContent = "Système en marche · dernière action " + a;
-    }).catch(function () {});
+})();
+</script>
+<div class="layer" id="layer" hidden>
+  <div class="bar"><button type="button" id="closeLayer">← Retour à la présentation</button><span id="layerTitle"></span></div>
+</div>
+<button type="button" class="demo-pill" id="demoPill" hidden></button>
+<script>
+(function () {
+  var api = new URLSearchParams(location.search).get("api");
+  var layer = document.getElementById("layer"), frames = {}, pill = document.getElementById("demoPill");
+  var TITLES = { demo: "Démo en direct", marche: "Votre marché", rapport: "Exemple de rapport", tests: "Tests en parallèle" };
+  function open(name, hash) {
+    if (!frames[name]) {
+      var f = document.createElement("iframe");
+      f.src = name + ".html?embed=1" + (api ? "&api=" + encodeURIComponent(api) : "") + (hash ? "#" + hash : "");
+      f.title = TITLES[name]; layer.appendChild(f); frames[name] = f;
+    }
+    for (var k in frames) frames[k].hidden = k !== name;
+    document.getElementById("layerTitle").textContent = TITLES[name];
+    layer.hidden = false; document.body.style.overflow = "hidden";
+    // Le même onglet de démo sert au pilier 2 (recherche) et au pilier 3 (#reponses : messages seulement).
+    setTimeout(function () {
+      try { var w = frames[name].contentWindow, want = hash ? "#" + hash : ""; if (name === "demo" && w.location.hash !== want) w.location.hash = hash || ""; } catch (e) {}
+    }, 50);
   }
-  load();
-  setInterval(load, 60000);
+  function close() { layer.hidden = true; document.body.style.overflow = ""; }
+  document.getElementById("closeLayer").onclick = close;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-open]");
+    if (!a) return;
+    e.preventDefault(); open(a.dataset.open, a.dataset.hash);
+  });
+  // La démo prévient quand la recherche avance : un petit bouton en bas à droite le montre pendant qu'on présente.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.agendo !== "demo") return;
+    pill.hidden = false;
+    pill.textContent = e.data.state === "done" ? "✅ Démo : résultats prêts · Voir" : e.data.state === "error" ? "⚠️ Démo : à relancer" : "⏳ Démo : recherche en cours…";
+  });
+  pill.onclick = function () { open("demo"); };
 })();
 </script>
 </body>

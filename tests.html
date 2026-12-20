@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agendo · Plusieurs tests en même temps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Pilier 4 : plusieurs cibles × plusieurs messages testés en même temps, semaine après semaine.
+   Exemple d'illustration, clairement signalé : ni un vrai client, ni une promesse de résultat. */
+:root {
+  --paper: #eef1f5; --card: #fff; --ink: #141c2b; --muted: #5a6476; --line: #d5dbe4;
+  --navy: #1f3864; --navy-2: #2c4f8a; --sky: #dfe7f4; --keep: #1f8a4c; --drop: #b3412e; --gold: #f2a541;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --r: 18px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 18px; }
+.top { background: var(--navy); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font: 800 24px/1 var(--display); color: #fff; text-decoration: none; }
+.top nav a { color: #c9d5ec; font-size: 14.5px; margin-left: 16px; text-decoration: none; }
+.embed .top { display: none; }
+.ex { display: inline-block; background: #e6e9ee; color: var(--muted); font: 700 13px var(--body); letter-spacing: .5px; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; vertical-align: middle; }
+h1 { margin-top: 32px !important; }
+.banner { background: #fdf0dc; color: #8a5208; font-weight: 600; border-radius: 12px; padding: 10px 16px; margin: 26px 0 0; font-size: 15px; }
+h1 { font: 800 clamp(28px, 4vw, 44px)/1.1 var(--display); margin: 22px 0 6px; }
+.lead { color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
+.weeks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.weeks button { font: 600 16px var(--body); border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.weeks button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.weeks .next { background: var(--sky); border-color: var(--sky); color: var(--navy); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.col h2 { font: 800 19px/1.2 var(--display); margin: 0 0 2px; }
+.col .cib { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
+.col.paused { opacity: .55; }
+.col.fresh { border: 2px dashed var(--gold); }
+.t { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; transition: background .3s; }
+.t .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.t .hd b { font-size: 15.5px; }
+.t q { display: block; font-size: 14.5px; color: var(--muted); margin: 6px 0 8px; quotes: "« " " »"; }
+.pill { font: 700 12.5px var(--body); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.pill.test { background: var(--sky); color: var(--navy); }
+.pill.win { background: #e3f3e9; color: var(--keep); }
+.pill.stop { background: #f8e3df; color: var(--drop); }
+.pill.new { background: #fdf0dc; color: #8a5208; }
+.t.win { background: #f3faf6; border-color: #b9dfc8; }
+.t.stop { opacity: .6; }
+.t.stop q { text-decoration: line-through; }
+.nums { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.nums b { color: var(--ink); font-size: 15.5px; }
+.bar { height: 6px; background: var(--paper); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--navy-2); border-radius: 99px; transition: width .4s; }
+.t.win .bar i { background: var(--keep); }
+.t.stop .bar i { background: var(--drop); }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; margin-top: 18px; }
+.note .who { display: inline-block; font: 700 12.5px var(--body); letter-spacing: .6px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; background: #fdf0dc; color: #8a5208; margin-bottom: 8px; }
+.note ul { margin: 0; padding-left: 20px; }
+.note li { margin-bottom: 4px; }
+footer { color: var(--muted); font-size: 14px; padding: 24px 0 50px; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="systeme.html">Agendo</a>
+    <nav><a href="systeme.html">Le système</a><a href="demo.html">Démo en direct</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Plusieurs cibles, plusieurs messages, en même temps</h1>
+
+  <div class="weeks" id="weeks"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note" id="note"></div>
+  <footer>Agendo · exemple de tests en parallèle</footer>
+</main>
+<script>
+(function () {
+  // Pour chaque semaine : les cibles en cours et leurs messages (invitations, % acceptation, % réponse, statut).
+  var MSG = {
+    A: "Une phrase sur son cabinet, puis une question simple.",
+    B: "Un constat sur son métier, sans parler de nous.",
+    C: "Une question directe sur ses priorités du moment.",
+    D: "Une phrase sur sa ville et son marché local."
+  };
+  function m(k, inv, acc, rep, st) { return { k: k, inv: inv, acc: acc, rep: rep, st: st }; }
+  var WEEKS = [
+    { cols: [
+        { name: "Gérants de cabinet", cib: "Lyon", tests: [m("A", 30, null, null, "test"), m("B", 30, null, null, "test")] },
+        { name: "Associés", cib: "Grenoble", tests: [m("A", 30, null, null, "test"), m("B", 30, null, null, "test")] },
+        { name: "Directeurs financiers", cib: "Paris", tests: [m("A", 30, null, null, "test"), m("B", 30, null, null, "test")] }],
+      note: ["3 cibles et 2 messages par cible : 6 tests lancés en même temps.", "Trop tôt pour conclure : on attend d'avoir assez de réponses."] },
+    { cols: [
+        { name: "Gérants de cabinet", cib: "Lyon", tests: [m("A", 65, 48, 30, "test"), m("B", 65, 42, 15, "test")] },
+        { name: "Associés", cib: "Grenoble", tests: [m("A", 65, 45, 22, "test"), m("B", 65, 47, 25, "test")] },
+        { name: "Directeurs financiers", cib: "Paris", tests: [m("A", 65, 28, 10, "test"), m("B", 65, 30, 12, "test")] }],
+      note: ["Lyon : le message A répond deux fois mieux que le B.", "Paris : peu d'acceptations sur les deux messages, la cible ne réagit pas."] },
+    { cols: [
+        { name: "Gérants de cabinet", cib: "Lyon", tests: [m("A", 100, 50, 32, "win"), m("B", 100, 41, 14, "stop"), m("C", 25, null, null, "new")] },
+        { name: "Associés", cib: "Grenoble", tests: [m("A", 100, 45, 22, "test"), m("B", 100, 48, 26, "test")] },
+        { name: "Fondateurs d'agence", cib: "Bordeaux · nouvelle cible", fresh: true, tests: [m("A", 25, null, null, "new"), m("D", 25, null, null, "new")] }],
+      note: ["Lyon : on garde A, on arrête B et on lance C contre A.", "Paris arrêtée : on la remplace par une nouvelle cible, les fondateurs d'agence à Bordeaux.", "Je vous préviens de chaque changement."] },
+    { cols: [
+        { name: "Gérants de cabinet", cib: "Lyon", tests: [m("A", 135, 50, 33, "win"), m("C", 60, 52, 36, "test")] },
+        { name: "Associés", cib: "Grenoble", tests: [m("A", 135, 45, 21, "stop"), m("B", 135, 49, 30, "win")] },
+        { name: "Fondateurs d'agence", cib: "Bordeaux", tests: [m("A", 60, 46, 25, "test"), m("D", 60, 51, 34, "test")] }],
+      note: ["Lyon : le nouveau message C commence à faire mieux que A, on continue à comparer.", "Grenoble : B l'emporte, il devient le message de référence.", "Le mois suivant, on repart de ce qui a gagné : les résultats progressent au lieu de s'user."] }
+  ];
+  var LABEL = { test: "En test", win: "Gardé", stop: "Arrêté", new: "Nouveau" };
+  var cur = 0;
+  function pct(v) { return v == null ? "—" : v + " %"; }
+  // Nombres réels + pourcentage : acceptations sur les invitations, réponses sur les acceptations.
+  function nums(t) {
+    if (t.acc == null) return '<div class="nums"><span><b>' + t.inv + '</b> invitations</span><span>trop tôt pour conclure</span></div>';
+    var acc = Math.round(t.inv * t.acc / 100), rep = Math.round(acc * t.rep / 100);
+    return '<div class="nums"><span><b>' + t.inv + '</b> invitations</span><span><b>' + acc + '</b> acceptent (' + t.acc + ' %)</span><span><b>' + rep + '</b> répondent (' + t.rep + ' %)</span></div>';
+  }
+  function draw() {
+    var w = WEEKS[cur];
+    document.getElementById("weeks").innerHTML = WEEKS.map(function (_, i) {
+      return '<button class="' + (i === cur ? "on" : "") + '" data-w="' + i + '">Semaine ' + (i + 1) + "</button>"; }).join("") +
+      (cur < WEEKS.length - 1 ? '<button class="next" data-w="' + (cur + 1) + '">Semaine suivante →</button>' : "");
+    document.getElementById("grid").innerHTML = w.cols.map(function (c) {
+      return '<div class="col' + (c.fresh ? " fresh" : "") + '"><div class="cib">' + c.cib + "</div><h2>" + c.name + "</h2>" +
+        c.tests.map(function (t) {
+          return '<div class="t ' + t.st + '"><div class="hd"><b>Message ' + t.k + '</b><span class="pill ' + t.st + '">' + LABEL[t.st] + "</span></div>" +
+            "<q>" + MSG[t.k] + "</q>" +
+            nums(t) +
+            '<div class="bar"><i style="width:' + (t.rep == null ? 0 : Math.min(100, t.rep * 2.5)) + '%"></i></div></div>';
+        }).join("") + "</div>";
+    }).join("");
+    document.getElementById("note").innerHTML = '<span class="who">Ce que je décide cette semaine</span><ul>' +
+      w.note.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>";
+  }
+  document.addEventListener("click", function (e) { if (e.target.dataset.w) { cur = Number(e.target.dataset.w); draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>

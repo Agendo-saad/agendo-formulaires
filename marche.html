@@ -94,6 +94,8 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .answer { position: static; } }
 </style>
+<style>/* embed-hide : ouverte par-dessus la présentation, l'en-tête est inutile */ .embed .top { display: none; }</style>
+<script>if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window) document.documentElement.classList.add("embed");</script>
 </head>
 <body>
 
@@ -106,7 +108,6 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
 
 <main class="wrap">
   <h1>Votre marché est-il assez grand ?</h1>
-  <p class="lead">Combien de dirigeants correspondent à votre client idéal, et pendant combien de temps on peut les contacter.</p>
 
   <div class="grid">
     <section class="card" aria-label="Votre client idéal">

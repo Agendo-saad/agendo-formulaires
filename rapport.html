@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agendo · Exemple de rapport mensuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Exemple de rapport mensuel montré pendant le pitch (pilier 4). Chiffres d'illustration, clairement signalés :
+   ce n'est ni un vrai client ni une promesse de résultat. */
+:root {
+  --paper: #eef1f5; --card: #fff; --ink: #141c2b; --muted: #5a6476; --line: #d5dbe4;
+  --navy: #1f3864; --navy-2: #2c4f8a; --sky: #dfe7f4; --keep: #1f8a4c; --drop: #b3412e; --gold: #f2a541;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --r: 18px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
+.top { background: var(--navy); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font: 800 24px/1 var(--display); color: #fff; text-decoration: none; }
+.top nav a { color: #c9d5ec; font-size: 14.5px; margin-left: 16px; text-decoration: none; }
+.banner { background: #fdf0dc; color: #8a5208; font-weight: 600; border-radius: 12px; padding: 10px 16px; margin: 26px 0 0; font-size: 15px; }
+h1 { font: 800 clamp(28px, 4vw, 44px)/1.1 var(--display); margin: 22px 0 6px; }
+.lead { color: var(--muted); margin: 0 0 26px; }
+h2 { font: 800 22px/1.2 var(--display); margin: 0 0 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; margin-bottom: 20px; }
+.who { display: inline-block; font: 700 12.5px var(--body); letter-spacing: .6px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+.who.robot { background: var(--sky); color: var(--navy); }
+.who.human { background: #fdf0dc; color: #8a5208; }
+.funnel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.f { background: var(--paper); border-radius: 14px; padding: 14px; }
+.f b { display: block; font: 800 30px/1 var(--display); }
+.f span { font-size: 14px; color: var(--muted); }
+.f.rdv { background: var(--navy); color: #fff; } .f.rdv span { color: #c9d5ec; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.win { color: var(--keep); font-weight: 700; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin-bottom: 6px; }
+footer { color: var(--muted); font-size: 14px; padding: 20px 0 50px; }
+@media (max-width: 760px) { .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<style>/* embed-hide : ouverte par-dessus la présentation, l'en-tête est inutile */ .embed .top { display: none; }</style>
+<script>if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="systeme.html">Agendo</a>
+    <nav><a href="systeme.html">Le système</a><a href="marche.html">Votre marché</a><a href="demo.html">Démo en direct</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="banner">Exemple pour montrer à quoi ressemble le rapport. Les chiffres sont des illustrations, pas un vrai client ni une promesse de résultat.</p>
+  <h1>Rapport du mois · Cabinet Exemple</h1>
+  <p class="lead">Envoyé au début de chaque mois.</p>
+
+  <section class="card">
+    <span class="who robot">Les chiffres du mois</span>
+    <h2>De l'invitation au rendez-vous</h2>
+    <div class="funnel">
+      <div class="f"><b>500</b><span>invitations envoyées</span></div>
+      <div class="f"><b>150</b><span>acceptées</span></div>
+      <div class="f"><b>30</b><span>réponses</span></div>
+      <div class="f"><b>9</b><span>conversations avec un intéressé</span></div>
+      <div class="f rdv"><b>4</b><span>rendez-vous dans votre agenda</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="who robot">Les tests du mois</span>
+    <h2>Quel message a le mieux marché</h2>
+    <table>
+      <thead><tr><th>Version</th><th>Cible</th><th>Taux de réponse</th><th>Décision</th></tr></thead>
+      <tbody>
+        <tr><td>Message A</td><td>Gérants de cabinet, Lyon</td><td>8 %</td><td class="win">Gardé</td></tr>
+        <tr><td>Message B</td><td>Gérants de cabinet, Lyon</td><td>4 %</td><td>Arrêté</td></tr>
+        <tr><td>Message A</td><td>Associés, Grenoble</td><td>6 %</td><td>On continue</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <span class="who human">Ce que j'ai fait ce mois</span>
+      <h2>Le travail derrière</h2>
+      <ul>
+        <li>Relu et validé chaque réponse avant envoi.</li>
+        <li>Retiré 37 profils qui ne correspondaient pas (concurrents, trop petits).</li>
+        <li>Corrigé le message B, trop commercial.</li>
+        <li>Ralenti les envois une semaine pour protéger votre compte.</li>
+        <li>Relancé les 3 intéressés qui n'avaient pas réservé.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <span class="who human">Le mois prochain</span>
+      <h2>Ce qu'on change</h2>
+      <ul>
+        <li>On garde le message A et on teste une nouvelle accroche contre lui.</li>
+        <li>On ajoute une nouvelle cible : les directeurs administratifs et financiers.</li>
+        <li>On publie vos 8 posts sur le thème qui a fait le plus réagir.</li>
+      </ul>
+    </section>
+  </div>
+  <footer>Agendo · exemple de rapport mensuel</footer>
+</main>
+</body>
+</html>

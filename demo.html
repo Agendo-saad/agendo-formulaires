@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agendo · Démo en direct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Démo en direct pendant l'appel (écran partagé) : une vraie petite recherche sur la cible du prospect,
+   le tri du robot, puis ce que l'humain fait derrière (vérifier, corriger, répondre). Rien n'est envoyé sur LinkedIn. */
+:root {
+  --paper: #eef1f5; --card: #fff; --ink: #141c2b; --muted: #5a6476; --line: #d5dbe4;
+  --navy: #1f3864; --navy-2: #2c4f8a; --sky: #dfe7f4; --keep: #1f8a4c; --drop: #b3412e; --mid: #a86a12; --gold: #f2a541;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --r: 18px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)); }
+.top { background: var(--navy); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font: 800 24px/1 var(--display); color: #fff; text-decoration: none; }
+.top nav a { color: #c9d5ec; font-size: 14.5px; margin-left: 16px; text-decoration: none; }
+.top nav a:hover { color: #fff; }
+h1 { font: 800 clamp(30px, 4.5vw, 50px)/1.05 var(--display); margin: 40px 0 10px; letter-spacing: -.5px; }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 52ch; }
+h2 { font: 800 clamp(22px, 2.6vw, 28px)/1.15 var(--display); margin: 0 0 6px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin-bottom: 22px; }
+.who { display: inline-flex; align-items: center; gap: 8px; font: 700 12.5px var(--body); letter-spacing: .6px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+.who.robot { background: var(--sky); color: var(--navy); }
+.who.human { background: #fdf0dc; color: #8a5208; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+
+/* Formulaire */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+label small { font-weight: 400; color: var(--muted); }
+input { width: 100%; font: 16px var(--body); padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfe; color: var(--ink); }
+input:focus { outline: 2px solid var(--navy-2); outline-offset: 0; }
+.go { margin-top: 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+button { font: 600 16px var(--body); border: 0; border-radius: 12px; padding: 13px 22px; cursor: pointer; }
+.primary { background: var(--navy); color: #fff; }
+.primary:disabled { opacity: .5; cursor: wait; }
+.ghost { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 14px; text-decoration: underline; }
+.err { color: var(--drop); font-weight: 600; }
+.zones { margin-top: 16px; }
+.chosen { display: flex; gap: 8px; flex-wrap: wrap; min-height: 40px; align-items: center; margin-bottom: 6px; }
+.chosen button { background: var(--navy); color: #fff; font-size: 14.5px; padding: 7px 12px; border-radius: 99px; }
+.chosen button::after { content: " ×"; opacity: .7; }
+.zg { margin-top: 12px; }
+.zg b { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.zg div { display: flex; gap: 6px; flex-wrap: wrap; }
+.zg button { font-size: 14px; padding: 6px 11px; background: var(--paper); color: var(--ink); border-radius: 99px; border: 1px solid var(--line); }
+.zg button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.zg b { display: flex; align-items: center; gap: 10px; }
+.zg b a { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--navy-2); cursor: pointer; text-decoration: underline; font-weight: 600; }
+.zpick { position: relative; display: inline-block; }
+.zpanel { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; width: 300px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 30px rgba(20,28,43,.15); padding: 10px; }
+.zpanel input { margin-bottom: 8px; }
+.zlist { max-height: 300px; overflow-y: auto; }
+.zlist b { display: block; font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 8px 6px 4px; }
+.zlist button { display: block; width: 100%; text-align: left; background: none; color: var(--ink); font-size: 15.5px; padding: 8px 10px; border-radius: 8px; }
+.zlist button:hover { background: var(--sky); }
+.zlist button.on { color: var(--keep); font-weight: 600; }
+.zlist button.on::after { content: " ✓"; }
+.addz { background: var(--sky); color: var(--navy); padding: 10px 16px; }
+.fixed { animation: fixed 1.2s ease; }
+@keyframes fixed { 0% { box-shadow: 0 0 0 3px rgba(31,138,76,.5); } 100% { box-shadow: 0 0 0 0 rgba(31,138,76,0); } }
+
+/* Attente */
+.wait { display: none; }
+.wait.on { display: block; }
+.steps { display: grid; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.steps li { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+.steps li i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+.steps li.now { color: var(--ink); font-weight: 600; }
+.steps li.now i { border-color: var(--navy-2); border-top-color: transparent; animation: spin 1s linear infinite; }
+.steps li.done i { background: var(--keep); border-color: var(--keep); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.timer { font: 800 40px/1 var(--display); color: var(--navy); margin-top: 14px; }
+
+/* Résultats */
+.res { display: none; }
+.res.on { display: block; }
+.big { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 18px; }
+.stat { background: var(--paper); border-radius: 14px; padding: 14px 18px; min-width: 150px; }
+.stat b { display: block; font: 800 34px/1 var(--display); }
+.stat span { font-size: 14.5px; color: var(--muted); }
+.stat.k b { color: var(--keep); } .stat.d b { color: var(--drop); } .stat.h b { color: #8a5208; }
+.list { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1.2fr) minmax(0, 1.6fr) auto; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: #fff; }
+.row .sc { font: 700 13px var(--body); text-align: center; padding: 4px 0; border-radius: 99px; }
+.row.k .sc { background: #e3f3e9; color: var(--keep); }
+.row.m .sc { background: #fbefd9; color: var(--mid); }
+.row.x .sc { background: #f8e3df; color: var(--drop); }
+.row .nm b { display: block; }
+.row .nm span, .row .why { font-size: 14.5px; color: var(--muted); }
+.row.removed { opacity: .55; background: #fafafa; }
+.row.removed .nm b a { text-decoration: line-through; }
+.row .nm a { color: var(--ink); text-decoration: none; }
+.row .nm a:hover { text-decoration: underline; }
+.scw { text-align: center; }
+.stars { color: var(--gold); font-size: 15px; letter-spacing: 1px; margin-top: 4px; white-space: nowrap; }
+.row .nm .lk { display: inline-block; font: 600 12.5px var(--body); color: #fff; background: #0a66c2; padding: 2px 9px; border-radius: 99px; margin-left: 8px; white-space: nowrap; vertical-align: 2px; }
+.row .why b { color: var(--ink); font-weight: 600; }
+.reasons .note { align-self: center; margin-right: 4px; }
+.rm { font-size: 14px; padding: 7px 12px; background: #f8e3df; color: var(--drop); border-radius: 9px; }
+.rm.undo { background: var(--paper); color: var(--muted); }
+.tag-h { font-size: 13px; font-weight: 600; color: #8a5208; }
+.reasons { display: none; gap: 6px; flex-wrap: wrap; grid-column: 2 / -1; }
+.reasons.on { display: flex; }
+.reasons button { font-size: 13.5px; padding: 6px 10px; background: #fdf0dc; color: #8a5208; border-radius: 99px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--muted); font-size: 15px; }
+
+/* Message */
+.msg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bubble { border-radius: 14px; padding: 16px 18px; font-size: 16.5px; min-height: 120px; }
+.bubble.r { background: var(--sky); }
+.bubble.h { background: #fff; border: 2px dashed var(--gold); outline: none; }
+.bubble.h:focus { border-style: solid; }
+.cap { font: 700 12.5px var(--body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.pick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pick button { font-size: 14px; padding: 7px 12px; background: var(--paper); color: var(--ink); border-radius: 99px; }
+.pick button.on { background: var(--navy); color: #fff; }
+
+/* Conversation exemple */
+.ex { display: inline-block; background: #eee; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+.chat { display: grid; gap: 12px; max-width: 760px; }
+.line { border-radius: 14px; padding: 12px 16px; max-width: 85%; }
+.line.p { background: var(--paper); }
+.line.r { background: var(--sky); justify-self: end; }
+.line.h { background: #fff; border: 2px solid var(--gold); justify-self: end; }
+.line small { display: block; font-weight: 700; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+.acts { display: flex; gap: 8px; justify-content: flex-end; }
+.acts span { font-size: 14px; padding: 7px 12px; border-radius: 9px; background: var(--paper); }
+.acts span.on { background: #fdf0dc; color: #8a5208; font-weight: 600; }
+
+.note { font-size: 14.5px; color: var(--muted); }
+.embed .top { display: none; }
+#reponses[hidden], #premier[hidden] { display: none; }
+/* Pilier 3 : on ne montre que le message et la conversation */
+.only-msg #form, .only-msg #wait, .only-msg #res, .only-msg main > h1, .only-msg main > .lead { display: none !important; }
+.only-msg main { padding-top: 24px; }
+.book { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 16px; max-width: 340px; }
+.book > span:last-child { font-size: 13.5px; color: #c9d5ec; }
+.booked { justify-self: center; display: flex; flex-direction: column; gap: 2px; background: #e3f3e9; border: 1px solid #b9dfc8; border-radius: 14px; padding: 14px 18px; text-align: center; margin-top: 6px; }
+.booked b { color: var(--keep); }
+.booked span { font-size: 15px; }
+footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
+
+@media (max-width: 760px) {
+  .grid, .msg { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 92px minmax(0, 1fr); }
+  .row .why, .row > .act { grid-column: 2; }
+  .card { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="systeme.html" target="agendo-pitch">Agendo</a>
+    <nav><a href="systeme.html" target="agendo-pitch">Le système</a><a href="marche.html">Votre marché</a><a href="rapport.html">Exemple de rapport</a></nav>
+  </div>
+</header>
+
+<main class="wrap" lang="fr">
+  <h1>Démo en direct, sur votre cible</h1>
+
+  <!-- 1. La cible -->
+  <section class="card" id="form">
+    <h2>Votre cible</h2>
+    <p class="sub">Les mêmes informations que celles qu'on utilise pour une vraie campagne.</p>
+    <div class="grid">
+      <div><label for="titres">Postes visés <small>(séparés par des virgules)</small></label><input id="titres" placeholder="Gérant, Fondateur, Directeur"></div>
+      <div><label for="motCle">Secteur ou mot-clé <small>(1 ou 2 mots)</small></label><input id="motCle" placeholder="expert-comptable"></div>
+      <div><label for="prenom">Votre prénom</label><input id="prenom" placeholder="Paul"></div>
+      <div style="grid-column: 1 / -1"><label for="offre">Ce que vous proposez <small>(une phrase)</small></label><input id="offre" placeholder="un cabinet de conseil en gestion pour les TPE"></div>
+    </div>
+    <div class="zones">
+      <label>Où ? <small id="zsum">(toute la France)</small></label>
+      <div class="zg"><div><button type="button" data-all="1" id="allFr">Toute la France</button></div></div>
+      <div id="zoneGroups"></div>
+    </div>
+    <div class="go">
+      <button class="primary" id="run">Lancer la recherche</button>
+      <span class="err" id="err" role="alert"></span>
+      <button class="ghost" id="setcode" type="button">Code</button>
+    </div>
+  </section>
+
+  <!-- Attente -->
+  <section class="card wait" id="wait" aria-live="polite">
+    <span class="who robot">Le robot travaille</span>
+    <h2>Recherche en cours sur LinkedIn…</h2>
+    <ul class="steps">
+      <li id="s1"><i></i>Chercher les profils qui correspondent</li>
+      <li id="s2"><i></i>Lire chaque profil et le noter</li>
+      <li id="s3"><i></i>Écrire la première phrase pour les meilleurs</li>
+    </ul>
+    <div class="timer" id="timer">0 s</div>
+    <p class="note">Environ 1 minute. Vous pouvez revenir à la présentation : la recherche continue dans cet onglet.</p>
+  </section>
+
+  <div class="res" id="res">
+    <!-- 2. Le robot trie -->
+    <section class="card">
+      <span class="who robot">Ce que fait le robot</span>
+      <h2>Il trouve, il lit, il trie</h2>
+      <p class="sub">Sur une seule page de résultats. Une vraie campagne en lit des centaines, chaque semaine. Ci-dessous, ceux qu'il a écartés et pourquoi.</p>
+      <div class="big">
+        <div class="stat"><b id="nFound">0</b><span>profils lus</span></div>
+        <div class="stat k"><b id="nKeep">0</b><span>gardés par le robot</span></div>
+        <div class="stat d"><b id="nDrop">0</b><span>écartés</span></div>
+      </div>
+      <div class="list" id="dropList"></div>
+      <details id="allKept"><summary>Voir aussi les profils gardés</summary><div class="list" id="keepPreview" style="margin-top:10px"></div></details>
+    </section>
+
+    <!-- 3. L'humain vérifie -->
+    <section class="card">
+      <span class="who human">Ce que je fais ensuite</span>
+      <h2>Je vérifie chaque profil gardé</h2>
+      <p class="sub">Le robot lit vite, mais il ne connaît pas votre marché comme vous. Je repasse sur chaque profil gardé et je retire ceux qui ne vont pas. Cliquez sur un nom pour voir son vrai profil LinkedIn.</p>
+      <div class="big">
+        <div class="stat k"><b id="nFinal">0</b><span>validés pour la campagne</span></div>
+        <div class="stat h"><b id="nRemoved">0</b><span>retirés par moi</span></div>
+      </div>
+      <div class="list" id="keepList"></div>
+    </section>
+
+
+  </div>
+
+  <!-- 4. Le message -->
+  <section class="card" id="premier" hidden>
+    <span class="who human">Ce que fait l'équipe</span>
+    <h2>Le premier message, relu et corrigé</h2>
+    <div class="pick" id="pick"></div>
+    <div class="msg">
+      <div><div class="cap">Écrit par le robot</div><div class="bubble r" id="msgRobot"></div></div>
+      <div><div class="cap">Après relecture (cliquez pour modifier)</div><div class="bubble h" id="msgHuman" contenteditable="true" spellcheck="true" lang="fr"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. Quand il répond -->
+  <section class="card" id="reponses" hidden>
+    <span class="who human">Ce que fait l'équipe</span>
+    <h2>Quand un prospect répond <span class="ex">Exemple</span></h2>
+    <p class="sub">Aucune réponse ne part sans être relue : le robot propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
+    <div class="chat">
+      <div class="line p"><small>Le prospect</small>Bonjour, pourquoi pas. Vous faites quoi exactement ?</div>
+      <div class="line r"><small>Proposé par le robot</small><span id="cvRobot">Bonjour Claire, nous aidons les cabinets comme le vôtre à gagner en temps sur leur gestion. Seriez-vous disponible pour un échange de 30 minutes ?</span></div>
+      <div class="acts"><span>Envoyer</span><span class="on">Modifier</span><span>Ignorer</span></div>
+      <div class="line h"><small>Envoyé après correction</small><span id="cvHuman">Bonjour Claire, en deux mots : on reprend la partie gestion que les gérants de cabinet n'ont plus le temps de faire. Est-ce que ce serait intéressant qu'on en parle 30 minutes ?</span></div>
+      <div class="line p"><small>Le prospect</small>Oui, pourquoi pas.</div>
+      <div class="line h"><small>Envoyé</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
+        <span class="book"><b>📅 Réserver 30 min avec <span class="me">vous</span></b><span>Votre lien de rendez-vous</span></span></div>
+      <div class="booked"><b>✅ Nouveau rendez-vous dans votre agenda</b><span><span id="cvWho">Claire D.</span> · mardi, 10 h 00 à 10 h 30</span><span>Vous recevez la fiche sur le prospect pour préparer l'appel.</span></div>
+    </div>
+    <p class="note" style="margin-top:14px" id="cvNote">Conversation inventée pour l'exemple.</p>
+  </section>
+
+  <footer>Agendo · démo réalisée en direct · aucun message n'est envoyé depuis cette page</footer>
+</main>
+
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var API = qs.get("api") || "https://vukexgjesgtoweahbgse.supabase.co/functions/v1/demo";
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "agendo-demo-code";
+  // Ouverte par-dessus la présentation : on cache l'en-tête et on prévient la page des piliers.
+  var EMBED = qs.get("embed") === "1" && window.parent !== window;
+  if (EMBED) document.documentElement.classList.add("embed");
+  // La conversation (pilier 3) ne s'affiche que quand on vient du bouton du pilier 3.
+  // La conversation reprend le prospect choisi pour le premier message, l'offre et le prénom tapés plus haut.
+  function fillConversation() {
+    var p = data && chosen ? data.people.filter(function (x) { return x.id === chosen; })[0] : null;
+    if (!p) return;
+    var first = (p.name || "").split(" ")[0];
+    var offre = $("offre").value.trim().replace(/[.\s]+$/, "");
+    var co = p.company ? String(p.company).trim() : "votre entreprise";
+    $("cvRobot").textContent = "Bonjour " + first + ", nous aidons les entreprises comme " + co + " à se développer. Seriez-vous disponible pour un échange de 30 minutes ?";
+    $("cvHuman").textContent = "Bonjour " + first + ", en deux mots" + (offre ? ", ce que je fais : " + offre + ". Vu votre activité chez " + co + ", je pense que ça peut vous parler." : " : je pense que ce que je fais peut vous parler, vu votre activité chez " + co + ".") + " Est-ce que ce serait intéressant qu'on en parle 30 minutes ?";
+    $("cvWho").textContent = p.name;
+    $("cvNote").textContent = "Exemple construit avec " + p.name + ", trouvé dans la recherche. Ses réponses sont imaginées.";
+  }
+  $("offre").addEventListener("input", fillConversation);
+  function showReponses() {
+    var on = location.hash === "#reponses";
+    document.documentElement.classList.toggle("only-msg", on);
+    if (!on) { $("premier").hidden = true; $("reponses").hidden = true; return; }
+    $("reponses").hidden = false; $("premier").hidden = !data; fillConversation();
+    setTimeout(function () { window.scrollTo(0, 0); }, 60);
+  }
+  window.addEventListener("hashchange", showReponses);
+  setTimeout(showReponses, 0);
+  function tell(state) { if (EMBED) window.parent.postMessage({ agendo: "demo", state: state }, location.origin); }
+  var data = null, removed = {}, chosen = null;
+
+  // Zones : toutes les régions, grandes villes, outre-mer et pays francophones ; plusieurs choix possibles.
+  var ZONES = {
+    "Régions": ["Auvergne-Rhône-Alpes", "Bourgogne-Franche-Comté", "Bretagne", "Centre-Val de Loire", "Corse", "Grand Est", "Hauts-de-France",
+      "Île-de-France", "Normandie", "Nouvelle-Aquitaine", "Occitanie", "Pays de la Loire", "Provence-Alpes-Côte d'Azur"],
+    "Grandes villes": ["Paris", "Lyon", "Marseille", "Toulouse", "Nice", "Nantes", "Montpellier", "Strasbourg", "Bordeaux", "Lille", "Rennes",
+      "Reims", "Toulon", "Grenoble", "Dijon", "Angers", "Nîmes", "Clermont-Ferrand", "Le Mans", "Aix-en-Provence", "Brest", "Tours", "Amiens", "Limoges", "Annecy", "Metz", "Rouen", "Perpignan", "Orléans", "Caen", "Nancy"]
+  };
+  // Nom envoyé à LinkedIn : « Région, France », « Ville, France » ; les pays tels quels.
+  var FR = {}; ["Régions", "Grandes villes"].forEach(function (g) { ZONES[g].forEach(function (z) { FR[z] = 1; }); });
+  function linkedinName(z) { return /,\s*France$/i.test(z) ? z : z + ", France"; }
+  var zones = []; try { zones = JSON.parse(sessionStorage.getItem("demo-zones") || "[]"); } catch (e) {}
+  function drawZones() {
+    sessionStorage.setItem("demo-zones", JSON.stringify(zones));
+    $("zsum").textContent = zones.length ? "(" + zones.length + " choisie" + (zones.length > 1 ? "s" : "") + ")" : "(toute la France)";
+    $("allFr").className = zones.length ? "" : "on";
+    $("zoneGroups").innerHTML = ["Régions", "Grandes villes"].map(function (g) {
+      var all = ZONES[g].every(function (z) { return zones.indexOf(z) > -1; });
+      return '<div class="zg"><b>' + g + ' <a data-grp="' + g + '">' + (all ? "Tout retirer" : "Tout prendre") + '</a></b><div>' +
+        ZONES[g].map(function (z) { return '<button type="button" data-z="' + esc(z) + '" class="' + (zones.indexOf(z) > -1 ? "on" : "") + '">' + esc(z) + '</button>'; }).join("") +
+        '</div></div>';
+    }).join("");
+  }
+  function toggleZone(z) {
+    var i = zones.indexOf(z);
+    if (i > -1) zones.splice(i, 1);
+    else { zones.push(z); $("err").textContent = ""; }
+    drawZones();
+  }
+
+  // Les champs restent remplis si on recharge la page.
+  ["titres", "motCle", "prenom", "offre"].forEach(function (k) {
+    var v = sessionStorage.getItem("demo-" + k); if (v) $(k).value = v;
+    $(k).addEventListener("input", function () { sessionStorage.setItem("demo-" + k, $(k).value); });
+  });
+
+  function askCode() {
+    var c = prompt("Code de la démo :", localStorage.getItem(KEY) || "");
+    if (c !== null) localStorage.setItem(KEY, c.trim());
+    return localStorage.getItem(KEY);
+  }
+  $("setcode").onclick = askCode;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cls(score) { return score >= 75 ? "k" : score >= 50 ? "m" : "x"; }
+  function label(score) { return score >= 75 ? "Gardé" : score >= 50 ? "Douteux" : "Écarté"; }
+
+  var tick = null;
+  function waitOn() {
+    $("wait").classList.add("on"); $("res").classList.remove("on");
+    var t0 = Date.now();
+    ["s1", "s2", "s3"].forEach(function (s) { $(s).className = ""; });
+    $("s1").className = "now";
+    tick = setInterval(function () {
+      var s = Math.round((Date.now() - t0) / 1000);
+      $("timer").textContent = s + " s";
+      if (s > 32) { $("s1").className = "done"; $("s2").className = "now"; }
+      if (s > 42) { $("s2").className = "done"; $("s3").className = "now"; }
+    }, 500);
+    $("wait").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function waitOff() { clearInterval(tick); $("wait").classList.remove("on"); }
+
+  // Les résultats restent affichés si on revient sur l'onglet ou si on recharge la page.
+  try { var saved = JSON.parse(sessionStorage.getItem("demo-data") || "null"); if (saved && saved.people && saved.people.some(function (p) { return p.url; })) { data = saved; setTimeout(function () { render(); if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } }, 0); } } catch (e) {}
+
+  $("run").onclick = function () {
+    $("err").textContent = "";
+    var code = localStorage.getItem(KEY) || askCode();
+    if (!code) return;
+    var body = { code: code, titres: $("titres").value, motCle: $("motCle").value, lieux: zones.map(linkedinName), prenom: $("prenom").value, offre: $("offre").value };
+    if (!body.titres.trim() && !body.motCle.trim()) { $("err").textContent = "Indiquez au moins un poste ou un mot-clé."; return; }
+    $("run").disabled = true; waitOn(); document.title = "⏳ Recherche en cours · Agendo"; tell("running");
+    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        waitOff(); $("run").disabled = false;
+        if (x.status === 401) { localStorage.removeItem(KEY); $("err").textContent = "Code incorrect."; return; }
+        if (!x.ok) { tell("error"); $("err").textContent = x.j.error || "La recherche n'a pas abouti."; return; }
+        if (!x.j.people.length) { $("err").textContent = "Aucun profil trouvé : élargissez la zone ou les postes."; return; }
+        data = x.j; removed = {}; chosen = null; render();
+        try { sessionStorage.setItem("demo-data", JSON.stringify(data)); } catch (e) {}
+        document.title = "✅ Résultats prêts · Agendo"; tell("done");
+      })
+      .catch(function () { waitOff(); $("run").disabled = false; $("err").textContent = "Connexion impossible. Réessayez."; });
+  };
+
+  // Note du robot (0 à 4) affichée en étoiles sur 5 : 0 → 1 étoile, 4 → 5 étoiles.
+  function stars(score) {
+    var n = Math.round(score / 25) + 1, s = "";
+    for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
+    return '<div class="stars" title="Note du robot : ' + n + ' sur 5">' + s + '</div>';
+  }
+  function row(p, withRemove) {
+    var r = removed[p.id];
+    var badge = withRemove ? (r ? "Retiré" : "✓ Validé") : label(p.score);
+    var kind = withRemove ? (r ? "x" : "k") : cls(p.score);
+    var act = withRemove
+      ? (r ? '<div class="act"><button class="rm undo" data-undo="' + p.id + '">Le remettre</button></div>'
+           : '<div class="act"><button class="rm" data-rm="' + p.id + '">Je le retire</button></div>')
+      : '<div class="act"></div>';
+    var name = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" title="Ouvrir son profil LinkedIn">' + esc(p.name) + ' <span class="lk">in · Voir le profil ↗</span></a>' : esc(p.name);
+    var why = withRemove ? (r ? '<b>Retiré par moi :</b> ' + esc(r) : '<b>Robot :</b> ' + esc(p.reason)) : '<b>Pourquoi :</b> ' + esc(p.reason);
+    return '<div class="row ' + kind + (r ? " removed" : "") + '">' +
+      '<div class="scw"><div class="sc">' + badge + '</div>' + stars(p.score) + '</div>' +
+      '<div class="nm"><b>' + name + '</b><span>' + esc(p.title || "") + (p.company ? " · " + esc(p.company) : "") + '</span></div>' +
+      '<div class="why">' + why + '</div>' + act +
+      (withRemove ? '<div class="reasons" id="why' + p.id + '"><span class="note">Pourquoi je le retire :</span>' +
+        ["Concurrent", "Déjà client", "Entreprise trop petite", "Pas le bon profil", "Hors zone"].map(function (w) {
+          return '<button data-id="' + p.id + '" data-w="' + w + '">' + w + '</button>'; }).join("") + '</div>' : "") +
+      '</div>';
+  }
+
+  function render() {
+    var kept = data.people.filter(function (p) { return p.score >= 75; });
+    var drop = data.people.filter(function (p) { return p.score < 75; });
+    $("nFound").textContent = data.found; $("nKeep").textContent = kept.length; $("nDrop").textContent = drop.length;
+    $("dropList").innerHTML = drop.length ? drop.map(function (p) { return row(p, false); }).join("") : '<p class="note">Aucun profil écarté sur cette page : la cible est déjà précise.</p>';
+    $("keepPreview").innerHTML = kept.map(function (p) { return row(p, false); }).join("");
+    $("keepList").innerHTML = kept.map(function (p) { return row(p, true); }).join("");
+    var nRem = Object.keys(removed).length;
+    $("nRemoved").textContent = nRem; $("nFinal").textContent = kept.length - nRem;
+    renderMsg(kept);
+    if (location.hash === "#reponses") $("premier").hidden = false;
+    $("res").classList.add("on");
+  }
+
+  function fullMsg(p, opening) {
+    var first = (p.name || "").split(" ")[0];
+    var me = $("prenom").value.trim();
+    return first + ", " + (opening || "je vois que vous êtes " + (p.title || "dirigeant") + (p.company ? " chez " + p.company : "") + ".") +
+      " Je me permets de vous écrire car j'accompagne des dirigeants comme vous. Est-ce un sujet pour vous en ce moment ?" + (me ? "\n\n" + me : "");
+  }
+
+  function renderMsg(kept) {
+    var withOpen = kept.filter(function (p) { return p.opening && !removed[p.id]; }).slice(0, 4);
+    if (!withOpen.length) withOpen = kept.filter(function (p) { return !removed[p.id]; }).slice(0, 1);
+    if (!chosen || removed[chosen] || !withOpen.some(function (p) { return p.id === chosen; })) chosen = withOpen.length ? withOpen[0].id : null;
+    $("pick").innerHTML = withOpen.map(function (p) { return '<button data-pick="' + p.id + '" class="' + (p.id === chosen ? "on" : "") + '">' + esc(p.name) + '</button>'; }).join("");
+    var p = data.people.filter(function (x) { return x.id === chosen; })[0];
+    var txt = p ? fullMsg(p, p.opening) : "";
+    $("msgRobot").innerText = txt;
+    fillConversation();
+    if (!$("msgHuman").dataset.for || $("msgHuman").dataset.for !== String(chosen)) { $("msgHuman").innerText = txt; $("msgHuman").dataset.for = String(chosen); }
+  }
+
+  // Correction automatique de l'orthographe quand on quitte un champ (Claude, via le robot de démo).
+  function fix(el, get, set) {
+    var txt = get();
+    if (!txt.trim() || el.dataset.ok === txt) return;
+    var code = localStorage.getItem(KEY); if (!code) return;
+    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: code, action: "corriger", texte: txt }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || get() !== txt) return; // il a retapé entre-temps : on ne touche à rien
+        el.dataset.ok = j.texte;
+        if (j.texte !== txt) { set(j.texte); el.classList.remove("fixed"); void el.offsetWidth; el.classList.add("fixed");
+          if (el.tagName === "INPUT") sessionStorage.setItem("demo-" + el.id, j.texte); }
+      }).catch(function () {});
+  }
+  ["titres", "motCle", "offre"].forEach(function (k) {
+    var el = $(k); el.setAttribute("spellcheck", "true");
+    var go = function () { fix(el, function () { return el.value; }, function (v) { el.value = v; }); };
+    var wait = null;
+    el.addEventListener("blur", go);
+    // Aussi pendant qu'on écrit : dès qu'on s'arrête de taper une seconde et demie.
+    el.addEventListener("input", function () { clearTimeout(wait); wait = setTimeout(go, 1500); });
+  });
+  $("msgHuman").addEventListener("blur", function () {
+    var el = $("msgHuman"); fix(el, function () { return el.innerText; }, function (v) { el.innerText = v; });
+  });
+
+  function meName() { var v = $("prenom").value.trim(); document.querySelectorAll(".me").forEach(function (s) { s.textContent = v || "vous"; }); }
+  $("prenom").addEventListener("input", meName); meName();
+  drawZones();
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.dataset.z) toggleZone(t.dataset.z);
+    if (t.dataset.all) { zones = []; drawZones(); }
+    if (t.dataset.grp) {
+      var g = ZONES[t.dataset.grp], all = g.every(function (z) { return zones.indexOf(z) > -1; });
+      zones = all ? zones.filter(function (z) { return g.indexOf(z) < 0; }) : zones.concat(g.filter(function (z) { return zones.indexOf(z) < 0; }));
+      drawZones();
+    }
+    if (t.dataset.rm) { var box = $("why" + t.dataset.rm); if (box) box.classList.toggle("on"); }
+    if (t.dataset.w) { removed[t.dataset.id] = t.dataset.w; render(); }
+    if (t.dataset.undo) { delete removed[t.dataset.undo]; render(); }
+    if (t.dataset.pick) { chosen = Number(t.dataset.pick); $("msgHuman").dataset.for = ""; render(); }
+  });
+})();
+</script>
+</body>
+</html>
