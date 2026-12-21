@@ -82,6 +82,37 @@ button { font: 600 16px var(--body); border: 0; border-radius: 12px; padding: 13
 .steps li.done i { background: var(--keep); border-color: var(--keep); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .timer { font: 800 40px/1 var(--display); color: var(--navy); margin-top: 14px; }
+/* Radar : l'écran d'attente pendant la recherche */
+#wait.card { background: radial-gradient(120% 140% at 0% 0%, #2c4f8a 0%, #172a4d 55%, #0f1d38 100%); border: 0; color: #fff; overflow: hidden; }
+.radar-box { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 34px; align-items: center; }
+.radar { position: relative; width: 240px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(126,200,255,.10) 0%, rgba(126,200,255,.02) 70%); box-shadow: inset 0 0 0 1px rgba(126,200,255,.35), 0 0 40px rgba(80,170,255,.18); }
+.radar .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(126,200,255,.25); inset: 0; margin: auto; }
+.radar .r1 { width: 33%; height: 33%; } .radar .r2 { width: 66%; height: 66%; } .radar .r3 { width: 100%; height: 100%; border: 0; }
+.radar::before, .radar::after { content: ""; position: absolute; background: rgba(126,200,255,.2); }
+.radar::before { left: 50%; top: 0; bottom: 0; width: 1px; } .radar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.radar .sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(110,220,255,.55), rgba(110,220,255,0) 70deg, transparent 360deg); animation: sweep 2.6s linear infinite; }
+.radar .core { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #7fe3ff; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 12px #7fe3ff; }
+.radar .blip { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #f2a541; box-shadow: 0 0 10px #f2a541; opacity: 0; animation: blip 2.6s ease-out infinite; }
+.radar .b1 { left: 68%; top: 22%; animation-delay: .25s; } .radar .b2 { left: 80%; top: 58%; animation-delay: .75s; }
+.radar .b3 { left: 40%; top: 78%; animation-delay: 1.3s; } .radar .b4 { left: 18%; top: 45%; animation-delay: 1.8s; } .radar .b5 { left: 33%; top: 16%; animation-delay: 2.3s; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes blip { 0% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1.4); } 25% { transform: scale(1); } 90% { opacity: .15; } 100% { opacity: 0; } }
+.who.ai { background: rgba(126,200,255,.14); color: #bfe9ff; border: 1px solid rgba(126,200,255,.35); }
+.who.ai .dot { width: 8px; height: 8px; border-radius: 50%; background: #7fe3ff; box-shadow: 0 0 8px #7fe3ff; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+#wait h2 { color: #fff; }
+#wait .target { color: #c9d5ec; margin: 4px 0 16px; }
+#wait .target b { color: #fff; font-weight: 600; }
+#wait .steps li { color: #8fa3c4; }
+#wait .steps li i { border-color: rgba(201,213,236,.35); }
+#wait .steps li.now { color: #fff; }
+#wait .steps li.now i { border-color: #7fe3ff; border-top-color: transparent; }
+#wait .steps li.done { color: #c9d5ec; }
+#wait .steps li.done i { background: #3ec27a; border-color: #3ec27a; }
+#wait .timer { color: #7fe3ff; }
+#wait .note { color: #8fa3c4; }
+@media (max-width: 760px) { .radar-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: left; } .radar { width: 190px; } }
+@media (prefers-reduced-motion: reduce) { .radar .sweep, .radar .blip, .who.ai .dot { animation: none; } .radar .blip { opacity: .8; } }
 
 /* Résultats */
 .res { display: none; }
@@ -196,26 +227,37 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
 
   <!-- Attente -->
   <section class="card wait" id="wait" aria-live="polite">
-    <span class="who robot">Le robot travaille</span>
-    <h2>Recherche en cours sur LinkedIn…</h2>
-    <ul class="steps">
-      <li id="s1"><i></i>Chercher les profils qui correspondent</li>
-      <li id="s2"><i></i>Lire chaque profil et le noter</li>
-      <li id="s3"><i></i>Écrire la première phrase pour les meilleurs</li>
-    </ul>
-    <div class="timer" id="timer">0 s</div>
-    <p class="note">Environ 1 minute. Vous pouvez revenir à la présentation : la recherche continue dans cet onglet.</p>
+    <div class="radar-box">
+      <div class="radar" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="sweep"></span>
+        <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span><span class="blip b4"></span><span class="blip b5"></span>
+        <span class="core"></span>
+      </div>
+      <div class="radar-txt">
+        <span class="who ai"><span class="dot"></span>Radar · notre IA de recherche</span>
+        <h2>Radar cherche vos futurs clients…</h2>
+        <p class="target" id="radarTarget"></p>
+        <ul class="steps">
+          <li id="s1"><i></i>Radar repère les profils qui correspondent</li>
+          <li id="s2"><i></i>Radar lit chaque profil et le note</li>
+          <li id="s3"><i></i>Radar écrit la première phrase pour les meilleurs</li>
+        </ul>
+        <div class="timer" id="timer">0 s</div>
+        <p class="note">Environ 1 minute. Vous pouvez revenir à la présentation : Radar continue dans cet onglet.</p>
+      </div>
+    </div>
   </section>
 
   <div class="res" id="res">
     <!-- 2. Le robot trie -->
     <section class="card">
-      <span class="who robot">Ce que fait le robot</span>
-      <h2>Il trouve, il lit, il trie</h2>
+      <span class="who robot">Ce que fait Radar</span>
+      <h2>Radar trouve, lit et trie</h2>
       <p class="sub">Sur une seule page de résultats. Une vraie campagne en lit des centaines, chaque semaine. Ci-dessous, ceux qu'il a écartés et pourquoi.</p>
       <div class="big">
         <div class="stat"><b id="nFound">0</b><span>profils lus</span></div>
-        <div class="stat k"><b id="nKeep">0</b><span>gardés par le robot</span></div>
+        <div class="stat k"><b id="nKeep">0</b><span>gardés par Radar</span></div>
         <div class="stat d"><b id="nDrop">0</b><span>écartés</span></div>
       </div>
       <div class="list" id="dropList"></div>
@@ -226,7 +268,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <section class="card">
       <span class="who human">Ce que je fais ensuite</span>
       <h2>Je vérifie chaque profil gardé</h2>
-      <p class="sub">Le robot lit vite, mais il ne connaît pas votre marché comme vous. Je repasse sur chaque profil gardé et je retire ceux qui ne vont pas. Cliquez sur un nom pour voir son vrai profil LinkedIn.</p>
+      <p class="sub">Radar lit vite, mais il ne connaît pas votre marché comme vous. Je repasse sur chaque profil gardé et je retire ceux qui ne vont pas. Cliquez sur un nom pour voir son vrai profil LinkedIn.</p>
       <div class="big">
         <div class="stat k"><b id="nFinal">0</b><span>validés pour la campagne</span></div>
         <div class="stat h"><b id="nRemoved">0</b><span>retirés par moi</span></div>
@@ -243,7 +285,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <h2>Le premier message, relu et corrigé</h2>
     <div class="pick" id="pick"></div>
     <div class="msg">
-      <div><div class="cap">Écrit par le robot</div><div class="bubble r" id="msgRobot"></div></div>
+      <div><div class="cap">Écrit par Radar</div><div class="bubble r" id="msgRobot"></div></div>
       <div><div class="cap">Après relecture (cliquez pour modifier)</div><div class="bubble h" id="msgHuman" contenteditable="true" spellcheck="true" lang="fr"></div></div>
     </div>
   </section>
@@ -252,10 +294,10 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   <section class="card" id="reponses" hidden>
     <span class="who human">Ce que fait l'équipe</span>
     <h2>Quand un prospect répond <span class="ex">Exemple</span></h2>
-    <p class="sub">Aucune réponse ne part sans être relue : le robot propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
+    <p class="sub">Aucune réponse ne part sans être relue : Radar propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
     <div class="chat">
       <div class="line p"><small>Le prospect</small>Bonjour, pourquoi pas. Vous faites quoi exactement ?</div>
-      <div class="line r"><small>Proposé par le robot</small><span id="cvRobot">Bonjour Claire, nous aidons les cabinets comme le vôtre à gagner en temps sur leur gestion. Seriez-vous disponible pour un échange de 30 minutes ?</span></div>
+      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Bonjour Claire, nous aidons les cabinets comme le vôtre à gagner en temps sur leur gestion. Seriez-vous disponible pour un échange de 30 minutes ?</span></div>
       <div class="acts"><span>Envoyer</span><span class="on">Modifier</span><span>Ignorer</span></div>
       <div class="line h"><small>Envoyé après correction</small><span id="cvHuman">Bonjour Claire, en deux mots : on reprend la partie gestion que les gérants de cabinet n'ont plus le temps de faire. Est-ce que ce serait intéressant qu'on en parle 30 minutes ?</span></div>
       <div class="line p"><small>Le prospect</small>Oui, pourquoi pas.</div>
@@ -356,6 +398,9 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     var t0 = Date.now();
     ["s1", "s2", "s3"].forEach(function (s) { $(s).className = ""; });
     $("s1").className = "now";
+    var tg = [$("titres").value.trim(), $("motCle").value.trim()].filter(Boolean).join(" · ");
+    var zn = zones.length ? zones.join(", ") : "toute la France";
+    $("radarTarget").innerHTML = "Cible : <b>" + esc(tg) + "</b> · " + esc(zn);
     tick = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
       $("timer").textContent = s + " s";
@@ -375,7 +420,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     if (!code) return;
     var body = { code: code, titres: $("titres").value, motCle: $("motCle").value, lieux: zones.map(linkedinName), prenom: $("prenom").value, offre: $("offre").value };
     if (!body.titres.trim() && !body.motCle.trim()) { $("err").textContent = "Indiquez au moins un poste ou un mot-clé."; return; }
-    $("run").disabled = true; waitOn(); document.title = "⏳ Recherche en cours · Agendo"; tell("running");
+    $("run").disabled = true; waitOn(); document.title = "⏳ Radar cherche… · Agendo"; tell("running");
     fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
@@ -394,7 +439,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   function stars(score) {
     var n = Math.round(score / 25) + 1, s = "";
     for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
-    return '<div class="stars" title="Note du robot : ' + n + ' sur 5">' + s + '</div>';
+    return '<div class="stars" title="Note de Radar : ' + n + ' sur 5">' + s + '</div>';
   }
   function row(p, withRemove) {
     var r = removed[p.id];
@@ -405,7 +450,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
            : '<div class="act"><button class="rm" data-rm="' + p.id + '">Je le retire</button></div>')
       : '<div class="act"></div>';
     var name = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" title="Ouvrir son profil LinkedIn">' + esc(p.name) + ' <span class="lk">in · Voir le profil ↗</span></a>' : esc(p.name);
-    var why = withRemove ? (r ? '<b>Retiré par moi :</b> ' + esc(r) : '<b>Robot :</b> ' + esc(p.reason)) : '<b>Pourquoi :</b> ' + esc(p.reason);
+    var why = withRemove ? (r ? '<b>Retiré par moi :</b> ' + esc(r) : '<b>Radar :</b> ' + esc(p.reason)) : '<b>Pourquoi :</b> ' + esc(p.reason);
     return '<div class="row ' + kind + (r ? " removed" : "") + '">' +
       '<div class="scw"><div class="sc">' + badge + '</div>' + stars(p.score) + '</div>' +
       '<div class="nm"><b>' + name + '</b><span>' + esc(p.title || "") + (p.company ? " · " + esc(p.company) : "") + '</span></div>' +
