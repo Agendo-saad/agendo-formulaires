@@ -92,6 +92,31 @@ h1 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); margin: 40px 0 10px
 .chip.col span { font-size: 14px; line-height: 1.3; color: var(--muted); }
 .chip.col[aria-pressed="true"] b, .chip.col[aria-pressed="true"] span { color: #fff; }
 footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+/* Radar : l'estimation du marché */
+.radar-big { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 18px; align-items: center; background: radial-gradient(120% 160% at 0% 0%, #2c4f8a 0%, #172a4d 60%, #0f1d38 100%) !important; overflow: hidden; }
+.radar-big .bigtxt { min-width: 0; }
+.radar-big .cap { display: block; }
+.who.ai { display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--body) !important; letter-spacing: .6px; text-transform: uppercase; padding: 5px 11px; border-radius: 99px; margin-bottom: 12px; background: rgba(126,200,255,.14); color: #bfe9ff !important; border: 1px solid rgba(126,200,255,.35); }
+.who.ai .dot { width: 8px; height: 8px; border-radius: 50%; background: #7fe3ff; box-shadow: 0 0 8px #7fe3ff; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.radar { position: relative; width: 132px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(126,200,255,.10), rgba(126,200,255,.02) 70%); box-shadow: inset 0 0 0 1px rgba(126,200,255,.35), 0 0 30px rgba(80,170,255,.18); }
+.radar i { position: absolute; display: block; }
+.radar .ring { inset: 0; margin: auto; border-radius: 50%; border: 1px solid rgba(126,200,255,.25); }
+.radar .r1 { width: 36%; height: 36%; } .radar .r2 { width: 70%; height: 70%; }
+.radar::before, .radar::after { content: ""; position: absolute; background: rgba(126,200,255,.2); }
+.radar::before { left: 50%; top: 0; bottom: 0; width: 1px; } .radar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.radar .sweep { inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(110,220,255,.55), rgba(110,220,255,0) 70deg, transparent 360deg); animation: sweep 3.2s linear infinite; }
+.radar .core { width: 8px; height: 8px; border-radius: 50%; background: #7fe3ff; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px #7fe3ff; }
+.radar .blip { width: 7px; height: 7px; border-radius: 50%; background: #f2a541; box-shadow: 0 0 8px #f2a541; opacity: 0; animation: blip 3.2s ease-out infinite; }
+.radar .b1 { left: 68%; top: 22%; animation-delay: .3s; } .radar .b2 { left: 78%; top: 60%; animation-delay: 1s; } .radar .b3 { left: 36%; top: 76%; animation-delay: 1.8s; } .radar .b4 { left: 20%; top: 38%; animation-delay: 2.6s; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes blip { 0% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1.4); } 25% { transform: scale(1); } 90% { opacity: .15; } 100% { opacity: 0; } }
+.answer .verdict, .answer .lines { transition: opacity .25s, filter .25s; }
+.answer.scanning .verdict, .answer.scanning .lines { opacity: .35; filter: blur(2px); }
+.answer.scanning .radar .sweep { animation-duration: .8s; }
+.answer.scanning .radar .blip { animation-duration: .8s; }
+.answer.scanning #onLi { font-size: 26px; color: #7fe3ff; }
+@media (prefers-reduced-motion: reduce) { .radar .sweep, .radar .blip, .who.ai .dot { animation: none !important; } .radar .blip { opacity: .8; } }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .answer { position: static; } }
 </style>
 <style>/* embed-hide : ouverte par-dessus la présentation, l'en-tête est inutile */ .embed .top { display: none; }</style>
@@ -180,7 +205,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     </section>
 
     <section class="answer" aria-live="polite" aria-label="Résultat">
-      <div class="box big"><b id="onLi">–</b><span>dirigeants de votre cible présents sur LinkedIn</span></div>
+      <div class="box big radar-big">
+        <div class="bigtxt">
+          <span class="who ai"><i class="dot"></i>Radar · notre IA de recherche</span>
+          <b id="onLi">–</b><span class="cap">dirigeants de votre cible présents sur LinkedIn</span>
+        </div>
+        <div class="radar" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="sweep"></i><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i><i class="blip b4"></i><i class="core"></i></div>
+      </div>
       <div class="box verdict" id="verdict"><h2 id="vTitle">–</h2><p id="vText"></p></div>
       <ul class="box lines">
         <li><b id="l1">–</b> entreprises correspondent à votre cible</li>
@@ -225,6 +256,25 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
   function round(v) { if (v < 100) return Math.round(v); var p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
   function sum(keys, table) { return keys.reduce(function (a, k) { return a + (table[k] || 0); }, 0); }
 
+  // Radar : courte animation d'estimation, puis le chiffre monte jusqu'au résultat.
+  var scanT = null, raf = null, ans = document.querySelector(".answer");
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showBig(v) {
+    var el = $("onLi"), final = v ? "≈ " + fmt.format(round(v)) : "0";
+    clearTimeout(scanT); cancelAnimationFrame(raf);
+    if (still) { el.textContent = final; return; }
+    ans.classList.add("scanning"); el.textContent = "Radar estime…";
+    scanT = setTimeout(function () {
+      ans.classList.remove("scanning");
+      var t0 = performance.now(), target = round(v);
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = k < 1 ? "≈ " + fmt.format(Math.round(target * e)) : final;
+        if (k < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }, 900);
+  }
+
   function render() {
     var s = state;
     var secShare = s.sec.indexOf("all") >= 0 ? 1 : sum(s.sec, SEC);
@@ -237,7 +287,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
     });
     $("l1").textContent = fmt.format(round(firms));
     $("l3").textContent = fmt.format(round(onLi));
-    $("onLi").textContent = onLi ? "≈ " + fmt.format(round(onLi)) : "0";
+    showBig(onLi);
 
     var months = onLi / PER_MONTH, v = $("verdict"), t, txt, cls;
     var dur = months >= 24 ? "≈ " + Math.floor(months / 12) + " ans" : months >= 1 ? "≈ " + Math.round(months) + " mois" : "moins d'1 mois";
