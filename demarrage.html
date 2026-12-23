@@ -53,7 +53,7 @@
     </section>
 
     <section class="card">
-      <h2>3. Vos clients idéaux</h2>
+      <h2>3. Votre ciblage : vos clients idéaux</h2>
       <p class="why">C'est la partie la plus importante : elle décide qui nous allons contacter.</p>
       <div class="field"><label class="q" for="postes">Quels postes contacter ? <span class="req">*</span><span class="hint">Exemple : dirigeant, gérant, directeur commercial, DRH.</span></label><input id="postes" name="postes" type="text" required></div>
       <div class="field"><label class="q" for="secteurs">Dans quels secteurs ? <span class="req">*</span></label><textarea id="secteurs" name="secteurs" required style="min-height:70px"></textarea></div>
@@ -69,21 +69,15 @@
       <div class="field"><label class="q" for="probleme">Le problème principal que vous réglez pour eux <span class="req">*</span><span class="hint">Avec les mots qu'ils utilisent eux-mêmes.</span></label><textarea id="probleme" name="probleme" required></textarea></div>
       <div class="field"><label class="q" for="exemples_clients">2 ou 3 exemples de clients idéaux<span class="hint">Le nom d'une entreprise ou le lien d'un profil LinkedIn qui ressemble à votre client parfait.</span></label><textarea id="exemples_clients" name="exemples_clients" style="min-height:70px"></textarea></div>
       <div class="field"><label class="q" for="exclusions">Qui ne faut-il surtout pas contacter ?<span class="hint">Vos clients actuels, vos partenaires, des concurrents, certains secteurs.</span></label><textarea id="exclusions" name="exclusions" style="min-height:70px"></textarea></div>
+      <div class="field"><label class="q" for="choix_prospects">Comment choisissez-vous les personnes à contacter ?<span class="hint">Les signes qui montrent qu'un prospect est bon. Vous pouvez aussi mettre 2 ou 3 liens de profils LinkedIn de prospects parfaits.</span></label><textarea id="choix_prospects" name="choix_prospects"></textarea></div>
+      <div class="field"><label class="q" for="profils_experts">3 à 5 personnes connues dans votre métier, que vos clients suivent sur LinkedIn<span class="hint">Collez les liens de leurs profils LinkedIn (un par ligne). Nous contacterons les gens qui réagissent à leurs posts et qui ressemblent à vos clients. Facultatif.</span></label><textarea id="profils_experts" name="profils_experts" style="min-height:70px"></textarea></div>
     </section>
 
     <section class="card">
-      <h2>4. Vos rendez-vous</h2>
-      <p class="why">Les prospects intéressés réservent directement dans votre agenda.</p>
-      <div class="field"><label class="q" for="lien_reservation">Votre lien de réservation <span class="req">*</span><span class="hint">Calendly, Google Agenda ou autre.</span></label><input id="lien_reservation" name="lien_reservation" type="url" required placeholder="https://"></div>
-      <div class="field"><label class="q" for="bon_rdv">Pour vous, c'est quoi un bon rendez-vous ? <span class="req">*</span><span class="hint">Exemple : un dirigeant de plus de 10 salariés qui a un projet dans les 3 mois.</span></label><textarea id="bon_rdv" name="bon_rdv" required></textarea></div>
-      <div class="field"><label class="q" for="questions_qualif">2 à 4 questions à poser avant le rendez-vous<span class="hint">Vous pouvez aussi les mettre dans votre page de réservation.</span></label><textarea id="questions_qualif" name="questions_qualif" style="min-height:70px"></textarea></div>
-      <div class="field"><label class="q" for="disponibilites">Vos disponibilités habituelles</label><input id="disponibilites" name="disponibilites" type="text" placeholder="Exemple : du mardi au jeudi, 9 h - 12 h"></div>
-      <div class="field"><label class="q" for="duree_rdv">Durée d'un premier rendez-vous</label><input id="duree_rdv" name="duree_rdv" type="text" placeholder="Exemple : 30 minutes en visio"></div>
-    </section>
-
-    <section class="card">
-      <h2>5. Pour répondre à vos prospects</h2>
-      <p class="why">Nous répondons en votre nom. Vos réponses ici évitent les approximations.</p>
+      <h2>4. Vos messages aux prospects</h2>
+      <p class="why">Nous écrivons et répondons en votre nom. Vos réponses ici nous aident à parler comme vous, sans approximation.</p>
+      <div class="field"><label class="q" for="messages_actuels">Montrez-nous des messages que vous avez déjà envoyés à des prospects et qui ont bien marché<span class="hint">Message LinkedIn, relance, e-mail ou réponse à un prospect : copiez-les tels que vous les avez envoyés. Nous repartons de ce qui marche déjà pour vous. Si vous n'en avez pas, laissez vide.</span></label><textarea id="messages_actuels" name="messages_actuels"></textarea></div>
+      <div class="field"><label class="q" for="rdv_mois">Combien de rendez-vous par mois ces messages vous apportent-ils ?<span class="hint">Une estimation suffit.</span></label><input id="rdv_mois" name="rdv_mois" type="text"></div>
       <div class="field"><label class="q" for="faq">Les questions qu'on vous pose souvent, et vos réponses</label><textarea id="faq" name="faq"></textarea></div>
       <div class="field"><label class="q" for="objections">Les objections fréquentes, et ce que vous répondez<span class="hint">Exemple : « C'est trop cher » → ce que vous dites en général.</span></label><textarea id="objections" name="objections"></textarea></div>
       <div class="field"><label class="q" for="cas_clients">Vos résultats clients que l'on peut citer<span class="hint">Avec des chiffres si possible, et seulement ceux que vous nous autorisez à mentionner.</span></label><textarea id="cas_clients" name="cas_clients"></textarea></div>
@@ -102,7 +96,25 @@
     </section>
 
     <section class="card">
-      <h2>6. Votre compte LinkedIn</h2>
+      <h2>5. Vos posts LinkedIn</h2>
+      <p class="why">Nous écrivons vos posts chaque mois. Chaque mois, vous recevrez aussi un court formulaire pour nous donner vos actualités.</p>
+      <div class="field"><label class="q" for="sujets_posts">Les sujets dont vous aimez parler</label><textarea id="sujets_posts" name="sujets_posts"></textarea></div>
+      <div class="field"><label class="q" for="ton_posts">Le style de vos posts<span class="hint">Exemple : pédagogique, avec des anecdotes, sans jargon.</span></label><input id="ton_posts" name="ton_posts" type="text"></div>
+      <div class="field"><label class="q" for="exemples_posts">Des posts que vous aimez (les vôtres ou d'autres)<span class="hint">Collez un lien ou le texte.</span></label><textarea id="exemples_posts" name="exemples_posts" style="min-height:70px"></textarea></div>
+    </section>
+
+    <section class="card">
+      <h2>6. Vos rendez-vous</h2>
+      <p class="why">Les prospects intéressés réservent directement dans votre agenda.</p>
+      <div class="field"><label class="q" for="lien_reservation">Votre lien de réservation <span class="req">*</span><span class="hint">Calendly, Google Agenda ou autre.</span></label><input id="lien_reservation" name="lien_reservation" type="url" required placeholder="https://"></div>
+      <div class="field"><label class="q" for="bon_rdv">Pour vous, c'est quoi un bon rendez-vous ? <span class="req">*</span><span class="hint">Exemple : un dirigeant de plus de 10 salariés qui a un projet dans les 3 mois.</span></label><textarea id="bon_rdv" name="bon_rdv" required></textarea></div>
+      <div class="field"><label class="q" for="questions_qualif">2 à 4 questions à poser avant le rendez-vous<span class="hint">Vous pouvez aussi les mettre dans votre page de réservation.</span></label><textarea id="questions_qualif" name="questions_qualif" style="min-height:70px"></textarea></div>
+      <div class="field"><label class="q" for="disponibilites">Vos disponibilités habituelles</label><input id="disponibilites" name="disponibilites" type="text" placeholder="Exemple : du mardi au jeudi, 9 h - 12 h"></div>
+      <div class="field"><label class="q" for="duree_rdv">Durée d'un premier rendez-vous</label><input id="duree_rdv" name="duree_rdv" type="text" placeholder="Exemple : 30 minutes en visio"></div>
+    </section>
+
+    <section class="card">
+      <h2>7. Votre compte LinkedIn</h2>
       <div class="field"><label class="q">Avez-vous LinkedIn Sales Navigator ?</label>
         <div class="choices">
           <label><input type="radio" name="sales_nav" value="Oui"> Oui</label>
@@ -129,19 +141,6 @@
         </div></div>
       <div class="field"><label class="q" for="outils_linkedin">Utilisez-vous des extensions ou des outils connectés à LinkedIn ?<span class="hint">Exemple : Waalaxy, Lemlist, Kaspr, Lusha, une extension Chrome. Ils peuvent faire bloquer votre compte. Si vous en utilisez, nous vous envoyons tout de suite par e-mail comment les retirer avant de commencer.</span></label><input id="outils_linkedin" name="outils_linkedin" type="text" placeholder="Aucun, ou lesquels"></div>
       <div class="field"><label class="q" for="invitations_main">Combien d'invitations envoyez-vous vous-même par semaine ?<span class="hint">Pendant la campagne, il faudra arrêter de le faire, pour protéger votre compte.</span></label><input id="invitations_main" name="invitations_main" type="text"></div>
-      <p class="why">Si vous prospectez déjà vous-même sur LinkedIn, ces 3 questions nous permettent de repartir de ce qui marche pour vous. Sinon, laissez-les vides.</p>
-      <div class="field"><label class="q" for="messages_actuels">Copiez les messages LinkedIn qui vous apportent des rendez-vous<span class="hint">Invitation, premier message, relance, tels que vous les envoyez.</span></label><textarea id="messages_actuels" name="messages_actuels"></textarea></div>
-      <div class="field"><label class="q" for="rdv_mois">En moyenne, combien de rendez-vous obtenez-vous par mois avec votre prospection LinkedIn ?<span class="hint">Une estimation suffit.</span></label><input id="rdv_mois" name="rdv_mois" type="text"></div>
-      <div class="field"><label class="q" for="choix_prospects">Comment choisissez-vous les personnes à contacter ?<span class="hint">Les signes qui montrent qu'un prospect est bon. Vous pouvez aussi mettre 2 ou 3 liens de profils LinkedIn de prospects parfaits.</span></label><textarea id="choix_prospects" name="choix_prospects"></textarea></div>
-      <div class="field"><label class="q" for="profils_experts">3 à 5 personnes connues dans votre métier, que vos clients suivent sur LinkedIn<span class="hint">Collez les liens de leurs profils LinkedIn (un par ligne). Nous contacterons les gens qui réagissent à leurs posts et qui ressemblent à vos clients. Facultatif.</span></label><textarea id="profils_experts" name="profils_experts" style="min-height:70px"></textarea></div>
-    </section>
-
-    <section class="card">
-      <h2>7. Vos posts LinkedIn</h2>
-      <p class="why">Nous écrivons vos posts chaque mois. Chaque mois, vous recevrez aussi un court formulaire pour nous donner vos actualités.</p>
-      <div class="field"><label class="q" for="sujets_posts">Les sujets dont vous aimez parler</label><textarea id="sujets_posts" name="sujets_posts"></textarea></div>
-      <div class="field"><label class="q" for="ton_posts">Le style de vos posts<span class="hint">Exemple : pédagogique, avec des anecdotes, sans jargon.</span></label><input id="ton_posts" name="ton_posts" type="text"></div>
-      <div class="field"><label class="q" for="exemples_posts">Des posts que vous aimez (les vôtres ou d'autres)<span class="hint">Collez un lien ou le texte.</span></label><textarea id="exemples_posts" name="exemples_posts" style="min-height:70px"></textarea></div>
     </section>
 
     <section class="card">
