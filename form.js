@@ -81,6 +81,76 @@
     }, 600);
   });
 
+  // Photos du mois : réduites sur l'appareil du client, puis envoyées une par une dès qu'il les choisit.
+  let uploading = 0;
+  const photoInput = $("#photos");
+  const photoMsg = (text) => { $("#photos-msg").textContent = text; };
+  const postPhoto = (body) =>
+    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t, f: "photo", m, ...body }) })
+      .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || "erreur"); return j; }));
+
+  function showPhoto(id, url) {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Photo envoyée";
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Retirer cette photo");
+    del.addEventListener("click", () => {
+      del.disabled = true;
+      postPhoto({ remove: id }).then(() => fig.remove()).catch(() => { del.disabled = false; photoMsg("La photo n'a pas pu être retirée. Réessayez."); });
+    });
+    fig.append(img, del);
+    $("#photos-list").append(fig);
+  }
+
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const src = URL.createObjectURL(file);
+      const img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(src); reject(new Error("photo illisible")); };
+      img.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k);
+        c.height = Math.round(img.naturalHeight * k);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(src);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = src;
+    });
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener("change", async () => {
+      const files = [...photoInput.files];
+      photoInput.value = "";
+      if (q.has("apercu") || !files.length) return;
+      const errors = [];
+      uploading++;
+      for (let i = 0; i < files.length; i++) {
+        photoMsg(`Envoi de la photo ${i + 1} sur ${files.length}…`);
+        try {
+          const url = await shrink(files[i]);
+          const { id } = await postPhoto({ data: url.split(",")[1] });
+          showPhoto(id, url);
+        } catch (e) {
+          errors.push(/maximum/.test(e.message) ? e.message : `« ${files[i].name} » n'a pas pu être envoyée (essayez en JPEG ou PNG)`);
+          if (/maximum/.test(e.message)) break;
+        }
+      }
+      uploading--;
+      const n = $("#photos-list").children.length;
+      photoMsg([n ? `${n} photo${n > 1 ? "s" : ""} bien reçue${n > 1 ? "s" : ""}.` : "", ...errors].filter(Boolean).join(" "));
+    });
+  }
+
   // Mode aperçu (?apercu) : pour voir le formulaire sans lien client. Rien n'est envoyé.
   if (q.has("apercu")) {
     const note = document.createElement("div");
@@ -116,6 +186,7 @@
       if (j.month) document.querySelectorAll("[data-month]").forEach((el) => (el.textContent = j.month));
       fill(j.prefill);
       fill(j.answers);
+      if (photoInput) (j.photos || []).forEach((p) => showPhoto(p.id, p.url));
       showInvite(j.invite_url);
       if (q.get("bienvenue") === "1") {
         const note = document.createElement("div");
@@ -138,6 +209,10 @@
     if (missing) {
       missing.focus();
       showError("Il manque une réponse obligatoire (marquée d'un *).");
+      return;
+    }
+    if (uploading) {
+      showError("Vos photos sont encore en cours d'envoi : attendez quelques secondes, puis réessayez.");
       return;
     }
     const btn = $("button.send");
