@@ -142,7 +142,41 @@ section { margin-bottom: 56px; }
 .d ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; display: grid; gap: 6px; }
 .small2 { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 14px; margin-top: 14px; }
 
+/* Forfaits : un bouton par situation, tout reste sur la même page (partage d'écran Google Meet) */
+/* Le prospect voit l'écran : 4 points avec un petit nom neutre, il ne sait pas qu'il existe d'autres forfaits. */
+#forfait { scroll-margin: 20px; }
+.sit { display: flex; gap: 6px; }
+.sit button { border: 0; background: none; padding: 8px 10px; cursor: default; font: 500 11px/1 var(--body); color: var(--muted); display: flex; flex-direction: column-reverse; align-items: center; gap: 7px; }
+.sit button::before { content: ""; display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--navy-2); }
+.offer { background: var(--card); border: 2px solid var(--navy); border-radius: var(--r); padding: 28px; margin-top: 18px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; scroll-margin: 20px; }
+.offer[hidden], .offer [hidden] { display: none; }
+.offer h3 { font: 800 24px/1.2 var(--display); margin: 0 0 14px; }
+.offer .price, .guar .nb { user-select: none; -webkit-user-select: none; }
+.offer .price { font: 800 clamp(44px, 5vw, 60px)/1 var(--display); color: var(--navy); }
+.offer .price small { font: 500 19px var(--body); color: var(--muted); }
+.offer .per { margin: 8px 0 18px; color: var(--muted); font-size: 16px; }
+.offer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 16.5px; }
+.offer li { padding-left: 27px; position: relative; }
+.offer li::before { content: "✓"; position: absolute; left: 0; color: var(--keep); font-weight: 700; }
+.guar { background: var(--navy); color: #fff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+.guar .tag { align-self: flex-start; background: #f2a541; color: var(--navy); font: 700 13px var(--body); letter-spacing: .6px; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
+.guar .nb { font: 800 clamp(56px, 7vw, 84px)/1 var(--display); color: #f2a541; margin: 16px 0 4px; }
+.guar .what { font: 800 21px/1.25 var(--display); margin: 0 0 12px; }
+.guar p { margin: 0; color: #c9d5ec; font-size: 16.5px; }
+.guar p.what { color: #fff; font-size: 21px; margin-bottom: 12px; }
+.guar p strong { color: #fff; }
+.regles { grid-column: 1 / -1; }
+.regles summary { display: inline-block; list-style: none; cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.regles summary::-webkit-details-marker { display: none; }
+.rg { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+.rg b { display: block; margin-bottom: 10px; }
+.offer .rg ul { font-size: 15.5px; }
+.step { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 20px; font-size: 16px; }
+.step button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font: 700 21px/1 var(--body); cursor: pointer; }
+.step b { min-width: 24px; text-align: center; font-size: 19px; }
+
 @media (max-width: 960px) {
+  .offer, .rg { grid-template-columns: minmax(0, 1fr); }
   .rythme { grid-template-columns: minmax(0, 1fr); }
   .lab, .vs, .small2 { grid-template-columns: minmax(0, 1fr); }
   .delivery { grid-template-columns: minmax(0, 1fr); }
@@ -248,13 +282,114 @@ section { margin-bottom: 56px; }
     </div>
   </section>
 
+  <section id="forfait" aria-label="Votre forfait" style="margin-top:48px">
+    <h2>Votre forfait</h2>
+    <div class="sit" id="sit">
+      <button type="button" data-p="demarrer">Départ</button>
+      <button type="button" data-p="demarrer10">Départ +</button>
+      <button type="button" data-p="deleguer">Stable</button>
+      <button type="button" data-p="plus">Volume</button>
+    </div>
+    <div class="offer" id="offer" hidden aria-live="polite">
+      <div>
+        <h3 id="oTitre"></h3>
+        <div class="price"><span id="oPrix"></span> € <small>/ mois</small></div>
+        <p class="per">Sans engagement : vous arrêtez quand vous voulez.</p>
+        <ul>
+          <li id="oInv"></li>
+          <li id="oDepuis"></li>
+          <li>Messages, relances et réponses gérés pour vous</li>
+          <li>Tableau de bord en direct et rapport chaque mois</li>
+        </ul>
+      </div>
+      <div class="guar">
+        <span class="tag">Garanti</span>
+        <div class="nb" id="oNb"></div>
+        <p class="what" id="oQuoi"></p>
+        <p>S'il en manque à la fin du mois, on vous rembourse la différence : <strong><span id="oRemb"></span> € par rendez-vous manquant.</strong></p>
+        <div class="step" id="oStep"><span>Vos rendez-vous aujourd'hui</span><button type="button" id="oMoins" aria-label="Un de moins">−</button><b id="oAuj"></b><button type="button" id="oPlus" aria-label="Un de plus">+</button></div>
+      </div>
+      <!-- Mêmes règles que l'article 9 de cgv.html : à changer aux deux endroits. -->
+      <details class="regles" id="oRegles">
+        <summary>Conditions de la garantie</summary>
+        <div class="rg">
+          <div>
+            <b>De votre côté</b>
+            <ul>
+              <li id="oConnecte">Vous gardez votre compte LinkedIn connecté.</li>
+              <li>Vous publiez tous les posts qu'on vous envoie.</li>
+              <li>Vous nous donnez accès à votre agenda en ligne.</li>
+              <li>Vous gardez au moins 5 créneaux libres par semaine.</li>
+              <li>Vous répondez sous 48 h aux prospects et à nos questions.</li>
+              <li>Vous ne changez ni de cible ni d'offre. Sinon, le mois repart à zéro.</li>
+              <li>Vous n'utilisez aucun autre outil de prospection sur LinkedIn.</li>
+            </ul>
+          </div>
+          <div>
+            <b>Comment on compte</b>
+            <ul>
+              <li>La garantie s'applique chaque mois, dès le premier.</li>
+              <li>Le 1<sup>er</sup> mois commence quand les premières invitations partent.</li>
+              <li>Un appel compte dès qu'il est réservé par une personne qu'on a contactée.</li>
+              <li>On fait le calcul à la fin de chaque mois (30 jours).</li>
+              <li>Si un engagement n'est pas respecté, la garantie ne s'applique pas ce mois-là.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <footer>Agendo · prospection LinkedIn pour dirigeants B2B</footer>
 </main>
 
 <script>
 window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir un nouvel onglet
+// Forfaits (choix de Saad, 2026-12-23) : 247 € par compte du client, 397 € par compte fourni, sauf client + fourni = 647 € 2 fournis = 797 € et 2 comptes du client = 497 €.
+// Garantie : même nombre qu'aujourd'hui (déléguer), 5 ou 10 (démarrer), le double entre 10 et 15 (plus), et jamais moins que ce qu'il fait aujourd'hui.
 (function () {
-
+  var $ = function (id) { return document.getElementById(id); }, MAX = 15;
+  var COMPTES = {
+    sien: { prix: 247, n: 1, depuis: "Envoyées depuis votre compte LinkedIn" },
+    fourni: { prix: 397, n: 1, depuis: "Envoyées depuis un compte fourni" },
+    sienPlus: { prix: 647, n: 2, depuis: "Envoyées depuis votre compte et un compte fourni" },
+    sien2: { prix: 497, n: 2, depuis: "Envoyées depuis vos 2 comptes LinkedIn" },
+    fourni2: { prix: 797, n: 2, depuis: "Envoyées depuis 2 comptes fournis" }
+  };
+  var P = {
+    deleguer: { titre: "On s'occupe de tout, vous gardez vos rendez-vous", choix: ["sien", "sien2"], compte: "sien", auj: 4, max: 30, quoi: "sans y passer votre temps", g: function (p) { return p.auj; } },
+    demarrer: { titre: "On lance votre prospection LinkedIn", choix: ["sien", "fourni"], compte: "sien", quoi: "dès le premier mois", g: function () { return 5; } },
+    demarrer10: { titre: "On lance votre prospection LinkedIn", choix: ["sienPlus", "sien2", "fourni2"], compte: "sienPlus", quoi: "dès le premier mois", g: function () { return 10; } },
+    plus: { titre: "On augmente vos rendez-vous", choix: ["sienPlus", "sien2"], compte: "sienPlus", auj: 5, max: 30, quoi: "dès le premier mois", g: function (p) { return Math.max(p.auj, Math.min(MAX, Math.max(10, p.auj * 2))); } }
+  };
+  var cur = null;
+  function draw() {
+    var p = P[cur], choix = p.choix;
+    if (choix.indexOf(p.compte) < 0) p.compte = choix[0];
+    var c = COMPTES[p.compte], g = p.g(p);
+    $("oTitre").textContent = p.titre;
+    $("oPrix").textContent = c.prix;
+    $("oInv").textContent = "Environ " + (c.n === 2 ? "1 000" : "500") + " invitations par mois";
+    $("oDepuis").textContent = c.depuis;
+    $("oConnecte").textContent = p.compte === "sien2" ? "Vous gardez vos 2 comptes LinkedIn connectés." : "Vous gardez votre compte LinkedIn connecté.";
+    $("oConnecte").hidden = p.compte === "fourni" || p.compte === "fourni2";
+    $("oNb").textContent = g;
+    $("oQuoi").textContent = "rendez-vous réservé" + (g > 1 ? "s" : "") + " par mois, " + p.quoi;
+    $("oRemb").textContent = (c.prix / g).toLocaleString("fr-FR", { minimumFractionDigits: c.prix % g ? 2 : 0, maximumFractionDigits: 2 });
+    $("oStep").hidden = !p.auj; $("oAuj").textContent = p.auj || "";
+  }
+  function montrer(nom) { cur = nom; $("offer").hidden = false; $("oRegles").open = false; draw(); $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  var boutons = document.querySelectorAll("#sit button");
+  boutons.forEach(function (b) { b.onclick = function () { montrer(b.dataset.p); b.blur(); }; });
+  // Touches 1 à 4 : même chose que les points.
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || !document.getElementById("layer").hidden) return;
+    var b = boutons[Number(e.key) - 1]; if (b) montrer(b.dataset.p);
+  });
+  // Clic sur le prix : pas de compte LinkedIn (Départ, Départ +) ou 2 comptes à eux, ex. 2 associés (Départ +, Stable, Volume).
+  $("oPrix").parentNode.onclick = function () { var p = P[cur], c = p.choix; p.compte = c[(c.indexOf(p.compte) + 1) % c.length]; draw(); };
+  $("oMoins").onclick = function () { var p = P[cur]; p.auj = Math.max(1, p.auj - 1); draw(); };
+  $("oPlus").onclick = function () { var p = P[cur]; p.auj = Math.min(p.max, p.auj + 1); draw(); };
 })();
 </script>
 <div class="layer" id="layer" hidden>

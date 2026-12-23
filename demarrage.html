@@ -109,6 +109,17 @@
       <h2>6. Vos rendez-vous</h2>
       <p class="why">Les prospects intéressés réservent directement dans votre agenda.</p>
       <div class="field"><label class="q" for="lien_reservation">Votre lien de réservation <span class="req">*</span><span class="hint">Calendly, Google Agenda ou autre.</span></label><input id="lien_reservation" name="lien_reservation" type="url" required placeholder="https://"></div>
+      <div class="field"><label class="q">Partagez votre agenda avec nous <span class="req">*</span><span class="hint">C'est ce qui nous permet de compter vos rendez-vous réservés pour votre garantie. Nous pouvons seulement le regarder, pas le modifier.</span></label>
+        <ol style="margin:0 0 10px;padding-left:20px;font-size:15px">
+          <li>Sur un ordinateur, ouvrez Google Agenda. À gauche, à côté de l'agenda où arrivent vos rendez-vous, cliquez sur les 3 points, puis « Paramètres et partage ».</li>
+          <li>Dans « Partagé avec », cliquez sur « Ajouter des personnes et des groupes » et mettez <b>agendo.prospection@gmail.com</b>.</li>
+          <li>Choisissez « Voir les détails des événements », puis « Envoyer ».</li>
+        </ol>
+        <p class="hint" style="margin:0 0 10px">Avec Calendly, partagez l'agenda qui y est relié. S'il contient aussi des choses personnelles, partagez plutôt un agenda réservé à vos rendez-vous. Vous utilisez Outlook ou un autre agenda ? Écrivez-nous à la même adresse, on vous aide.</p>
+        <div class="choices">
+          <label><input type="radio" name="agenda_partage" value="Oui" required> C'est fait</label>
+          <label><input type="radio" name="agenda_partage" value="Autre agenda, à voir ensemble"> J'ai un autre agenda, je vous écris</label>
+        </div></div>
       <div class="field"><label class="q" for="bon_rdv">Pour vous, c'est quoi un bon rendez-vous ? <span class="req">*</span><span class="hint">Exemple : un dirigeant de plus de 10 salariés qui a un projet dans les 3 mois.</span></label><textarea id="bon_rdv" name="bon_rdv" required></textarea></div>
       <div class="field"><label class="q" for="questions_qualif">2 à 4 questions à poser avant le rendez-vous<span class="hint">Vous pouvez aussi les mettre dans votre page de réservation.</span></label><textarea id="questions_qualif" name="questions_qualif" style="min-height:70px"></textarea></div>
       <div class="field"><label class="q" for="disponibilites">Vos disponibilités habituelles</label><input id="disponibilites" name="disponibilites" type="text" placeholder="Exemple : du mardi au jeudi, 9 h - 12 h"></div>
