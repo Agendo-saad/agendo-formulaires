@@ -16,15 +16,7 @@
 
   <form data-form="contenu" novalidate>
     <section class="card">
-      <h2>1. Vos résultats du mois</h2>
-      <p class="why">Pour mesurer ce que la prospection vous apporte vraiment.</p>
-      <div class="field"><label class="q" for="rdv_tenus">Combien de rendez-vous venus de LinkedIn ont vraiment eu lieu ce mois-ci ? <span class="req">*</span><span class="hint">Seulement ceux où la personne était présente.</span></label><input id="rdv_tenus" name="rdv_tenus" type="number" min="0" step="1" inputmode="numeric" required></div>
-      <div class="field"><label class="q" for="nouveaux_clients">Combien sont devenus clients (ou sont en bonne voie) ?</label><input id="nouveaux_clients" name="nouveaux_clients" type="number" min="0" step="1" inputmode="numeric"></div>
-      <div class="field"><label class="q" for="qualite_rdv">Ces rendez-vous étaient-ils de bonne qualité ? Qu'est-ce qui manquait ?</label><textarea id="qualite_rdv" name="qualite_rdv" style="min-height:70px"></textarea></div>
-    </section>
-
-    <section class="card">
-      <h2>2. Vos actualités</h2>
+      <h2>1. Vos actualités</h2>
       <div class="field"><label class="q" for="actualites">Ce qui s'est passé chez vous ce mois-ci<span class="hint">Nouveau client, projet terminé, recrutement, événement, nouvelle offre…</span></label><textarea id="actualites" name="actualites"></textarea></div>
       <div class="field"><label class="q" for="cas_client">Un résultat ou une histoire client à raconter<span class="hint">Le problème de départ, ce que vous avez fait, le résultat (avec chiffres si possible). Dites-nous si le nom du client peut être cité.</span></label><textarea id="cas_client" name="cas_client"></textarea></div>
       <div class="field"><label class="q" for="histoire_perso">Une histoire personnelle que vous accepteriez de partager<span class="hint">Un moment qui vous a marqué, une difficulté, un échec, une fierté, vos débuts, votre vie en dehors du travail. Ces posts montrent la personne derrière l'entreprise. Racontez-la en quelques lignes, seulement si vous êtes à l'aise.</span></label><textarea id="histoire_perso" name="histoire_perso"></textarea></div>
@@ -32,7 +24,7 @@
     </section>
 
     <section class="card">
-      <h2>3. Vos idées et votre expertise</h2>
+      <h2>2. Vos idées et votre expertise</h2>
       <div class="field"><label class="q" for="sujets">Les sujets dont vous voulez parler ce mois-ci</label><textarea id="sujets" name="sujets" style="min-height:70px"></textarea></div>
       <div class="field"><label class="q" for="conseils">Un conseil que vous donnez souvent à vos clients</label><textarea id="conseils" name="conseils" style="min-height:70px"></textarea></div>
       <div class="field"><label class="q" for="opinion">Une idée reçue de votre métier avec laquelle vous n'êtes pas d'accord</label><textarea id="opinion" name="opinion" style="min-height:70px"></textarea></div>
@@ -40,19 +32,6 @@
       <div class="field"><label class="q" for="matiere">Des textes qui parlent de votre travail<span class="hint">Copiez-collez ici tout ce que vous avez déjà : le compte rendu ou la retranscription d'un rendez-vous, des avis de clients, une étude de cas, le texte d'une vidéo, d'un podcast ou d'un article. Pas besoin de trier : nous y cherchons les bonnes histoires pour vos posts. Retirez avant les noms de personnes et les informations confidentielles.</span></label><textarea id="matiere" name="matiere"></textarea></div>
       <div class="field"><label class="q" for="photos">Vos photos du mois<span class="hint">C'est ce qui marche le mieux : de vraies photos de vous, au travail, avec votre équipe, à un événement, dans votre vie. Prises au téléphone, c'est parfait. Nous choisissons la bonne photo pour chaque post, et nous préparons une image pour les posts sans photo. 12 photos au maximum, avec l'accord des personnes qu'on y voit.</span></label><input id="photos" type="file" accept="image/*" multiple><div id="photos-list" class="photos"></div><p id="photos-msg" class="hint" role="status"></p></div>
       <div class="field"><label class="q" for="a_eviter">À éviter ce mois-ci</label><input id="a_eviter" name="a_eviter" type="text"></div>
-    </section>
-
-    <section class="card">
-      <h2>4. Votre avis sur notre travail</h2>
-      <div class="field"><label class="q">Êtes-vous satisfait de notre accompagnement ce mois-ci ?</label>
-        <div class="choices">
-          <label><input type="radio" name="satisfaction" value="5"> Très satisfait</label>
-          <label><input type="radio" name="satisfaction" value="4"> Satisfait</label>
-          <label><input type="radio" name="satisfaction" value="3"> Moyen</label>
-          <label><input type="radio" name="satisfaction" value="2"> Peu satisfait</label>
-          <label><input type="radio" name="satisfaction" value="1"> Pas satisfait</label>
-        </div></div>
-      <div class="field"><label class="q" for="commentaire">Qu'est-ce qu'on peut améliorer ?</label><textarea id="commentaire" name="commentaire" style="min-height:70px"></textarea></div>
     </section>
 
     <div class="actions">
@@ -68,6 +47,6 @@
   </div>
 </main>
 <footer>Agendo · Prospection LinkedIn pour dirigeants</footer>
-<script src="form.js?v=11"></script>
+<script src="form.js?v=12"></script>
 </body>
 </html>

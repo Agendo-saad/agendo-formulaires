@@ -64,7 +64,9 @@
   }
 
   function progress() {
-    const req = [...form.querySelectorAll("[required]")];
+    // Sans question obligatoire (posts du mois), la barre suit toutes les questions.
+    let req = [...form.querySelectorAll("[required]")];
+    if (!req.length) req = [...form.querySelectorAll("[name]")];
     const okCount = req.filter(filled).length;
     $(".progress i").style.width = (req.length ? Math.round((okCount / req.length) * 100) : 0) + "%";
   }
@@ -209,6 +211,10 @@
     if (missing) {
       missing.focus();
       showError("Il manque une réponse obligatoire (marquée d'un *).");
+      return;
+    }
+    if (!form.querySelector("[required]") && ![...form.querySelectorAll("[name]")].some(filled) && !$("#photos-list figure")) {
+      showError("Répondez à au moins une question : quelques lignes suffisent.");
       return;
     }
     if (uploading) {
