@@ -297,7 +297,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   <!-- 4. Le message -->
   <section class="card" id="premier" hidden>
     <h2>Radar propose, l'équipe modifie <span class="ex" id="exTag">Exemple</span></h2>
-    <div class="from">À partir de votre formulaire : <span>Votre offre</span><span>Votre cible</span><span>Votre ton</span><span>Vos messages qui marchent</span></div>
+    <div class="from">À partir de votre formulaire : <span>Votre offre</span><span>Votre cible</span><span>Votre ton</span><span>Vos messages qui marchent</span> + le profil du prospect</div>
     <div class="pick" id="pick"></div>
     <div class="msg">
       <div><div class="cap"><span class="n">1</span>Radar propose le premier message</div><div class="bubble r" id="msgRobot"></div></div>
@@ -315,12 +315,14 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <h2>Quand un prospect répond <span class="ex">Exemple</span></h2>
     <p class="sub">Aucune réponse ne part sans être relue : Radar propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
     <div class="chat">
-      <div class="line p"><small>Le prospect</small>Bonjour, pourquoi pas. Vous faites quoi exactement ?</div>
-      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Bonjour Claire, nous aidons les cabinets comme le vôtre à gagner en temps sur leur gestion. Seriez-vous disponible pour un échange de 30 minutes ?</span></div>
+      <div class="line p"><small>Le prospect</small><span id="cvP1">Oui, un des deux est resté ! Par contre la gestion, je la fais le soir, je n'ai plus le temps en journée.</span></div>
+      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Un des deux est resté, tant mieux. Et la gestion le soir, je comprends que ça pèse. C'est comme ça depuis que l'équipe a grandi ?</span></div>
       <div class="line h"><small>Modifié par un membre de l'équipe</small><div class="tools"><button type="button" class="edit" data-edit="cvHuman">✏️ Modifier le message</button></div>
         <div class="tools"><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="cvHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="cvHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="cvHuman">⭐ Étude de cas</button></div>
-        <span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Bonjour Claire, en deux mots : on reprend la partie gestion que les gérants de cabinet n'ont plus le temps de faire. Est-ce que ce serait intéressant qu'on en parle 30 minutes ?</span>
+        <span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Tant mieux pour celui qui est resté. La gestion le soir, à force, ça pèse. C'est quoi qui vous prend le plus de temps ?</span>
         <div class="att" id="att-cvHuman" hidden></div></div>
+      <div class="line p"><small>Le prospect</small><span id="cvP2">Surtout les devis et les relances. Vous faites quoi exactement ?</span></div>
+      <div class="line h"><small>Envoyé</small><span id="cvOffre">Justement, on reprend cette partie pour les dirigeants qui la font le soir. Ça vous dirait qu'on en parle 30 minutes ?</span></div>
       <div class="line p"><small>Le prospect</small>Oui, pourquoi pas.</div>
       <div class="line h"><small>Envoyé</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
         <span class="book"><b>📅 Réserver 30 min avec <span class="me">vous</span></b><span>Votre lien de rendez-vous</span></span></div>
@@ -349,11 +351,13 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     // On garde ce que l'équipe a déjà modifié tant que le prospect et l'offre ne changent pas.
     var key = p.id + "|" + $("offre").value; if ($("cvHuman").dataset.key === key) return;
     $("cvHuman").dataset.key = key; clearRes("cvHuman");
-    var first = (p.name || "").split(" ")[0];
+    // Même méthode que le vrai robot : on reprend ses mots, on creuse, et on parle de l'offre seulement quand il la demande.
     var offre = $("offre").value.trim().replace(/[.\s]+$/, "");
-    var co = p.company ? String(p.company).trim() : "votre entreprise";
-    $("cvRobot").textContent = "Bonjour " + first + ", nous aidons les entreprises comme " + co + " à se développer. Seriez-vous disponible pour un échange de 30 minutes ?";
-    $("cvHuman").textContent = "Bonjour " + first + ", en deux mots" + (offre ? ", ce que je fais : " + offre + ". Vu votre activité chez " + co + ", je pense que ça peut vous parler." : " : je pense que ce que je fais peut vous parler, vu votre activité chez " + co + ".") + " Est-ce que ce serait intéressant qu'on en parle 30 minutes ?";
+    $("cvP1").textContent = "Ça fait quelques années maintenant. Le plus dur, c'est de trouver le temps pour tout.";
+    $("cvRobot").textContent = "Quelques années, ça commence à compter. Et trouver le temps pour tout, je comprends que ça pèse. Vous arrivez à déléguer un peu ?";
+    $("cvHuman").textContent = "Trouver le temps pour tout, je comprends, à force ça pèse. C'est quoi qui vous en prend le plus ?";
+    $("cvP2").textContent = "Un peu tout, à vrai dire. Vous faites quoi exactement ?";
+    $("cvOffre").textContent = "En deux mots : " + (offre || "j'accompagne des dirigeants dans votre situation") + ". Ça vous dirait qu'on en parle 30 minutes ?";
     $("cvWho").textContent = p.name;
     $("cvNote").textContent = "Exemple construit avec " + p.name + ", trouvé dans la recherche. Ses réponses sont imaginées.";
   }
@@ -499,17 +503,17 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     $("res").classList.add("on");
   }
 
+  // Premier message humain : on parle de lui + une question légère, jamais de vente.
   function fullMsg(p, opening) {
     var first = (p.name || "").split(" ")[0];
-    var me = $("prenom").value.trim();
-    return first + ", " + (opening || "je vois que vous êtes " + (p.title || "dirigeant") + (p.company ? " chez " + p.company : "") + ".") +
-      " Je me permets de vous écrire car j'accompagne des dirigeants comme vous. Est-ce un sujet pour vous en ce moment ?" + (me ? "\n\n" + me : "");
+    return first + ", " + (opening || "je vois que vous êtes " + (p.title || "dirigeant") + ".") +
+      " Ça fait longtemps que vous êtes " + (p.company ? "chez " + p.company : "dans ce métier") + " ?";
   }
 
   // Sans recherche lancée : un prospect inventé, signalé par « Exemple ».
   function renderExample() {
     if ($("msgHuman").dataset.for) return;
-    var txt = fullMsg({ name: "Claire D." }, "je vois que vous dirigez un cabinet comptable à Lyon.");
+    var txt = "Claire, votre post sur vos deux alternants m'a parlé. Ils sont restés chez vous après ?";
     $("msgRobot").innerText = txt; $("msgHuman").innerText = txt; $("msgHuman").dataset.for = "exemple";
   }
 
@@ -531,9 +535,8 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   }
   function addRes(id, k) {
     var same = $("att-" + id).dataset.k === k; clearRes(id); if (same) return;
-    var el = $(id), txt = el.innerText.replace(/\s+$/, ""), me = $("prenom").value.trim(), sign = me ? "\n\n" + me : "";
-    if (sign && txt.slice(-sign.length) === sign) txt = txt.slice(0, -sign.length); else sign = "";
-    el.innerText = txt + "\n\n" + RES[k].p + sign; markRes(id, k);
+    var el = $(id), txt = el.innerText.replace(/\s+$/, "");
+    el.innerText = txt + "\n\n" + RES[k].p; markRes(id, k);
   }
   function editMsg(id) {
     var el = $(id), g = document.createRange(), sel = window.getSelection();
