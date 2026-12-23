@@ -176,6 +176,15 @@ summary { cursor: pointer; color: var(--muted); font-size: 15px; }
 .att[hidden] { display: none; }
 .att button { background: none; padding: 2px 6px; font-size: 14px; color: #8a5208; text-decoration: underline; }
 
+/* D'où vient chaque réponse : le formulaire du client */
+.src { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.src b { font-weight: 600; background: #e3f3e9; color: var(--keep); border-radius: 99px; padding: 3px 10px; }
+.src.no b { background: #f8e3df; color: var(--drop); }
+.ask { max-width: 760px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.ask > b { display: block; margin-bottom: 10px; }
+.ask .pick { margin-bottom: 12px; }
+.ask .line { max-width: none; }
+
 /* Conversation exemple */
 .ex[hidden] { display: none; }
 .ex { display: inline-block; background: #eee; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
@@ -297,7 +306,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   <!-- 4. Le message -->
   <section class="card" id="premier" hidden>
     <h2>Radar propose, l'équipe modifie <span class="ex" id="exTag">Exemple</span></h2>
-    <div class="from">À partir de votre formulaire : <span>Votre offre</span><span>Votre cible</span><span>Votre ton</span><span>Vos messages qui marchent</span> + le profil du prospect</div>
+    <div class="from"><b style="color:var(--ink)">Tout vient de votre formulaire :</b> <span>Votre offre</span><span>Votre ton</span><span>Vos messages qui marchent</span><span>Les problèmes de vos clients</span><span>Votre expérience du métier</span> + le profil du prospect</div>
     <div class="pick" id="pick"></div>
     <div class="msg">
       <div><div class="cap"><span class="n">1</span>Radar propose le premier message</div><div class="bubble r" id="msgRobot"></div></div>
@@ -305,6 +314,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
         <div class="tools"><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="msgHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="msgHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="msgHuman">⭐ Étude de cas</button></div>
         <div class="bubble h" id="msgHuman" contenteditable="true" spellcheck="true" lang="fr"></div>
         <div class="att" id="att-msgHuman" hidden></div>
+        <div class="src">📋 L'équipe se base aussi sur votre formulaire : <b>Votre ton</b><b>Vos messages qui marchent</b></div>
       </div>
     </div>
   </section>
@@ -316,17 +326,22 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <p class="sub">Aucune réponse ne part sans être relue : Radar propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
     <div class="chat">
       <div class="line p"><small>Le prospect</small><span id="cvP1">Oui, un des deux est resté ! Par contre la gestion, je la fais le soir, je n'ai plus le temps en journée.</span></div>
-      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Un des deux est resté, tant mieux. Et la gestion le soir, je comprends que ça pèse. C'est comme ça depuis que l'équipe a grandi ?</span></div>
+      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Un des deux est resté, tant mieux. Quand l'équipe grandit, la gestion finit souvent le soir. C'est comme ça depuis longtemps ?</span><div class="src">📋 D'après votre formulaire : <b>Les problèmes de vos clients</b><b>Votre expérience du métier</b></div></div>
       <div class="line h"><small>Modifié par un membre de l'équipe</small><div class="tools"><button type="button" class="edit" data-edit="cvHuman">✏️ Modifier le message</button></div>
         <div class="tools"><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="cvHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="cvHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="cvHuman">⭐ Étude de cas</button></div>
-        <span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Tant mieux pour celui qui est resté. La gestion le soir, à force, ça pèse. C'est quoi qui vous prend le plus de temps ?</span>
-        <div class="att" id="att-cvHuman" hidden></div></div>
+        <span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Tant mieux pour celui qui est resté. La gestion le soir, on voit ça souvent quand l'équipe grandit. C'est quoi qui vous prend le plus de temps ?</span>
+        <div class="att" id="att-cvHuman" hidden></div>
+        <div class="src">📋 L'équipe se base aussi sur votre formulaire : <b>Les problèmes de vos clients</b><b>Votre expérience du métier</b></div></div>
       <div class="line p"><small>Le prospect</small><span id="cvP2">Surtout les devis et les relances. Vous faites quoi exactement ?</span></div>
-      <div class="line h"><small>Envoyé</small><span id="cvOffre">Justement, on reprend cette partie pour les dirigeants qui la font le soir. Ça vous dirait qu'on en parle 30 minutes ?</span></div>
+      <div class="line h"><small>Envoyé</small><span id="cvOffre">Justement, on reprend cette partie pour les dirigeants qui la font le soir. Ça vous dirait qu'on en parle 30 minutes ?</span><div class="src">📋 D'après votre formulaire : <b>Votre offre</b></div></div>
       <div class="line p"><small>Le prospect</small>Oui, pourquoi pas.</div>
       <div class="line h"><small>Envoyé</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
         <span class="book"><b>📅 Réserver 30 min avec <span class="me">vous</span></b><span>Votre lien de rendez-vous</span></span></div>
       <div class="booked"><b>✅ Nouveau rendez-vous dans votre agenda</b><span><span id="cvWho">Claire D.</span> · mardi, 10 h 00 à 10 h 30</span><span>Vous recevez la fiche sur le prospect pour préparer l'appel.</span></div>
+    </div>
+    <div class="ask"><b>Et si le prospect pose une question ?</b>
+      <div class="pick" id="askPick"></div>
+      <div class="line r"><span id="askTxt"></span><div class="src" id="askSrc"></div></div>
     </div>
     <p class="note" style="margin-top:14px" id="cvNote">Conversation inventée pour l'exemple.</p>
   </section>
@@ -354,8 +369,8 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     // Même méthode que le vrai robot : on reprend ses mots, on creuse, et on parle de l'offre seulement quand il la demande.
     var offre = $("offre").value.trim().replace(/[.\s]+$/, "");
     $("cvP1").textContent = "Ça fait quelques années maintenant. Le plus dur, c'est de trouver le temps pour tout.";
-    $("cvRobot").textContent = "Quelques années, ça commence à compter. Et trouver le temps pour tout, je comprends que ça pèse. Vous arrivez à déléguer un peu ?";
-    $("cvHuman").textContent = "Trouver le temps pour tout, je comprends, à force ça pèse. C'est quoi qui vous en prend le plus ?";
+    $("cvRobot").textContent = "Quelques années, ça commence à compter. Quand tout passe par le dirigeant, c'est le temps qui manque en premier. Vous arrivez à déléguer un peu ?";
+    $("cvHuman").textContent = "Quand tout passe par vous, c'est le temps qui manque en premier. C'est quoi qui vous en prend le plus ?";
     $("cvP2").textContent = "Un peu tout, à vrai dire. Vous faites quoi exactement ?";
     $("cvOffre").textContent = "En deux mots : " + (offre || "j'accompagne des dirigeants dans votre situation") + ". Ça vous dirait qu'on en parle 30 minutes ?";
     $("cvWho").textContent = p.name;
@@ -517,6 +532,21 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     $("msgRobot").innerText = txt; $("msgHuman").innerText = txt; $("msgHuman").dataset.for = "exemple";
   }
 
+  // Une question du prospect → la réponse et la case du formulaire d'où elle vient. Pas dans le formulaire = une personne reprend.
+  var ASK = [
+    { q: "C'est combien ?", a: "Je préfère qu'on en parle lors d'un court appel, pour vous faire une proposition adaptée.", s: "Votre consigne sur le prix" },
+    { q: "Ça marche vraiment ?", a: "Oui, par exemple : [le résultat client que vous nous autorisez à citer].", s: "Vos résultats clients" },
+    { q: "Je n'ai pas le temps", a: "[La réponse que vous donnez d'habitude à cette objection, avec vos mots]", s: "Vos réponses aux objections" },
+    { q: "Une question pas prévue", a: "On n'invente pas de réponse. Une personne de l'équipe reprend la main et vous demande l'information si besoin.", s: "" }
+  ];
+  function drawAsk(n) {
+    $("askPick").innerHTML = ASK.map(function (x, i) { return '<button type="button" data-ask="' + i + '" class="' + (i === n ? "on" : "") + '">' + x.q + "</button>"; }).join("");
+    $("askTxt").textContent = ASK[n].a;
+    $("askSrc").className = "src" + (ASK[n].s ? "" : " no");
+    $("askSrc").innerHTML = ASK[n].s ? "📋 D'après votre formulaire : <b>" + ASK[n].s + "</b>" : "<b>Pas dans votre formulaire</b>";
+  }
+  drawAsk(0);
+
   // Contenu offert (lead magnet) : une phrase dans le message + la pièce jointe dessous. Un seul à la fois.
   var RES = {
     guide: { t: "📄 Votre guide PDF", p: "J'ai aussi un guide sur ce sujet, je vous le mets ici si ça peut vous aider." },
@@ -587,6 +617,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   drawZones();
   document.addEventListener("click", function (e) {
     var t = e.target;
+    if (t.dataset.ask) drawAsk(Number(t.dataset.ask));
     if (t.dataset.edit) editMsg(t.dataset.edit);
     if (t.dataset.res) addRes(t.dataset.for, t.dataset.res);
     if (t.dataset.unres) clearRes(t.dataset.unres);
