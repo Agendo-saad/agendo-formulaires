@@ -179,11 +179,6 @@ summary { cursor: pointer; color: var(--muted); font-size: 15px; }
 /* D'où vient chaque réponse : le formulaire du client */
 .src { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .src b { font-weight: 600; background: #e3f3e9; color: var(--keep); border-radius: 99px; padding: 3px 10px; }
-.src.no b { background: #f8e3df; color: var(--drop); }
-.ask { max-width: 760px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
-.ask > b { display: block; margin-bottom: 10px; }
-.ask .pick { margin-bottom: 12px; }
-.ask .line { max-width: none; }
 
 /* Conversation exemple */
 .ex[hidden] { display: none; }
@@ -338,10 +333,6 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
       <div class="line h"><small>Envoyé</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
         <span class="book"><b>📅 Réserver 30 min avec <span class="me">vous</span></b><span>Votre lien de rendez-vous</span></span></div>
       <div class="booked"><b>✅ Nouveau rendez-vous dans votre agenda</b><span><span id="cvWho">Claire D.</span> · mardi, 10 h 00 à 10 h 30</span><span>Vous recevez la fiche sur le prospect pour préparer l'appel.</span></div>
-    </div>
-    <div class="ask"><b>Et si le prospect pose une question ?</b>
-      <div class="pick" id="askPick"></div>
-      <div class="line r"><span id="askTxt"></span><div class="src" id="askSrc"></div></div>
     </div>
     <p class="note" style="margin-top:14px" id="cvNote">Conversation inventée pour l'exemple.</p>
   </section>
@@ -532,21 +523,6 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     $("msgRobot").innerText = txt; $("msgHuman").innerText = txt; $("msgHuman").dataset.for = "exemple";
   }
 
-  // Une question du prospect → la réponse et la case du formulaire d'où elle vient. Pas dans le formulaire = une personne reprend.
-  var ASK = [
-    { q: "C'est combien ?", a: "Je préfère qu'on en parle lors d'un court appel, pour vous faire une proposition adaptée.", s: "Votre consigne sur le prix" },
-    { q: "Ça marche vraiment ?", a: "Oui, par exemple : [le résultat client que vous nous autorisez à citer].", s: "Vos résultats clients" },
-    { q: "Je n'ai pas le temps", a: "[La réponse que vous donnez d'habitude à cette objection, avec vos mots]", s: "Vos réponses aux objections" },
-    { q: "Une question pas prévue", a: "On n'invente pas de réponse. Une personne de l'équipe reprend la main et vous demande l'information si besoin.", s: "" }
-  ];
-  function drawAsk(n) {
-    $("askPick").innerHTML = ASK.map(function (x, i) { return '<button type="button" data-ask="' + i + '" class="' + (i === n ? "on" : "") + '">' + x.q + "</button>"; }).join("");
-    $("askTxt").textContent = ASK[n].a;
-    $("askSrc").className = "src" + (ASK[n].s ? "" : " no");
-    $("askSrc").innerHTML = ASK[n].s ? "📋 D'après votre formulaire : <b>" + ASK[n].s + "</b>" : "<b>Pas dans votre formulaire</b>";
-  }
-  drawAsk(0);
-
   // Contenu offert (lead magnet) : une phrase dans le message + la pièce jointe dessous. Un seul à la fois.
   var RES = {
     guide: { t: "📄 Votre guide PDF", p: "J'ai aussi un guide sur ce sujet, je vous le mets ici si ça peut vous aider." },
@@ -617,7 +593,6 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   drawZones();
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t.dataset.ask) drawAsk(Number(t.dataset.ask));
     if (t.dataset.edit) editMsg(t.dataset.edit);
     if (t.dataset.res) addRes(t.dataset.for, t.dataset.res);
     if (t.dataset.unres) clearRes(t.dataset.unres);
