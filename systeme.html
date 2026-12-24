@@ -162,6 +162,48 @@ section { margin-bottom: 56px; }
 .step button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font: 700 21px/1 var(--body); cursor: pointer; }
 .step b { min-width: 24px; text-align: center; font-size: 19px; }
 
+/* ROI calculator : un petit bouton dans chaque rectangle de forfait ; le calcul s'ouvre et se ferme dans le rectangle (demande de Saad, 2026-12-24). */
+.offer .regles, .rc-btn { grid-row: 2; }
+.rc-btn { grid-column: 1 / -1; justify-self: end; align-self: start; position: relative; z-index: 1; font: 600 14.5px var(--body); color: var(--navy); background: var(--sky); border: 0; border-radius: 99px; padding: 7px 14px; margin-top: -6px; cursor: pointer; }
+.rc-btn::after { content: "+"; margin-left: 8px; }
+.rc-btn[aria-expanded=true] { background: var(--navy); color: #fff; }
+.rc-btn[aria-expanded=true]::after { content: "×"; }
+.rc-btn:focus-visible, .rc button:focus-visible, .rc input[type=range]:focus-visible { outline: 3px solid #f2a541; outline-offset: 2px; }
+.rc { --deep: #14264a; --pale: #c9d5ec; --or: #f2a541; grid-column: 1 / -1; grid-row: 3; background: var(--deep); color: #fff; border-radius: 14px; padding: 18px 20px; font-variant-numeric: tabular-nums; font-size: 15px; }
+.rc-in { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.rc-f { background: var(--navy); border-radius: 11px; padding: 10px 13px 8px; min-width: 0; }
+.rc-f label { display: block; color: var(--pale); font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-v { display: flex; align-items: baseline; gap: 5px; font: 800 24px/1.1 var(--display); }
+.rc-v input { width: 100%; min-width: 0; font: inherit; color: #fff; background: none; border: 0; border-bottom: 2px solid transparent; padding: 2px 0; border-radius: 0; appearance: textfield; -moz-appearance: textfield; }
+.rc-v input:hover, .rc-v input:focus { border-bottom-color: var(--or); outline: 0; }
+.rc-v input::-webkit-inner-spin-button, .rc-v input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.rc-v span { color: var(--pale); font-size: 18px; }
+.rc input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--or); height: 18px; display: block; }
+.rc-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 32px; align-items: end; margin-top: 18px; }
+.rc-tt { font: 800 22px/1.2 var(--display); }
+.rc-x { font: 800 116px/.88 var(--display); letter-spacing: -.03em; color: var(--or); margin: 8px 0 18px -2px; white-space: nowrap; }
+.rc-x.neg { color: #ff8f7a; }
+.rc-x.long { font-size: 78px; }
+.rc-swap { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.rc-swap span { display: block; color: var(--pale); }
+.rc-swap b { display: block; font: 800 24px/1.1 var(--display); white-space: nowrap; }
+.rc-swap .out b { font-size: 33px; color: var(--or); }
+.rc-swap .fl { font: 700 24px/1.25 var(--display); color: var(--pale); }
+.rc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.rc-lg { display: flex; gap: 16px; color: var(--pale); }
+.rc-lg span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; background: var(--or); }
+.rc-lg .a::before { background: #fff; }
+.rc-per { display: flex; background: var(--navy); border-radius: 99px; padding: 3px; }
+.rc-per button { font: 600 14px var(--body); color: var(--pale); background: none; border: 0; border-radius: 99px; padding: 6px 13px; cursor: pointer; }
+.rc-per button[aria-pressed=true] { background: var(--or); color: var(--deep); }
+.rc-ch, .rc-mo { display: grid; gap: 7px; }
+.rc-ch { height: 170px; align-items: end; border-bottom: 2px solid rgba(255,255,255,.35); }
+.rc-ch div { position: relative; height: 100%; }
+.rc-ch i { position: absolute; bottom: 0; left: 0; right: 0; background: var(--or); border-radius: 5px 5px 0 0; transition: height .55s cubic-bezier(.2,.8,.2,1); }
+.rc-ch i.a { background: #fff; border-radius: 0; }
+.rc-mo { text-align: center; color: var(--pale); font-size: 13px; margin-top: 5px; }
+.rc-punch { margin: 18px 0 0; background: var(--or); color: var(--deep); border-radius: 12px; padding: 12px 18px; font: 800 21px/1.2 var(--display); text-wrap: balance; }
+
 /* Sur ordinateur, toute la page est un peu plus petite (demande de Saad) : tout garde les mêmes proportions. Téléphone inchangé. */
 @media (min-width: 961px) {
   .top .wrap, main.wrap { zoom: .92; }
@@ -191,6 +233,10 @@ section { margin-bottom: 56px; }
 }
 @media (max-width: 960px) {
   .offer, .rg { grid-template-columns: minmax(0, 1fr); }
+  .offer .regles, .rc-btn { grid-row: 3; } .rc { grid-row: 4; padding: 14px; }
+  .rc-f label { white-space: normal; } .rc-f { display: flex; flex-direction: column; justify-content: space-between; }
+  .rc-in { grid-template-columns: repeat(2, minmax(0,1fr)); } .rc-f:first-child { grid-column: 1 / -1; }
+  .rc-stage { grid-template-columns: minmax(0,1fr); gap: 24px; } .rc-x { font-size: 96px; } .rc-x.long { font-size: 64px; } .rc-ch, .rc-mo { gap: 4px; }
   .rythme { grid-template-columns: minmax(0, 1fr); }
   .lab, .vs, .small2 { grid-template-columns: minmax(0, 1fr); }
   .delivery { grid-template-columns: minmax(0, 1fr); }
@@ -200,7 +246,7 @@ section { margin-bottom: 56px; }
   .pillar { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 18px; }
   .ab div { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .pulse i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse i { animation: none; } .rc-ch i { transition: none; } }
 </style>
 </head>
 <body>
@@ -316,6 +362,7 @@ section { margin-bottom: 56px; }
         <div class="step" id="oStep"><span>Vos rendez-vous aujourd'hui</span><button type="button" id="oMoins" aria-label="Un de moins">−</button><b id="oAuj"></b><button type="button" id="oPlus" aria-label="Un de plus">+</button></div>
       </div>
       <!-- Mêmes règles que l'article 9 de cgv.html : à changer aux deux endroits. -->
+      <button type="button" class="rc-btn" aria-expanded="false" aria-controls="rc">ROI calculator</button>
       <details class="regles" id="oRegles">
         <summary>Conditions de la garantie</summary>
         <div class="rg">
@@ -363,6 +410,7 @@ section { margin-bottom: 56px; }
         <p class="what">Votre carte est seulement enregistrée</p>
         <p>Aucun rendez-vous réservé : <strong>vous ne payez rien.</strong></p>
       </div>
+      <button type="button" class="rc-btn" aria-expanded="false" aria-controls="rc">ROI calculator</button>
       <details class="regles" id="fRegles">
         <summary>Conditions du forfait</summary>
         <div class="rg">
@@ -385,6 +433,27 @@ section { margin-bottom: 56px; }
           </div>
         </div>
       </details>
+    </div>
+    <div class="rc" id="rc" hidden>
+      <div class="rc-in" id="rcIn"></div>
+      <div class="rc-stage">
+        <div>
+          <div class="rc-tt">Votre ROI</div>
+          <div class="rc-x" id="rcX"></div>
+          <div class="rc-swap">
+            <div><span>Vous mettez</span><b id="rcMis"></b></div>
+            <div class="fl" aria-hidden="true">→</div>
+            <div class="out"><span id="rcVl"></span><b id="rcCa"></b></div>
+          </div>
+        </div>
+        <div>
+          <div class="rc-top"><div class="rc-lg"><span>Vos ventes cumulées</span><span class="a">Agendo</span></div>
+            <div class="rc-per" id="rcPer"><button type="button" data-m="3">3 mois</button><button type="button" data-m="6">6 mois</button><button type="button" data-m="12">12 mois</button></div></div>
+          <div class="rc-ch" id="rcCh" role="img"></div>
+          <div class="rc-mo" id="rcMo" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="rc-punch" id="rcPunch"></div>
     </div>
   </section>
 
@@ -425,19 +494,107 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     $("oQuoi").textContent = "rendez-vous réservé" + (g > 1 ? "s" : "") + " par mois, " + p.quoi;
     $("oRemb").textContent = (c.prix / g).toLocaleString("fr-FR", { minimumFractionDigits: c.prix % g ? 2 : 0, maximumFractionDigits: 2 });
     $("oStep").hidden = !p.auj; $("oAuj").textContent = p.auj || "";
+    window.roi.forfait(g, c.prix, false);
   }
-  function montrer(nom) { var free = nom === "free"; $("offer").hidden = free; $("offerFree").hidden = !free; $("oRegles").open = $("fRegles").open = false; if (!free) { cur = nom; draw(); } $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  function montrer(nom) { var free = nom === "free"; $("offer").hidden = free; $("offerFree").hidden = !free; $("oRegles").open = $("fRegles").open = false; window.roi.fermer(); if (free) window.roi.forfait(5, 100, true); else { cur = nom; draw(); } $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
   var boutons = document.querySelectorAll("#sit button");
   boutons.forEach(function (b) { b.onclick = function () { montrer(b.dataset.p); b.blur(); }; });
   // Touches 1 à 5 : même chose que les points.
   document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || !document.getElementById("layer").hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || !document.getElementById("layer").hidden || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     var b = boutons[Number(e.key) - 1]; if (b) montrer(b.dataset.p);
   });
   // Clic sur le prix : pas de compte LinkedIn (Départ, Départ +) ou 2 comptes à eux, ex. 2 associés (Départ +, Stable, Volume).
   $("oPrix").parentNode.onclick = function () { var p = P[cur], c = p.choix; p.compte = c[(c.indexOf(p.compte) + 1) % c.length]; draw(); };
   $("oMoins").onclick = function () { var p = P[cur]; p.auj = Math.max(1, p.auj - 1); draw(); };
   $("oPlus").onclick = function () { var p = P[cur]; p.auj = Math.min(p.max, p.auj + 1); draw(); };
+})();
+</script>
+<script>
+// ROI calculator : ROI = ventes ÷ prix d'Agendo (avant les coûts du client). Rendez-vous et prix viennent du forfait affiché ; show rate, close rate et prix d'un client restent d'un forfait à l'autre.
+window.roi = (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // id, nom, départ, min et max du curseur, pas, unité, max au clavier
+  var F = [
+    ["rdv", "Rendez-vous / mois", 5, 1, 30, 1, "", 100],
+    ["show", "Show rate", 70, 0, 100, 5, "%", 100],
+    ["close", "Close rate", 20, 0, 100, 5, "%", 100],
+    ["vente", "Un client vous paie", 3000, 100, 20000, 100, "€", 1e7],
+    ["prix", "Agendo / mois", 247, 47, 997, 50, "€", 1e5]
+  ], S = {}, vu = {}, mois = 12, parRdv = false, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  F.forEach(function (f) {
+    var k = f[0]; S[k] = f[2];
+    var d = document.createElement("div"); d.className = "rc-f";
+    d.innerHTML = '<label for="rcN_' + k + '">' + f[1] + '</label><div class="rc-v"><input type="number" inputmode="decimal" id="rcN_' + k + '" min="0" max="' + f[7] + '" step="any" value="' + f[2] + '"><span>' + f[6] + '</span></div><input type="range" id="rcR_' + k + '" aria-label="' + f[1] + '" min="' + f[3] + '" max="' + f[4] + '" step="' + f[5] + '" value="' + f[2] + '">';
+    $("rcIn").appendChild(d);
+    var n = $("rcN_" + k), r = $("rcR_" + k);
+    n.oninput = function () { S[k] = Math.min(f[7], Math.max(0, parseFloat(n.value) || 0)); r.value = S[k]; draw(); };
+    n.onchange = function () { n.value = S[k]; };
+    n.onfocus = function () { n.select(); };
+    r.oninput = function () { S[k] = Number(r.value); n.value = r.value; draw(); };
+  });
+  function nb(x, d) { return x.toLocaleString("fr-FR", { maximumFractionDigits: d }); }
+  function eur(x) { return nb(Math.round(x), 0) + " €"; }
+  function anime(id, but, fmt) { // le nombre défile jusqu'à sa nouvelle valeur
+    var de = vu[id] ? vu[id].val : 0, t0 = performance.now(), o = vu[id] = { val: de };
+    if (calme || document.hidden) { o.val = but; $(id).textContent = fmt(but); return; }
+    (function pas(t) {
+      if (vu[id] !== o) return;
+      var p = Math.min(1, Math.max(0, (t - t0) / 550)), e = 1 - Math.pow(1 - p, 3);
+      o.val = p === 1 ? but : de + (but - de) * e; $(id).textContent = fmt(o.val);
+      if (p < 1) requestAnimationFrame(pas);
+    })(t0);
+  }
+  function barres() { // une barre par mois
+    var h = "", t = "";
+    for (var m = 1; m <= mois; m++) { h += "<div><i style='height:0'></i><i class='a' style='height:0'></i></div>"; t += "<span>" + (mois < 12 ? "Mois " : "") + m + "</span>"; }
+    $("rcCh").innerHTML = h; $("rcMo").innerHTML = t;
+    $("rcCh").style.gridTemplateColumns = $("rcMo").style.gridTemplateColumns = "repeat(" + mois + ", minmax(0,1fr))";
+    $("rcCh").offsetHeight; // les barres repartent de zéro et montent
+    [].forEach.call($("rcPer").children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.m) === mois); });
+    $("rcVl").textContent = "Vous vendez, en " + mois + " mois";
+  }
+  $("rcPer").onclick = function (e) { var b = e.target.closest("button"); if (b) { mois = Number(b.dataset.m); barres(); draw(); } };
+  function draw() {
+    if ($("rc").hidden) return;
+    var clients = S.rdv * S.show / 100 * S.close / 100, ca = clients * S.vente, cout = parRdv ? S.prix * S.rdv : S.prix, x = cout > 0 ? ca / cout : 0;
+    var fx = function (v) { return "x" + nb(v, x < 10 ? 1 : 0); };
+    $("rcX").className = "rc-x" + (x < 1 ? " neg" : "") + (fx(x).length > 4 ? " long" : "");
+    anime("rcX", x, fx); anime("rcMis", cout * mois, eur); anime("rcCa", ca * mois, eur);
+    var haut = Math.max(ca, cout, .01) * mois;
+    [].forEach.call($("rcCh").children, function (d, i) {
+      d.children[0].style.height = ca * (i + 1) / haut * 100 + "%";
+      d.children[1].style.height = cout * (i + 1) / haut * 100 + "%";
+    });
+    $("rcCh").setAttribute("aria-label", "Après " + mois + " mois : " + eur(ca * mois) + " de ventes pour " + eur(cout * mois) + " d'Agendo");
+    var p, an = clients * mois, r = S.prix > 0 ? S.vente / S.prix : 0, n = Math.floor(r);
+    var signe = " Avec ces chiffres, vous en signez environ " + nb(an, an < 1 ? 1 : 0) + " en " + mois + " mois.";
+    if (!(S.vente > 0) || !(cout > 0)) p = "Mettez vos chiffres pour voir le résultat.";
+    else if (parRdv) p = r >= 1 ? "Un seul client paie " + nb(n, 0) + " rendez-vous." + signe : "Il vous faut " + nb(Math.ceil(1 / r), 0) + " clients pour payer 1 rendez-vous.";
+    else if (r >= 1) p = "Un seul client paie " + (r >= 24 ? nb(Math.floor(r / 12), 0) + " ans" : r >= 12 ? "1 an" : nb(n, 0) + " mois") + " d'Agendo." + signe;
+    else p = "Il vous faut " + nb(Math.ceil(1 / r), 0) + " clients pour payer 1 mois d'Agendo.";
+    $("rcPunch").textContent = p;
+  }
+  var boutons = document.querySelectorAll(".rc-btn");
+  function fermer() { $("rc").hidden = true; boutons.forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
+  boutons.forEach(function (b) {
+    b.onclick = function () {
+      if (b.getAttribute("aria-expanded") === "true") return fermer();
+      var carte = b.closest(".offer"); carte.appendChild($("rc"));
+      $("rc").hidden = false; b.setAttribute("aria-expanded", "true");
+      vu = {}; barres(); draw();
+      carte.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  });
+  function forfait(rdv, prix, unite) {
+    parRdv = unite; S.rdv = rdv; S.prix = prix;
+    var r = $("rcR_prix"), nom = unite ? "Agendo / rendez-vous" : "Agendo / mois";
+    r.min = unite ? 10 : 47; r.max = unite ? 300 : 997; r.step = unite ? 10 : 50;
+    document.querySelector('label[for="rcN_prix"]').textContent = nom; r.setAttribute("aria-label", nom);
+    ["rdv", "prix"].forEach(function (k) { $("rcN_" + k).value = $("rcR_" + k).value = S[k]; });
+    draw();
+  }
+  return { forfait: forfait, fermer: fermer };
 })();
 </script>
 <div class="layer" id="layer" hidden>
