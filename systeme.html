@@ -166,7 +166,14 @@ section { margin-bottom: 56px; }
 @media (min-width: 961px) {
   .top .wrap, main.wrap { zoom: .92; }
   .pillar { padding: 22px 24px 24px; }
-  .rythme { padding: 22px 26px; }
+  /* Bloc bleu du pilier 1 : bas, les deux graphiques côte à côte, pour que le pilier ne dépasse pas trop les autres. */
+  .rythme { padding: 14px 16px 14px 22px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; }
+  .rythme .tag { margin-bottom: 8px; }
+  .rythme p { margin: 0; }
+  .weeks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wk { padding: 10px 14px; }
+  .wk span { margin-bottom: 6px; }
+  .bars { height: 38px; }
   .offer { padding: 24px; gap: 24px; }
   .guar { padding: 20px 22px; }
   .guar .nb { font-size: clamp(52px, 6vw, 72px); margin-top: 12px; }
