@@ -88,17 +88,6 @@ section { margin-bottom: 56px; }
 
 
 
-/* Promesse */
-.promise { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 18px; align-items: stretch; margin: 0 0 48px; }
-.pfrom, .pto { border-radius: var(--r); padding: 22px 24px; }
-.pfrom { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
-.pto { background: var(--navy); color: #fff; }
-.pfrom b, .pto b { display: block; font: 700 13px var(--body); letter-spacing: .6px; text-transform: uppercase; margin-bottom: 8px; }
-.pto b { color: #f2a541; }
-.pfrom p, .pto p { margin: 0; font-size: 18px; }
-.today { margin: 0 0 10px; padding-left: 18px; font-size: 17px; display: grid; gap: 4px; }
-.tsum { font-size: 16px !important; color: var(--ink); }
-.pto strong { color: #fff; }
 .see { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
 .see a { font: 600 15px var(--body); color: var(--navy); background: var(--sky); padding: 8px 14px; border-radius: 99px; text-decoration: none; }
 .see a::after { content: " →"; }
@@ -113,7 +102,6 @@ section { margin-bottom: 56px; }
 .layer iframe { flex: 1; width: 100%; border: 0; }
 .demo-pill { position: fixed; right: 18px; bottom: 18px; z-index: 40; font: 600 15px var(--body); background: var(--navy); color: #fff; border: 0; border-radius: 99px; padding: 12px 18px; cursor: pointer; box-shadow: 0 8px 24px rgba(20,28,43,.25); }
 .demo-pill[hidden] { display: none; }
-.parrow { display: grid; place-items: center; font: 800 34px var(--display); color: var(--navy-2); }
 
 /* Piliers */
 .pillar { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; margin-bottom: 40px; }
@@ -191,8 +179,6 @@ section { margin-bottom: 56px; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; }
-  .promise { grid-template-columns: minmax(0,1fr); }
-  .parrow { transform: rotate(90deg); }
   .pillar { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 18px; }
   .ab div { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
@@ -209,12 +195,6 @@ section { margin-bottom: 56px; }
 
 <main class="wrap">
   <h1>Comment on remplit <em>votre agenda</em> grâce à LinkedIn</h1>
-
-  <section class="promise" aria-label="L'objectif">
-    <div class="pfrom"><b>Aujourd'hui</b><ul class="today"><li>Vous attendez le bouche-à-oreille,</li><li>ou vous prospectez vous-même, quand vous avez le temps,</li><li>ou vous voulez simplement déléguer cette partie.</li></ul><p class="tsum">Résultat : de nouveaux clients certains mois, presque rien d'autres.</p></div>
-    <div class="parrow" aria-hidden="true">→</div>
-    <div class="pto"><b>L'objectif</b><p>Un agenda qui se remplit de rendez-vous avec des prospects qualifiés grâce à LinkedIn, <strong>sans que vous y passiez votre temps.</strong></p></div>
-  </section>
 
   <article class="pillar">
     <div class="num">1</div>
