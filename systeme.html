@@ -352,6 +352,7 @@ section { margin-bottom: 56px; }
           <li id="oInv"></li>
           <li id="oDepuis"></li>
           <li>Messages, relances et réponses gérés pour vous</li>
+          <li id="oPosts"></li>
           <li>Tableau de bord en direct et rapport chaque mois</li>
         </ul>
       </div>
@@ -371,7 +372,7 @@ section { margin-bottom: 56px; }
             <b>De votre côté</b>
             <ul>
               <li id="oConnecte">Vous gardez votre compte LinkedIn connecté.</li>
-              <li>Vous publiez tous les posts qu'on vous envoie.</li>
+              <li id="oPublie">Vous publiez tous les posts qu'on vous envoie.</li>
               <li>Vous nous donnez accès à votre agenda en ligne.</li>
               <li>Vous gardez au moins <span id="oCren">5</span> créneaux libres par semaine.</li>
               <li>Vous répondez sous 48 h aux prospects et à nos questions.</li>
@@ -497,7 +498,8 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     $("oInv").textContent = "Environ " + (c.n * 500).toLocaleString("fr-FR") + " invitations par mois";
     $("oDepuis").textContent = c.depuis;
     $("oConnecte").textContent = p.compte === "sien2" ? "Vous gardez vos 2 comptes LinkedIn connectés." : "Vous gardez votre compte LinkedIn connecté.";
-    $("oConnecte").hidden = /^fourni/.test(p.compte);
+    $("oPosts").textContent = "8 posts LinkedIn par mois, rédigés pour votre compte" + (p.compte === "sien2" ? " principal" : "");
+    $("oConnecte").hidden = $("oPublie").hidden = $("oPosts").hidden = /^fourni/.test(p.compte); // pas de posts pour les comptes fournis
     $("oCren").textContent = cur === "volume" ? 10 : 5;
     $("oNb").textContent = g;
     $("oQuoi").textContent = "rendez-vous réservé" + (g > 1 ? "s" : "") + " par mois, " + p.quoi;
