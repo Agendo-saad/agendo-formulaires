@@ -130,7 +130,7 @@ section { margin-bottom: 56px; }
 .small2 { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 14px; margin-top: 14px; }
 
 /* Forfaits : un bouton par situation, tout reste sur la même page (partage d'écran Google Meet) */
-/* Le prospect voit l'écran : 4 points avec un petit nom neutre, il ne sait pas qu'il existe d'autres forfaits. */
+/* Le prospect voit l'écran : 5 points avec un petit nom neutre (le 5e, « Souple » = forfait Free, en dernier recours), il ne sait pas qu'il existe d'autres forfaits. */
 #forfait { scroll-margin: 20px; }
 .sit { display: flex; gap: 6px; }
 .sit button { border: 0; background: none; padding: 8px 10px; cursor: default; font: 500 11px/1 var(--body); color: var(--muted); display: flex; flex-direction: column-reverse; align-items: center; gap: 7px; }
@@ -283,6 +283,7 @@ section { margin-bottom: 56px; }
       <button type="button" data-p="demarrer10">Départ +</button>
       <button type="button" data-p="deleguer">Stable</button>
       <button type="button" data-p="plus">Volume</button>
+      <button type="button" data-p="free">Souple</button>
     </div>
     <div class="offer" id="offer" hidden aria-live="polite">
       <div>
@@ -332,6 +333,49 @@ section { margin-bottom: 56px; }
         </div>
       </details>
     </div>
+    <!-- Forfait Free : mêmes règles que cgv-free.html (articles 7 à 9), à changer aux deux endroits. -->
+    <div class="offer" id="offerFree" hidden aria-live="polite">
+      <div>
+        <h3>Vous payez seulement les rendez-vous</h3>
+        <div class="price">100 € <small>/ rendez-vous réservé</small></div>
+        <p class="per">Sans abonnement : vous arrêtez quand vous voulez.</p>
+        <ul>
+          <li>Invitations envoyées depuis votre compte LinkedIn</li>
+          <li>Messages, relances et réponses gérés pour vous</li>
+          <li>Un e-mail avec le nom du prospect avant chaque débit</li>
+          <li>Tableau de bord en direct</li>
+        </ul>
+      </div>
+      <div class="guar">
+        <span class="tag">Aujourd'hui</span>
+        <div class="nb">0 €</div>
+        <p class="what">Votre carte est seulement enregistrée</p>
+        <p>Aucun rendez-vous réservé : <strong>vous ne payez rien.</strong></p>
+      </div>
+      <details class="regles" id="fRegles">
+        <summary>Conditions du forfait</summary>
+        <div class="rg">
+          <div>
+            <b>De votre côté</b>
+            <ul>
+              <li>Vous gardez votre compte LinkedIn connecté.</li>
+              <li>Vous nous donnez accès à votre agenda en ligne.</li>
+              <li>Vous gardez au moins 5 créneaux libres par semaine.</li>
+              <li>Vous répondez sous 48 h aux prospects et à nos questions.</li>
+            </ul>
+          </div>
+          <div>
+            <b>Comment on compte</b>
+            <ul>
+              <li>Un rendez-vous compte dès qu'il est réservé par une personne qu'on a contactée.</li>
+              <li>Il reste dû si la personne annule ou ne vient pas. Si elle ne vient pas, on lui propose une nouvelle date, sans frais en plus.</li>
+              <li>Une même personne ne compte qu'une seule fois.</li>
+              <li>Ce forfait ne garantit pas un nombre de rendez-vous.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
   </section>
 
   <footer>Agendo · prospection LinkedIn pour dirigeants B2B</footer>
@@ -372,10 +416,10 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     $("oRemb").textContent = (c.prix / g).toLocaleString("fr-FR", { minimumFractionDigits: c.prix % g ? 2 : 0, maximumFractionDigits: 2 });
     $("oStep").hidden = !p.auj; $("oAuj").textContent = p.auj || "";
   }
-  function montrer(nom) { cur = nom; $("offer").hidden = false; $("oRegles").open = false; draw(); $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  function montrer(nom) { var free = nom === "free"; $("offer").hidden = free; $("offerFree").hidden = !free; $("oRegles").open = $("fRegles").open = false; if (!free) { cur = nom; draw(); } $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
   var boutons = document.querySelectorAll("#sit button");
   boutons.forEach(function (b) { b.onclick = function () { montrer(b.dataset.p); b.blur(); }; });
-  // Touches 1 à 4 : même chose que les points.
+  // Touches 1 à 5 : même chose que les points.
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || !document.getElementById("layer").hidden) return;
     var b = boutons[Number(e.key) - 1]; if (b) montrer(b.dataset.p);
