@@ -178,6 +178,17 @@ section { margin-bottom: 56px; }
   .guar { padding: 20px 22px; }
   .guar .nb { font-size: clamp(52px, 6vw, 72px); margin-top: 12px; }
 }
+/* Rectangles des forfaits : un peu plus petits que le reste, et le bloc bleu plus petit à l'intérieur (demande de Saad, 2026-12-24). */
+@media (min-width: 961px) {
+  .offer { zoom: .87; max-width: 1080px; padding: 24px 26px; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+  .guar { align-self: center; padding: 18px 20px; }
+  .guar .tag { font-size: 11.5px; padding: 4px 10px; }
+  .guar .nb { font-size: 54px; margin: 11px 0 3px; }
+  .guar p.what { font-size: 18px; margin-bottom: 8px; }
+  .guar p { font-size: 15px; }
+  .step { padding-top: 13px; font-size: 14.5px; }
+  .step button { width: 32px; height: 32px; font-size: 18px; }
+}
 @media (max-width: 960px) {
   .offer, .rg { grid-template-columns: minmax(0, 1fr); }
   .rythme { grid-template-columns: minmax(0, 1fr); }
