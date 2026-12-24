@@ -130,7 +130,7 @@ section { margin-bottom: 56px; }
 .small2 { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 14px; margin-top: 14px; }
 
 /* Forfaits : un bouton par situation, tout reste sur la même page (partage d'écran Google Meet) */
-/* Le prospect voit l'écran : 5 points avec un petit nom neutre (le 5e, « Free », seulement en dernier recours), il ne sait pas qu'il existe d'autres forfaits. */
+/* Le prospect voit l'écran : 6 points avec un petit nom neutre (le 6e, « Free », seulement en dernier recours), il ne sait pas qu'il existe d'autres forfaits. */
 #forfait { scroll-margin: 20px; }
 .sit { display: flex; gap: 6px; }
 .sit button { border: 0; background: none; padding: 8px 10px; cursor: default; font: 500 11px/1 var(--body); color: var(--muted); display: flex; flex-direction: column-reverse; align-items: center; gap: 7px; }
@@ -339,7 +339,8 @@ section { margin-bottom: 56px; }
       <button type="button" data-p="demarrer">Départ</button>
       <button type="button" data-p="demarrer10">Départ +</button>
       <button type="button" data-p="deleguer">Stable</button>
-      <button type="button" data-p="plus">Volume</button>
+      <button type="button" data-p="plus">Stable +</button>
+      <button type="button" data-p="volume">Volume</button>
       <button type="button" data-p="free">Free</button>
     </div>
     <div class="offer" id="offer" hidden aria-live="polite">
@@ -372,7 +373,7 @@ section { margin-bottom: 56px; }
               <li id="oConnecte">Vous gardez votre compte LinkedIn connecté.</li>
               <li>Vous publiez tous les posts qu'on vous envoie.</li>
               <li>Vous nous donnez accès à votre agenda en ligne.</li>
-              <li>Vous gardez au moins 5 créneaux libres par semaine.</li>
+              <li>Vous gardez au moins <span id="oCren">5</span> créneaux libres par semaine.</li>
               <li>Vous répondez sous 48 h aux prospects et à nos questions.</li>
               <li>Vous ne changez ni de cible ni d'offre. Sinon, le mois repart à zéro.</li>
               <li>Vous n'utilisez aucun autre outil de prospection sur LinkedIn.</li>
@@ -462,7 +463,7 @@ section { margin-bottom: 56px; }
 
 <script>
 window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir un nouvel onglet
-// Forfaits (choix de Saad, 2026-12-23) : 247 € par compte du client, 397 € par compte fourni, sauf client + fourni = 647 € 2 fournis = 797 € et 2 comptes du client = 497 €.
+// Forfaits (choix de Saad, 2026-12-23) : 247 € par compte du client, 397 € par compte fourni, sauf client + fourni = 647 € 2 fournis = 797 € et 2 comptes du client = 497 €. Volume (2026-12-24) : 7 comptes, 30 rendez-vous garantis, 2 597 € avec son compte, 2 797 € sans.
 // Garantie : même nombre qu'aujourd'hui (déléguer), 5 ou 10 (démarrer), le double entre 10 et 15 (plus), et jamais moins que ce qu'il fait aujourd'hui.
 (function () {
   var $ = function (id) { return document.getElementById(id); }, MAX = 15;
@@ -471,13 +472,16 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     fourni: { prix: 397, n: 1, depuis: "Envoyées depuis un compte fourni" },
     sienPlus: { prix: 647, n: 2, depuis: "Envoyées depuis votre compte et un compte fourni" },
     sien2: { prix: 497, n: 2, depuis: "Envoyées depuis vos 2 comptes LinkedIn" },
-    fourni2: { prix: 797, n: 2, depuis: "Envoyées depuis 2 comptes fournis" }
+    fourni2: { prix: 797, n: 2, depuis: "Envoyées depuis 2 comptes fournis" },
+    sien6: { prix: 2597, n: 7, depuis: "Envoyées depuis votre compte et 6 comptes fournis" },
+    fourni7: { prix: 2797, n: 7, depuis: "Envoyées depuis 7 comptes fournis" }
   };
   var P = {
     deleguer: { titre: "On s'occupe de tout, vous gardez vos rendez-vous", choix: ["sien", "sien2"], compte: "sien", auj: 4, max: 30, quoi: "sans y passer votre temps", g: function (p) { return p.auj; } },
     demarrer: { titre: "On lance votre prospection LinkedIn", choix: ["sien", "fourni"], compte: "sien", quoi: "dès le premier mois", g: function () { return 5; } },
     demarrer10: { titre: "On lance votre prospection LinkedIn", choix: ["sienPlus", "sien2", "fourni2"], compte: "sienPlus", quoi: "dès le premier mois", g: function () { return 10; } },
-    plus: { titre: "On augmente vos rendez-vous", choix: ["sienPlus", "sien2"], compte: "sienPlus", auj: 5, max: 30, quoi: "dès le premier mois", g: function (p) { return Math.max(p.auj, Math.min(MAX, Math.max(10, p.auj * 2))); } }
+    plus: { titre: "On augmente vos rendez-vous", choix: ["sienPlus", "sien2"], compte: "sienPlus", auj: 5, max: 30, quoi: "dès le premier mois", g: function (p) { return Math.max(p.auj, Math.min(MAX, Math.max(10, p.auj * 2))); } },
+    volume: { titre: "7 comptes LinkedIn prospectent pour vous", choix: ["sien6", "fourni7"], compte: "sien6", quoi: "dès le premier mois", g: function () { return 30; } }
   };
   var cur = null;
   function draw() {
@@ -485,11 +489,12 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     if (choix.indexOf(p.compte) < 0) p.compte = choix[0];
     var c = COMPTES[p.compte], g = p.g(p);
     $("oTitre").textContent = p.titre;
-    $("oPrix").textContent = c.prix;
-    $("oInv").textContent = "Environ " + (c.n === 2 ? "1 000" : "500") + " invitations par mois";
+    $("oPrix").textContent = c.prix.toLocaleString("fr-FR");
+    $("oInv").textContent = "Environ " + (c.n * 500).toLocaleString("fr-FR") + " invitations par mois";
     $("oDepuis").textContent = c.depuis;
     $("oConnecte").textContent = p.compte === "sien2" ? "Vous gardez vos 2 comptes LinkedIn connectés." : "Vous gardez votre compte LinkedIn connecté.";
-    $("oConnecte").hidden = p.compte === "fourni" || p.compte === "fourni2";
+    $("oConnecte").hidden = /^fourni/.test(p.compte);
+    $("oCren").textContent = cur === "volume" ? 10 : 5;
     $("oNb").textContent = g;
     $("oQuoi").textContent = "rendez-vous réservé" + (g > 1 ? "s" : "") + " par mois, " + p.quoi;
     $("oRemb").textContent = (c.prix / g).toLocaleString("fr-FR", { minimumFractionDigits: c.prix % g ? 2 : 0, maximumFractionDigits: 2 });
@@ -499,7 +504,7 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
   function montrer(nom) { var free = nom === "free"; $("offer").hidden = free; $("offerFree").hidden = !free; $("oRegles").open = $("fRegles").open = false; window.roi.fermer(); if (free) window.roi.forfait(5, 100, true); else { cur = nom; draw(); } $("forfait").scrollIntoView({ behavior: "smooth", block: "start" }); }
   var boutons = document.querySelectorAll("#sit button");
   boutons.forEach(function (b) { b.onclick = function () { montrer(b.dataset.p); b.blur(); }; });
-  // Touches 1 à 5 : même chose que les points.
+  // Touches 1 à 6 : même chose que les points.
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || !document.getElementById("layer").hidden || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     var b = boutons[Number(e.key) - 1]; if (b) montrer(b.dataset.p);
@@ -589,7 +594,7 @@ window.roi = (function () {
   function forfait(rdv, prix, unite) {
     parRdv = unite; S.rdv = rdv; S.prix = prix;
     var r = $("rcR_prix"), nom = unite ? "Agendo / rendez-vous" : "Agendo / mois";
-    r.min = unite ? 10 : 47; r.max = unite ? 300 : 997; r.step = unite ? 10 : 50;
+    r.min = unite ? 10 : 47; r.max = unite ? 300 : prix > 997 ? 2997 : 997; r.step = unite ? 10 : 50;
     document.querySelector('label[for="rcN_prix"]').textContent = nom; r.setAttribute("aria-label", nom);
     ["rdv", "prix"].forEach(function (k) { $("rcN_" + k).value = $("rcR_" + k).value = S[k]; });
     draw();
