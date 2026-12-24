@@ -481,7 +481,7 @@ window.name = "agendo-pitch"; // la démo (autre onglet) revient ici sans ouvrir
     demarrer: { titre: "On lance votre prospection LinkedIn", choix: ["sien", "fourni"], compte: "sien", quoi: "dès le premier mois", g: function () { return 5; } },
     demarrer10: { titre: "On lance votre prospection LinkedIn", choix: ["sienPlus", "sien2", "fourni2"], compte: "sienPlus", quoi: "dès le premier mois", g: function () { return 10; } },
     plus: { titre: "On augmente vos rendez-vous", choix: ["sienPlus", "sien2"], compte: "sienPlus", auj: 5, max: 30, quoi: "dès le premier mois", g: function (p) { return Math.max(p.auj, Math.min(MAX, Math.max(10, p.auj * 2))); } },
-    volume: { titre: "7 comptes LinkedIn prospectent pour vous", choix: ["sien6", "fourni7"], compte: "sien6", quoi: "dès le premier mois", g: function () { return 30; } }
+    volume: { titre: "On remplit votre agenda", choix: ["sien6", "fourni7"], compte: "sien6", quoi: "dès le premier mois", g: function () { return 30; } }
   };
   var cur = null;
   function draw() {
