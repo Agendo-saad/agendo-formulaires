@@ -194,9 +194,9 @@ section { margin-bottom: 56px; }
 .rc-lg span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; background: var(--or); }
 .rc-lg .a::before { background: #fff; }
 .rc-per { display: flex; background: var(--navy); border-radius: 99px; padding: 3px; }
-.rc-per button { font: 600 14px var(--body); color: var(--pale); background: none; border: 0; border-radius: 99px; padding: 6px 13px; cursor: pointer; }
+.rc-per button { font: 600 14px var(--body); color: var(--pale); background: none; border: 0; border-radius: 99px; padding: 6px 10px; white-space: nowrap; cursor: pointer; }
 .rc-per button[aria-pressed=true] { background: var(--or); color: var(--deep); }
-.rc-ch, .rc-mo { display: grid; gap: 7px; }
+.rc-ch, .rc-mo { display: grid; gap: 7px; justify-content: center; }
 .rc-ch { height: 170px; align-items: end; border-bottom: 2px solid rgba(255,255,255,.35); }
 .rc-ch div { position: relative; height: 100%; }
 .rc-ch i { position: absolute; bottom: 0; left: 0; right: 0; background: var(--or); border-radius: 5px 5px 0 0; transition: height .55s cubic-bezier(.2,.8,.2,1); }
@@ -236,7 +236,7 @@ section { margin-bottom: 56px; }
   .offer .regles, .rc-btn { grid-row: 3; } .rc { grid-row: 4; padding: 14px; }
   .rc-f label { white-space: normal; } .rc-f { display: flex; flex-direction: column; justify-content: space-between; }
   .rc-in { grid-template-columns: repeat(2, minmax(0,1fr)); } .rc-f:first-child { grid-column: 1 / -1; }
-  .rc-stage { grid-template-columns: minmax(0,1fr); gap: 24px; } .rc-x { font-size: 96px; } .rc-x.long { font-size: 64px; } .rc-ch, .rc-mo { gap: 4px; }
+  .rc-stage { grid-template-columns: minmax(0,1fr); gap: 24px; } .rc-x { font-size: 96px; } .rc-x.long { font-size: 64px; } .rc-ch, .rc-mo { gap: 4px; } .rc-per button { font-size: 13px; padding: 6px 7px; }
   .rythme { grid-template-columns: minmax(0, 1fr); }
   .lab, .vs, .small2 { grid-template-columns: minmax(0, 1fr); }
   .delivery { grid-template-columns: minmax(0, 1fr); }
@@ -453,7 +453,7 @@ section { margin-bottom: 56px; }
         </div>
         <div>
           <div class="rc-top"><div class="rc-lg"><span>Vos ventes cumulées</span><span class="a">Agendo</span></div>
-            <div class="rc-per" id="rcPer"><button type="button" data-m="3">3 mois</button><button type="button" data-m="6">6 mois</button><button type="button" data-m="12">12 mois</button></div></div>
+            <div class="rc-per" id="rcPer"><button type="button" data-m="1">1 mois</button><button type="button" data-m="3">3 mois</button><button type="button" data-m="6">6 mois</button><button type="button" data-m="12">12 mois</button></div></div>
           <div class="rc-ch" id="rcCh" role="img"></div>
           <div class="rc-mo" id="rcMo" aria-hidden="true"></div>
         </div>
@@ -559,7 +559,7 @@ window.roi = (function () {
     var h = "", t = "";
     for (var m = 1; m <= mois; m++) { h += "<div><i style='height:0'></i><i class='a' style='height:0'></i></div>"; t += "<span>" + (mois < 12 ? "Mois " : "") + m + "</span>"; }
     $("rcCh").innerHTML = h; $("rcMo").innerHTML = t;
-    $("rcCh").style.gridTemplateColumns = $("rcMo").style.gridTemplateColumns = "repeat(" + mois + ", minmax(0,1fr))";
+    $("rcCh").style.gridTemplateColumns = $("rcMo").style.gridTemplateColumns = mois === 1 ? "90px" : "repeat(" + mois + ", minmax(0,1fr))";
     $("rcCh").offsetHeight; // les barres repartent de zéro et montent
     [].forEach.call($("rcPer").children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.m) === mois); });
     $("rcVl").textContent = "Vous vendez, en " + mois + " mois";
@@ -567,7 +567,7 @@ window.roi = (function () {
   $("rcPer").onclick = function (e) { var b = e.target.closest("button"); if (b) { mois = Number(b.dataset.m); barres(); draw(); } };
   function draw() {
     if ($("rc").hidden) return;
-    var clients = S.rdv * S.show / 100 * S.close / 100, ca = clients * S.vente, cout = parRdv ? S.prix * S.rdv : S.prix, x = cout > 0 ? ca / cout : 0;
+    var clients = S.rdv * S.show / 100 * S.close / 100, ca = clients * S.vente, cout = parRdv ? S.prix * S.rdv * S.show / 100 : S.prix, x = cout > 0 ? ca / cout : 0;
     var fx = function (v) { return "x" + nb(v, x < 10 ? 1 : 0); };
     $("rcX").className = "rc-x" + (x < 1 ? " neg" : "") + (fx(x).length > 4 ? " long" : "");
     anime("rcX", x, fx); anime("rcMis", cout * mois, eur); anime("rcCa", ca * mois, eur);
@@ -578,7 +578,8 @@ window.roi = (function () {
     });
     $("rcCh").setAttribute("aria-label", "Après " + mois + " mois : " + eur(ca * mois) + " de ventes pour " + eur(cout * mois) + " d'Agendo");
     var p, an = clients * mois, r = S.prix > 0 ? S.vente / S.prix : 0, n = Math.floor(r);
-    var signe = " Avec ces chiffres, vous en signez environ " + nb(an, an < 1 ? 1 : 0) + " en " + mois + " mois.";
+    var duree = an < 1 ? 12 : mois; an = clients * duree; // moins d'un client sur la période : on le dit sur 12 mois
+    var signe = " Avec ces chiffres, vous en signez environ " + nb(an, an < 1 ? 1 : 0) + " en " + duree + " mois.";
     if (!(S.vente > 0) || !(cout > 0)) p = "Mettez vos chiffres pour voir le résultat.";
     else if (parRdv) p = r >= 1 ? "Un seul client paie " + nb(n, 0) + " rendez-vous." + signe : "Il vous faut " + nb(Math.ceil(1 / r), 0) + " clients pour payer 1 rendez-vous.";
     else if (r >= 1) p = "Un seul client paie " + (r >= 24 ? nb(Math.floor(r / 12), 0) + " ans" : r >= 12 ? "1 an" : nb(n, 0) + " mois") + " d'Agendo." + signe;
