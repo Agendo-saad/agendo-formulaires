@@ -116,7 +116,7 @@ section { margin-bottom: 56px; }
 .parrow { display: grid; place-items: center; font: 800 34px var(--display); color: var(--navy-2); }
 
 /* Piliers */
-.pillar { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; margin-bottom: 22px; }
+.pillar { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 26px 28px; margin-bottom: 40px; }
 .pillar .num { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 25px var(--display); }
 .pillar h2 { margin-bottom: 16px; }
 .pillar h2 small { display: block; font: 600 13px var(--body); letter-spacing: .6px; text-transform: uppercase; color: var(--navy-2); margin-bottom: 4px; }
@@ -133,7 +133,6 @@ section { margin-bottom: 56px; }
 .visual { margin-top: 18px; }
 .pillar .sieve { max-width: 220px; gap: 4px; }
 .pillar.future { border-style: dashed; }
-.kicker { font: 800 22px/1.2 var(--display); color: var(--navy); margin: 40px 0 16px; }
 
 /* Livraison */
 .delivery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
@@ -178,7 +177,7 @@ section { margin-bottom: 56px; }
 /* Sur ordinateur, toute la page est un peu plus petite (demande de Saad) : tout garde les mêmes proportions. Téléphone inchangé. */
 @media (min-width: 961px) {
   .top .wrap, main.wrap { zoom: .92; }
-  .pillar { padding: 22px 24px 24px; margin-bottom: 18px; }
+  .pillar { padding: 22px 24px 24px; }
   .rythme { padding: 22px 26px; }
   .offer { padding: 24px; gap: 24px; }
   .guar { padding: 20px 22px; }
@@ -251,7 +250,6 @@ section { margin-bottom: 56px; }
     </div>
   </article>
 
-  <p class="kicker">Et quand les prospects commencent à répondre…</p>
 
   <article class="pillar future">
     <div class="num">3</div>
