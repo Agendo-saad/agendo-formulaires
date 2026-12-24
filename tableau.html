@@ -380,7 +380,9 @@ footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
       par[r.conversation_id] = r;
     });
     var others = (d.rendezvous || []).filter(function (r) { return !withFiche[r.conversation_id]; });
-    var html = '<section id="rdv" class="print-me"><h2>Vos rendez-vous</h2><p class="hint">Chaque prospect qui réserve un appel a sa fiche pour préparer l\'appel. Vous êtes aussi prévenu par e-mail.</p>';
+    var html = '<section id="rdv" class="print-me"><h2>Vos rendez-vous</h2><p class="hint">Chaque prospect qui réserve un appel a sa fiche pour préparer l\'appel. Vous êtes aussi prévenu par e-mail.</p>' +
+      // Forfait Free : même règle que cgv-free.html, article 9.
+      (d.offre === "Au rendez-vous" ? '<p class="hint"><b>Dites-nous sous 48 h si la personne est venue.</b> Si elle n\'est pas venue, vous ne payez pas ce rendez-vous. Sans réponse, il compte comme ayant eu lieu.</p>' : "");
     if (!fiches.length && !others.length) return html + '<div class="card"><p class="empty">Vos rendez-vous apparaîtront ici dès qu\'un prospect en réserve un, avec sa fiche pour préparer l\'appel.</p></div></section>';
     html += '<div class="fiches">' + fiches.map(function (f) {
       var b = f.fiche || {};
