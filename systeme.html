@@ -125,7 +125,7 @@ section { margin-bottom: 56px; }
 
 /* Le système étape par étape : schéma compact de haut en bas, juste après le pilier 4 (demande de Saad, 2026-12-24). */
 .sys { --l: #8a97b0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; font-size: 17px; line-height: 1.3; }
-.sys > * { max-width: 980px; }
+.sys .g > * { max-width: 980px; }
 .sys-page { flex: 1; overflow: auto; padding: 24px 16px 40px; }
 .sys-page .sys { max-width: 1080px; margin: 0 auto; }
 .sys-mini { text-align: center; }
@@ -262,6 +262,34 @@ section { margin-bottom: 56px; }
   .guar p { font-size: 15px; }
   .step { padding-top: 13px; font-size: 14.5px; }
   .step button { width: 32px; height: 32px; font-size: 18px; }
+}
+/* Schéma ouvert sur ordinateur : tout tient dans l'écran, sans défiler (demande de Saad, 2026-12-24). La taille exacte est calculée à l'ouverture. */
+@media (min-width: 961px) {
+  #sysLayer { background: linear-gradient(#f3f6fb, #fff 45%); }
+  #sysLayer .bar { position: absolute; z-index: 2; top: 0; left: 0; padding: 14px; background: none; }
+  #sysLayer .bar button { padding: 8px 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(20,28,43,.08); }
+  #sysLayer .bar span { display: none; }
+  .sys-page { padding: 0; overflow: hidden; display: grid; place-items: center; }
+  .sys-page .sys { flex: none; width: 1500px; max-width: none; margin: 0; padding: 6px 4px; border: 0; background: none; font-size: 18px; line-height: 1.18; }
+  .sys-page .sys .g > * { max-width: none; }
+  .sys-page .n { box-sizing: border-box; width: 640px; padding: 4px 8px 5px; border-radius: 10px; white-space: nowrap; background: #fff; box-shadow: 0 2px 6px rgba(20,28,43,.06); }
+  .sys-page .sys small { display: inline; font-size: 15.8px; margin-left: 9px; }
+  .sys-page .sys .k, .sys-page .sys .fin { font-size: 18.5px; }
+  .sys-page .sys .k { background: var(--navy); }
+  .sys-page .sys .ok { background: #fff8ec; }
+  .sys-page .sys .fin { background: #eef8f2; }
+  .sys-page .f .n { width: 100%; display: block; padding-inline: 4px; }
+  .sys-page .a { height: 17px; }
+  .sys-page .t { height: 8px; margin-bottom: -8px; }
+  .sys-page .f { padding: 23px 0 9px; }
+  .sys-page .f::before { top: 7px; }
+  .sys-page .f .n::before { top: -16px; height: 12px; }
+  .sys-page .bas { display: grid; grid-template-columns: 800px 652px; gap: 40px; margin-top: 20px; }
+  .sys-page .bas .n:not(.k) { padding-block: 6px 7px; }
+  .sys-page .bas .k { width: 410px; }
+  .sys-page .bas .f small { display: block; margin: 0; font-size: 14.4px; }
+  .sys-page .bas .f { gap: 12px; --e: calc((100% - (var(--c) - 1) * 12px) / var(--c) / 2); }
+  .sys-page .sys h3 { font-size: 18px; text-align: center; margin: 0 auto 7px; }
 }
 @media (max-width: 960px) {
   .offer, .rg { grid-template-columns: minmax(0, 1fr); }
@@ -663,6 +691,7 @@ window.roi = (function () {
 <div class="layer" id="sysLayer" role="dialog" aria-modal="true" aria-label="Notre système en profondeur" hidden>
   <div class="bar"><button type="button" id="closeSys">← Retour à la présentation</button><span>Notre système en profondeur</span></div>
   <div class="sys-page"><div class="sys">
+      <div class="g">
       <div class="n ">Votre formulaire<small>vos clients idéaux, votre offre, votre ton</small></div>
       <div class="t"></div>
       <div class="f" style="--c:4"><div class="n">Poste<small>qui décide</small></div><div class="n">Secteur<small>quel métier</small></div><div class="n">Taille<small>quelle entreprise</small></div><div class="n">Lieu<small>quelle région</small></div></div>
@@ -692,14 +721,21 @@ window.roi = (function () {
       <div class="n fin">Rendez-vous dans votre agenda<small>elle choisit son créneau</small></div>
       <div class="t"></div>
       <div class="f end" style="--c:3"><div class="n">Fiche avant l'appel<small>qui elle est, ce qu'elle a dit</small></div><div class="n">Idées de questions<small>à lui poser pendant votre appel</small></div><div class="n">Elle ne vient pas&nbsp;?<small>un clic&nbsp;: on propose une autre date</small></div></div>
+      </div>
+      <div class="bas">
+      <div class="g">
       <h3>En même temps, chaque mois</h3>
       <div class="n k">Vos posts LinkedIn<small>à partir d'un petit formulaire</small></div>
       <div class="t"></div>
       <div class="f end" style="--c:4"><div class="n">8 posts écrits<small>sur votre métier</small></div><div class="n ok">Vérifiés<small>par un membre de l'équipe</small></div><div class="n">Mardi et jeudi<small>vous en recevez un</small></div><div class="n">Votre cible réagit&nbsp;?<small>elle passe en priorité</small></div></div>
+      </div>
+      <div class="g">
       <h3>Et chaque semaine</h3>
       <div class="n k">Les tests<small>plusieurs messages et plusieurs cibles</small></div>
       <div class="t"></div>
       <div class="f end" style="--c:3"><div class="n ok">On compare<small>fait par un membre de l'équipe</small></div><div class="n">On garde<small>ce qui marche</small></div><div class="n">On remplace<small>ce qui ne marche pas</small></div></div>
+      </div>
+      </div>
   </div></div>
 </div>
 <script>
@@ -708,11 +744,28 @@ window.roi = (function () {
   var layer = document.getElementById("sysLayer"), mini = document.querySelector(".mini"), from = null;
   var copy = layer.querySelector(".sys").cloneNode(true);
   copy.setAttribute("aria-hidden", "true"); mini.appendChild(copy);
+  // Ordinateur : agrandit ou réduit le schéma pour qu'il remplisse l'écran sans défiler. Téléphone : taille normale, on défile.
+  var page = layer.querySelector(".sys-page"), big = page.querySelector(".sys");
+  function fit() {
+    if (layer.hidden) return;
+    big.style.zoom = "";
+    if (window.innerWidth <= 960) return;
+    var z = Math.min((page.clientWidth - 14) / big.offsetWidth, (page.clientHeight - 14) / big.offsetHeight, 1.6);
+    big.style.zoom = z;
+    // Les arrondis du navigateur peuvent faire dépasser de quelques pixels : on mesure et on réduit encore un peu.
+    for (var i = 0; i < 12; i++) {
+      var r = big.getBoundingClientRect();
+      if (r.height <= page.clientHeight - 10 && r.width <= page.clientWidth - 10) break;
+      z *= 0.99; big.style.zoom = z;
+    }
+  }
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function close() { if (layer.hidden) return; layer.hidden = true; document.body.style.overflow = ""; if (from) from.focus({ preventScroll: true }); }
   document.querySelectorAll("[data-sys]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault(); from = el; layer.hidden = false; document.body.style.overflow = "hidden";
-      layer.querySelector(".sys-page").scrollTop = 0; document.getElementById("closeSys").focus();
+      page.scrollTop = 0; fit(); document.getElementById("closeSys").focus();
     });
   });
   document.getElementById("closeSys").onclick = close;
