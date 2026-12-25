@@ -113,6 +113,7 @@ section { margin-bottom: 56px; }
 .them { background: #f8eeec; border: 1px solid #ecd3ce; }
 .us { background: #eef8f2; border: 1px solid #c8e6d4; }
 .them b, .us b { display: block; font: 700 13px var(--body); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
+.them b, .us b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .them b { color: var(--drop); }
 .us b { color: var(--keep); }
 .them p, .us p { margin: 0; }
@@ -122,6 +123,37 @@ section { margin-bottom: 56px; }
 .pillar .sieve { max-width: 220px; gap: 4px; }
 .pillar.future { border-style: dashed; }
 
+/* Le système étape par étape : schéma compact de haut en bas, juste après le pilier 4 (demande de Saad, 2026-12-24). */
+.sys { --l: #8a97b0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 24px; font-size: 17px; line-height: 1.3; }
+.sys > * { max-width: 980px; }
+.sys-page { flex: 1; overflow: auto; padding: 24px 16px 40px; }
+.sys-page .sys { max-width: 1080px; margin: 0 auto; }
+.sys-mini { text-align: center; }
+.mini { font: inherit; color: inherit; position: relative; display: block; width: min(100%, 560px); height: 300px; margin: 0 auto; padding: 18px 0 0; border: 1px solid var(--line); border-radius: var(--r); background: #fff; cursor: zoom-in; overflow: hidden; box-shadow: 0 10px 30px rgba(20,28,43,.08); transition: box-shadow .2s, transform .2s; }
+.mini::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(rgba(255,255,255,0), #fff 82%); }
+.mini .go { position: absolute; z-index: 1; left: 50%; bottom: 20px; transform: translateX(-50%); font: 600 15.5px var(--body); background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 99px; white-space: nowrap; }
+.mini:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(20,28,43,.16); }
+.mini:focus-visible { outline: 3px solid #f2a541; outline-offset: 2px; }
+.mini .sys { width: 1000px; margin: 0 auto; zoom: .52; border: 0; padding: 0; pointer-events: none; }
+.sys h3 { font: 800 22px/1.2 var(--display); color: var(--navy); margin: 28px auto 12px; }
+.sys .n { position: relative; width: min(100%, 460px); margin: 0 auto; border: 1.5px solid #b9c4d6; border-radius: 10px; padding: 7px 14px; text-align: center; font-weight: 600; text-wrap: balance; }
+.sys small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.sys .k { background: var(--navy); border-color: var(--navy); color: #fff; font-size: 18.5px; }
+.sys .k small { color: #c9d5ec; }
+.sys .ok { background: #fff8ec; border-color: #f2a541; }
+.sys .ok small { color: #7a4800; }
+.sys .fin { background: #eef8f2; border-color: var(--keep); color: #14663a; font-size: 18.5px; }
+.sys .a { width: 2px; height: 20px; margin: 0 auto; background: var(--l); position: relative; }
+.sys .a::after { content: ""; position: absolute; left: -5px; bottom: 0; border: 6px solid transparent; border-top: 8px solid var(--l); border-bottom: 0; }
+.sys .f { --e: calc((100% - (var(--c) - 1) * 14px) / var(--c) / 2); display: grid; grid-template-columns: repeat(var(--c), minmax(0,1fr)); gap: 14px; position: relative; margin: 0 auto; padding: 26px 0 12px; }
+.sys .f.end { padding-bottom: 0; }
+.sys .f.end::after { display: none; }
+.sys .f::before { content: ""; position: absolute; top: 10px; left: var(--e); right: var(--e); height: 2px; background: var(--l); }
+.sys .f::after { content: ""; position: absolute; bottom: 0; left: var(--e); right: var(--e); height: 8px; border: 2px solid var(--l); border-top: 0; border-radius: 0 0 8px 8px; }
+.sys .f .n { display: grid; place-content: center; }
+.sys .f .n::before { content: ""; position: absolute; left: 50%; top: -17px; width: 2px; height: 14px; margin-left: -1px; background: var(--l); }
+.sys .f .n::after { content: ""; position: absolute; left: 50%; top: -9px; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--l); border-bottom: 0; }
+.sys .t { width: 2px; height: 10px; margin: 0 auto -10px; background: var(--l); }
 /* Livraison */
 .delivery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
 .d { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
@@ -242,6 +274,16 @@ section { margin-bottom: 56px; }
   .delivery { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
+  .sys { padding: 16px 12px; font-size: 14.5px; }
+  .sys-page { padding: 14px 10px 30px; }
+  .mini { height: 270px; }
+  .mini .sys { width: 340px; zoom: .8; }
+  .sys .f { gap: 8px; --e: calc((100% - (var(--c) - 1) * 8px) / var(--c) / 2); }
+  .sys .f .n { padding: 7px 3px; font-size: 12.5px; }
+  .sys .f[style*='5'] .n { font-size: 11px; padding: 7px 0; }
+  .sys .f[style*='4'] .n { font-size: 12px; padding: 7px 1px; }
+  .sys .f small { font-size: 12px; }
+  .sys .f[style*='5'] small { font-size: 10.5px; }
   body { font-size: 16px; }
   .pillar { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 22px 18px; }
   .ab div { flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -266,7 +308,7 @@ section { margin-bottom: 56px; }
       <h2>Méthode Rythme 125</h2>
       <div class="vs">
         <div class="them"><b>Ce que font la plupart</b><p>Ils prospectent quand ils ont le temps : beaucoup une semaine, rien les trois suivantes. Résultat : les conversations arrivent par vagues. <strong>Et au final, un mois plein, puis un mois vide.</strong></p></div>
-        <div class="us"><b>Ce qu'on fait à la place</b><p>Environ 125 invitations par semaine, sans jamais s'arrêter, avec des messages personnalisés, à votre image. Résultat : des conversations chaque semaine. <strong>Et au final, un agenda qui se remplit plus régulièrement.</strong></p></div>
+        <div class="us"><b>Ce qu'on fait à la place</b><p>Environ 125 invitations par semaine et par compte, sans jamais s'arrêter, avec des messages personnalisés, à votre image. Résultat : des conversations chaque semaine. <strong>Et au final, un agenda qui se remplit plus régulièrement.</strong></p></div>
       </div>
       <div class="visual rythme">
         <div>
@@ -324,11 +366,16 @@ section { margin-bottom: 56px; }
     </div>
   </article>
 
+  <section class="sys-mini" aria-label="Notre système en profondeur" style="margin-top:48px">
+    <h2>Notre système en profondeur</h2>
+    <button type="button" class="mini" data-sys aria-label="Voir en grand le schéma du système"><span class="go">Voir en grand</span></button>
+  </section>
+
   <section aria-label="Concrètement" style="margin-top:48px">
     <h2>Concrètement</h2>
     <div class="delivery">
       <div class="d"><b>Au début</b><ul><li>Vous remplissez des formulaires par courriel : votre cible, le ton de vos messages, vos 8 posts.</li><li>Vous connectez votre LinkedIn (environ 5 minutes).</li><li>Vous recevez l'accès à votre tableau de bord.</li></ul></div>
-      <div class="d"><b>Chaque semaine</b><ul><li>Environ 125 invitations envoyées depuis votre compte.</li><li>On gère les messages et les relances.</li><li>On teste plusieurs messages et cibles. Résultat : ça progresse chaque mois.</li></ul></div>
+      <div class="d"><b>Chaque semaine</b><ul><li>Environ 125 invitations par compte.</li><li>On gère les messages et les relances.</li><li>On teste plusieurs messages et cibles. Résultat : ça progresse chaque mois.</li></ul></div>
       <div class="d"><b>Chaque mois</b><ul><li>500 invitations envoyées depuis votre compte.</li><li>8 posts LinkedIn rédigés pour vous.</li><li>Un rapport : invitations, réponses, conversations, rendez-vous.</li></ul></div>
     </div>
   </section>
@@ -613,6 +660,65 @@ window.roi = (function () {
   <div class="bar"><button type="button" id="closeLayer">← Retour à la présentation</button><span id="layerTitle"></span></div>
 </div>
 <button type="button" class="demo-pill" id="demoPill" hidden></button>
+<div class="layer" id="sysLayer" role="dialog" aria-modal="true" aria-label="Notre système en profondeur" hidden>
+  <div class="bar"><button type="button" id="closeSys">← Retour à la présentation</button><span>Notre système en profondeur</span></div>
+  <div class="sys-page"><div class="sys">
+      <div class="n ">Votre formulaire<small>vos clients idéaux, votre offre, votre ton</small></div>
+      <div class="t"></div>
+      <div class="f" style="--c:4"><div class="n">Poste<small>qui décide</small></div><div class="n">Secteur<small>quel métier</small></div><div class="n">Taille<small>quelle entreprise</small></div><div class="n">Lieu<small>quelle région</small></div></div>
+      <div class="a"></div>
+      <div class="n ok">Cible, recherche et messages<small>vérifiés par un membre de l'équipe</small></div>
+      <div class="a"></div>
+      <div class="n k">Recherche des dirigeants<small>sur LinkedIn</small></div>
+      <div class="t"></div>
+      <div class="f" style="--c:4"><div class="n">Bon poste&nbsp;?<small>sinon écarté</small></div><div class="n">Bonne entreprise&nbsp;?<small>sinon écarté</small></div><div class="n">Concurrent&nbsp;?<small>recruteur, étudiant&nbsp;: écarté</small></div><div class="n">Actif sur LinkedIn&nbsp;?<small>depuis moins de 30 jours</small></div></div>
+      <div class="a"></div>
+      <div class="n ok">Liste triée<small>chaque profil vérifié par un membre de l'équipe</small></div>
+      <div class="a"></div>
+      <div class="n ok">Premier message écrit pour chacun<small>vérifié par un membre de l'équipe</small></div>
+      <div class="t"></div>
+      <div class="f" style="--c:5"><div class="n">Lundi<small>25 demandes</small></div><div class="n">Mardi<small>25 demandes</small></div><div class="n">Mercredi<small>25 demandes</small></div><div class="n">Jeudi<small>25 demandes</small></div><div class="n">Vendredi<small>25 demandes</small></div></div>
+      <div class="a"></div>
+      <div class="n k">125 demandes par semaine<small>par compte</small></div>
+      <div class="a"></div>
+      <div class="n ">La personne accepte<small>on attend quelques heures, puis le message part</small></div>
+      <div class="t"></div>
+      <div class="f" style="--c:3"><div class="n ok">Elle répond<small>réponse vérifiée par un membre de l'équipe</small></div><div class="n ok">Pas de réponse<small>relance vérifiée par un membre de l'équipe</small></div><div class="n ok">Question délicate<small>un membre de l'équipe s'en occupe</small></div></div>
+      <div class="a"></div>
+      <div class="n ok">On la qualifie avec vos questions<small>vérifié par un membre de l'équipe</small></div>
+      <div class="a"></div>
+      <div class="n ">On propose l'appel<small>elle dit oui&nbsp;: on envoie votre lien d'agenda</small></div>
+      <div class="a"></div>
+      <div class="n fin">Rendez-vous dans votre agenda<small>elle choisit son créneau</small></div>
+      <div class="t"></div>
+      <div class="f end" style="--c:3"><div class="n">Fiche avant l'appel<small>qui elle est, ce qu'elle a dit</small></div><div class="n">Idées de questions<small>à lui poser pendant votre appel</small></div><div class="n">Elle ne vient pas&nbsp;?<small>un clic&nbsp;: on propose une autre date</small></div></div>
+      <h3>En même temps, chaque mois</h3>
+      <div class="n k">Vos posts LinkedIn<small>à partir d'un petit formulaire</small></div>
+      <div class="t"></div>
+      <div class="f end" style="--c:4"><div class="n">8 posts écrits<small>sur votre métier</small></div><div class="n ok">Vérifiés<small>par un membre de l'équipe</small></div><div class="n">Mardi et jeudi<small>vous en recevez un</small></div><div class="n">Votre cible réagit&nbsp;?<small>elle passe en priorité</small></div></div>
+      <h3>Et chaque semaine</h3>
+      <div class="n k">Les tests<small>plusieurs messages et plusieurs cibles</small></div>
+      <div class="t"></div>
+      <div class="f end" style="--c:3"><div class="n ok">On compare<small>fait par un membre de l'équipe</small></div><div class="n">On garde<small>ce qui marche</small></div><div class="n">On remplace<small>ce qui ne marche pas</small></div></div>
+  </div></div>
+</div>
+<script>
+// Schéma du système : miniature sur la page, un clic l'ouvre en grand (demande de Saad, 2026-12-24).
+(function () {
+  var layer = document.getElementById("sysLayer"), mini = document.querySelector(".mini"), from = null;
+  var copy = layer.querySelector(".sys").cloneNode(true);
+  copy.setAttribute("aria-hidden", "true"); mini.appendChild(copy);
+  function close() { if (layer.hidden) return; layer.hidden = true; document.body.style.overflow = ""; if (from) from.focus({ preventScroll: true }); }
+  document.querySelectorAll("[data-sys]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault(); from = el; layer.hidden = false; document.body.style.overflow = "hidden";
+      layer.querySelector(".sys-page").scrollTop = 0; document.getElementById("closeSys").focus();
+    });
+  });
+  document.getElementById("closeSys").onclick = close;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
 <script>
 (function () {
   // À changer à chaque mise à jour de demo.html / marche.html : oblige le navigateur à recharger les pages intégrées.
