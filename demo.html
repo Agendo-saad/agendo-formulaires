@@ -121,6 +121,7 @@ button { font: 600 16px var(--body); border: 0; border-radius: 12px; padding: 13
 #conf .cur { background: rgba(127,190,255,.1); } #conf .cur::before { color: #dbe6fb; }
 #conf .cur::after { content: ""; display: inline-block; width: 7px; height: 13px; margin-left: 3px; vertical-align: -2px; background: #dbe6fb; animation: pulse 1.1s steps(2) infinite; }
 #conf.suit { overflow: hidden; flex: none; }
+#conf .log { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #conf .c { color: #7288b0; } #conf .g { color: #6ff0a4; }
 #conf .new { animation: ligne 1.2s ease-out; }
 @keyframes ligne { from { background: rgba(127,227,255,.4); } to { background: rgba(127,190,255,.1); } }
@@ -349,7 +350,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <h2><span class="dot"></span>Moteur de ciblage Radar</h2>
     <div class="flow" aria-label="Parcours d'un profil"><i>Extraction</i><i>Signaux</i><i>Activité</i><i>Score</i><i>Exclusions</i><i>Priorité</i></div>
     <div class="eng">
-    <div class="con"><div class="ct"><u></u><u></u><u></u><span class="tab">ciblage.js</span></div><div id="conf"></div><div class="st"><i>●</i> en direct<span id="confN"></span></div></div>
+    <div class="con"><div class="ct"><u></u><u></u><u></u><span class="tab" id="confT">ciblage.js</span></div><div id="conf"></div><div class="st"><i>●</i> en direct<span id="confN"></span></div></div>
     <div class="mods">
       <div class="mod"><div class="et"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M6 12l6 6 6-6M5 21h14"/></svg>Extraction</div><b>251<sup>e</sup></b><span>on part de là : les premiers sont trop sollicités</span></div>
       <div class="mod"><div class="et"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.500 16.500a6.300 6.300 0 0 1 0-9M16.500 7.500a6.300 6.300 0 0 1 0 9M4.500 19.500a10.600 10.600 0 0 1 0-15M19.500 4.500a10.600 10.600 0 0 1 0 15"/></svg>Signaux</div><b>35<small> posts</small></b><span>lus par semaine, pour repérer qui like ou commente</span></div>
@@ -551,7 +552,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   });
 
   // Fenêtre de code : reprend en direct ce qui est tapé (affichage seulement, rien n'est exécuté ni envoyé).
-  var avant = null, ligne = 1, defile = null, etape = 0;
+  var avant = null, ligne = 1, defile = null;
   function drawConf() {
     if (defile) return; // pendant la recherche, la fenêtre suit la recherche
     var c = function (k, x) { return '<span class="' + k + '">' + x + "</span>"; };
@@ -592,60 +593,56 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   function cls(score) { return score >= 75 ? "k" : score >= 50 ? "m" : "x"; }
   function label(score) { return score >= 75 ? "Gardé" : score >= 50 ? "Douteux" : "Écarté"; }
 
-  // Pendant la recherche, la même fenêtre de code continue à s'écrire et défile vers le bas, en suivant les 3 étapes.
-  // Elle décrit la recherche de démo : aucun nom ni résultat n'est annoncé avant la vraie réponse.
-  function lignes() {
-    var c = function (k, x) { return '<span class="' + k + '">' + x + "</span>"; };
-    var q = function (x) { return c("s", '"' + esc(x) + '"'); };
-    var ok = function (x) { return [0, c("g", "→") + " " + x]; }, com = function (x) { return [0, c("c", "// " + x)]; };
-    var li = function (n, x) { return [n, x]; }, boucle = function (o) { return li(0, c("k", "for") + " (" + c("k", "const") + " p " + c("k", "of") + " " + o + ") {"); };
-    var po = $("titres").value.split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4), mot = $("motCle").value.trim();
-    return [
-      [li(0, "&nbsp;"), li(0, c("k", "await") + " radar." + c("f", "chercher") + "(cible)"), ok("recherche lancée"), ok("source : " + q("LinkedIn"))]
-        .concat(po.map(function (x) { return ok("poste : " + q(x)); }), mot ? [ok("mot-clé : " + q(mot))] : [], (zones.length ? zones.slice(0, 3) : ["France"]).map(function (z) { return ok("zone : " + q(z)); }),
-        [com("sans votre compte LinkedIn"), li(0, c("k", "const") + " " + c("p", "profil") + " = {")], ["poste", "entreprise", "secteur", "lieu", "description"].map(function (x) { return li(1, c("p", x) + ","); }), [li(0, "}"), ok("réception des profils…")]),
-      [com("chaque profil est lu et noté"), boucle("profils"), li(1, "p.note = " + c("f", "noter") + "(p, cible)"), li(1, c("k", "if") + " (p.note >= " + c("n", "75") + ") " + c("f", "garder") + "(p)"),
-        li(1, c("k", "else") + " " + c("f", "ecarter") + "(p)"), li(0, "}"), ok("tri en cours…")],
-      [com("une phrase pour les meilleurs"), boucle("gardes"), li(1, "p.phrase = " + c("f", "ecrire") + "(p)"), li(0, "}"), ok("préparation des résultats…")]
-    ];
+  // Pendant la recherche, la fenêtre de code montre ce qui se passe vraiment : la demande envoyée (code masqué),
+  // le vrai code source de cette page, le temps écoulé, puis la réponse reçue et les profils un par un.
+  var file = [], suite = [], fini = null, debut = 0;
+  function teinte(k, x) { return '<span class="' + k + '">' + esc(x) + "</span>"; }
+  function colore(t) {
+    var out = "", p = 0, m, re = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(var|function|return|if|else|for|new|null|true|false|try|catch)\b|\b(\d+)\b|([A-Za-z_$][\w$]*)(?=\()/g;
+    while ((m = re.exec(t))) { out += esc(t.slice(p, m.index)) + teinte(m[1] ? "c" : m[2] ? "s" : m[3] ? "k" : m[4] ? "n" : "f", m[0]); p = re.lastIndex; }
+    return out + esc(t.slice(p));
   }
-  // Suite de chaque étape, répétée tant que la réponse n'est pas arrivée : du code, jamais de résultat annoncé.
-  function suites() {
-    var c = function (k, x) { return '<span class="' + k + '">' + x + "</span>"; };
-    var q = function (x) { return c("s", '"' + x + '"'); };
-    var champs = [["poste", "postes"], ["secteur", "secteur"], ["lieu", "zones"], ["entreprise", ""], ["description", ""]];
-    var lire = [], noter = [], ecrire = [];
-    champs.forEach(function (x) {
-      lire.push([0, "p." + c("p", x[0]) + " = " + c("f", "lire") + "(p, " + q(x[0]) + ")"], [0, c("k", "if") + " (!p." + x[0] + ") {"], [1, "p." + x[0] + " = " + c("k", "null")], [0, "}"]);
-      if (x[1]) noter.push([0, c("k", "const") + " " + c("p", x[0]) + " = " + c("f", "comparer") + "("], [1, "p." + x[0] + ","], [1, "cible." + x[1]], [0, ")"], [0, "p.note += " + c("f", "points") + "(" + x[0] + ")"]);
-      ecrire.push([0, "phrase." + c("f", "ajouter") + "(p." + x[0] + ")"]);
+  function enLignes(t, retrait) {
+    return t.split("\n").filter(function (x) { return x.trim(); }).map(function (x) { return [Math.max(0, (x.match(/^ */)[0].length - retrait) / 2), colore(x.trim())]; });
+  }
+  function duree() { return ((Date.now() - debut) / 1000).toFixed(1).replace(".", ",") + " s"; }
+  function info(x) { return [0, teinte("g", "→") + " " + esc(x)]; }
+  function journal(body) {
+    drawConf(); debut = Date.now(); fini = null;
+    var vu = {}; Object.keys(body).forEach(function (k) { vu[k] = k === "code" ? "••••" : body[k]; });
+    file = [[0, "&nbsp;"], [0, teinte("k", "POST") + " " + esc(new URL(API, location.href).pathname)]].concat(enLignes(JSON.stringify(vu, null, 2), 0),
+      [info("demande envoyée à " + new Date().toLocaleTimeString("fr-FR"))]);
+    suite = [[0, teinte("c", "// code source de la page")]];
+    [$("run").onclick, linkedinName, render, row, cls, label, stars, fullMsg, renderMsg, fillConversation, fix, drawZones, toggleZone, voirResultats, drawConf].forEach(function (f) {
+      suite = suite.concat([[0, "&nbsp;"]], enLignes(f.toString(), 2), [null]);
     });
-    return [lire, noter,
-      ecrire.concat([[0, "phrase." + c("f", "relire") + "()"], [0, "phrase." + c("f", "raccourcir") + "()"]])];
-  }
-  function journal() {
-    drawConf();
-    var file = lignes(), suite = suites(), box = $("conf"), vu = 0, i = 0;
-    box.style.height = box.offsetHeight + "px"; box.classList.add("suit"); etape = 0;
-    var add = function (l) {
+    var box = $("conf"), i = 0;
+    box.style.height = box.offsetHeight + "px"; box.classList.add("suit"); $("confT").textContent = "recherche.log";
+    var pas = function () {
+      var l = file.length ? file.shift() : null;
+      if (!l && fini) { var f = fini; fini = null; f(); return; }
+      if (!l) l = suite[i++ % suite.length] || info("en attente de la réponse · " + duree());
       var old = box.querySelector(".cur"); if (old) old.classList.remove("cur", "new");
       var p = document.createElement("p"); p.className = "log cur"; p.style.setProperty("--n", l[0]); p.innerHTML = l[1];
       box.appendChild(p); box.scrollTop = box.scrollHeight;
     };
-    var pas = function () {
-      if (vu < etape && i >= file[vu].length) { vu++; i = 0; }
-      var n = file[vu].length;
-      add(i < n ? file[vu][i] : suite[vu][(i - n) % suite[vu].length]); i++;
-    };
     clearInterval(defile); defile = setInterval(pas, 90); pas();
   }
+  // Vraie réponse : statut, durée, taille, puis chaque profil reçu avec sa note. Rien à montrer si la page est cachée.
+  function journalReponse(x, suivant) {
+    if (!defile || document.hidden || cachee()) { suivant(); return; }
+    file = [[0, "&nbsp;"], info("réponse " + x.status + " · " + duree() + " · " + (x.taille / 1024).toFixed(1).replace(".", ",") + " Ko"), info(x.j.people.length + " profils reçus")].concat(x.j.people.map(function (p) {
+      return [0, teinte("n", p.score) + " " + teinte(p.score >= 75 ? "g" : "c", label(p.score).toLowerCase()) + " " + teinte("s", p.name) + " " + esc(p.title || "")];
+    }), [info("affichage des résultats")]);
+    fini = suivant;
+  }
   function journalFin() {
-    clearInterval(defile); defile = null;
-    var box = $("conf"); box.classList.remove("suit"); box.style.height = ""; box.scrollTop = 0; drawConf();
+    clearInterval(defile); defile = null; fini = null;
+    var box = $("conf"); box.classList.remove("suit"); box.style.height = ""; box.scrollTop = 0; $("confT").textContent = "ciblage.js"; drawConf();
   }
 
   var tick = null;
-  function waitOn() {
+  function waitOn(body) {
     $("wait").classList.add("on"); $("res").classList.remove("on");
     var t0 = Date.now();
     ["s1", "s2", "s3"].forEach(function (s) { $(s).className = ""; });
@@ -656,10 +653,10 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     tick = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
       $("timer").textContent = s + " s"; $("confN").textContent = "recherche · " + s + " s";
-      if (s > 32) { $("s1").className = "done"; $("s2").className = "now"; etape = 1; }
-      if (s > 42) { $("s2").className = "done"; $("s3").className = "now"; etape = 2; }
+      if (s > 32) { $("s1").className = "done"; $("s2").className = "now"; }
+      if (s > 42) { $("s2").className = "done"; $("s3").className = "now"; }
     }, 500);
-    journal();
+    journal(body);
     // On reste sur la même page : on montre juste le moteur s'il est hors de l'écran.
     $("loin").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -669,9 +666,9 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   try { var saved = JSON.parse(sessionStorage.getItem("demo-data") || "null"); if (saved && saved.people && saved.people.some(function (p) { return p.url; })) { data = saved; setTimeout(function () { render(); if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } }, 0); } } catch (e) {}
 
   // Montre les résultats ; si la démo est cachée derrière la présentation, attend qu'elle soit rouverte.
+  function cachee() { var c = null; try { c = window.frameElement; } catch (e) {} return !!c && !c.getClientRects().length; }
   function voirResultats() {
-    var cadre = null; try { cadre = window.frameElement; } catch (e) {}
-    if (cadre && !cadre.getClientRects().length) { setTimeout(voirResultats, 250); return; }
+    if (cachee()) { setTimeout(voirResultats, 250); return; }
     if (location.hash !== "#reponses") setTimeout(function () { $("res").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
   }
   $("run").onclick = function () {
@@ -680,9 +677,10 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     if (!code) return;
     var body = { code: code, titres: $("titres").value, motCle: $("motCle").value, lieux: zones.map(linkedinName), prenom: $("prenom").value, offre: $("offre").value };
     if (!body.titres.trim() && !body.motCle.trim()) { $("err").textContent = "Indiquez au moins un poste ou un mot-clé."; return; }
-    $("run").disabled = true; waitOn(); document.title = "⏳ Radar cherche… · Agendo"; tell("running");
+    $("run").disabled = true; waitOn(body); document.title = "⏳ Radar cherche… · Agendo"; tell("running");
     fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, j: JSON.parse(t), taille: new Blob([t]).size }; }); })
+      .then(function (x) { return x.ok && x.j.people.length ? new Promise(function (k) { journalReponse(x, function () { k(x); }); }) : x; })
       .then(function (x) {
         waitOff(); $("run").disabled = false;
         if (x.status === 401) { localStorage.removeItem(KEY); $("err").textContent = "Code incorrect."; return; }
