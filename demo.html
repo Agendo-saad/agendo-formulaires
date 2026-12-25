@@ -45,6 +45,7 @@ input:focus { outline: 2px solid var(--navy-2); outline-offset: 0; }
 button { font: 600 16px var(--body); border: 0; border-radius: 12px; padding: 13px 22px; cursor: pointer; }
 .primary { background: var(--navy); color: #fff; }
 .primary:disabled { opacity: .5; cursor: wait; }
+.neuf { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); padding: 9px 16px; font-size: 15px; }
 .ghost { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 14px; text-decoration: underline; }
 .err { color: var(--drop); font-weight: 600; }
 .zones { margin-top: 16px; }
@@ -307,10 +308,10 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     <h2>Votre cible</h2>
     <p class="sub">Pour cette démo rapide, ces informations suffisent.</p>
     <div class="grid">
-      <div><label for="titres">Postes visés <small>(séparés par des virgules)</small></label><input id="titres" placeholder="Gérant, Fondateur, Directeur"></div>
-      <div><label for="motCle">Secteur ou mot-clé <small>(1 ou 2 mots)</small></label><input id="motCle" placeholder="expert-comptable"></div>
-      <div><label for="prenom">Votre prénom</label><input id="prenom" placeholder="Paul"></div>
-      <div><label for="offre">Ce que vous proposez <small>(une phrase)</small></label><input id="offre" placeholder="un cabinet de conseil en gestion pour les TPE"></div>
+      <div><label for="titres">Postes visés <small>(séparés par des virgules)</small></label><input autocomplete="off" id="titres" placeholder="Gérant, Fondateur, Directeur"></div>
+      <div><label for="motCle">Secteur ou mot-clé <small>(1 ou 2 mots)</small></label><input autocomplete="off" id="motCle" placeholder="expert-comptable"></div>
+      <div><label for="prenom">Votre prénom</label><input autocomplete="off" id="prenom" placeholder="Paul"></div>
+      <div><label for="offre">Ce que vous proposez <small>(une phrase)</small></label><input autocomplete="off" id="offre" placeholder="un cabinet de conseil en gestion pour les TPE"></div>
     </div>
     <div class="zones">
       <label>Où ? <small id="zsum">(toute la France)</small></label>
@@ -319,6 +320,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     </div>
     <div class="go">
       <button class="primary" id="run">Lancer la recherche</button>
+      <button class="neuf" type="button" data-neuf>↺ Nouvelle recherche</button>
       <span class="err" id="err" role="alert"></span>
       <button class="ghost" id="setcode" type="button">Code</button>
     </div>
@@ -332,12 +334,12 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
       <div class="cr"><div class="ch"><em>+1</em><label id="cTailleL">Effectif</label><kbd>pondération</kbd></div><div class="tl" id="cTaille" role="group" aria-labelledby="cTailleL"><button type="button">1-10</button><button type="button">11-50</button><button type="button">51-200</button><button type="button">201-500</button><button type="button">500+</button></div></div>
       <div class="cr"><div class="ch"><em>+2</em><label id="cSignauxL">Signaux d'intention</label><kbd>scan hebdo</kbd></div><div class="tl" id="cSignaux" role="group" aria-labelledby="cSignauxL"><button type="button" class=on>Actif &lt; 30 j</button><button type="button" class=on>Réagit à vos posts</button><button type="button" class=on>Réagit à un expert</button><button type="button" class=on>Publie &lt; 30 j</button></div></div>
       <div class="cr"><div class="ch"><em>+3</em><label id="cExclusL">Exclusions</label><kbd>rejet auto</kbd></div><div class="tl" id="cExclus" role="group" aria-labelledby="cExclusL"><button type="button" class=on>Recruteurs</button><button type="button" class=on>Étudiants</button><button type="button" class=on>Chercheurs d'emploi</button><button type="button" class=on>Concurrents</button></div></div>
-      <div class="cr"><div class="ch"><em>+4</em><label for="pIdeal">Profils modèles</label><kbd>calibrage</kbd></div><input id="pIdeal" placeholder="2 ou 3 liens LinkedIn"></div>
-      <div class="cr"><div class="ch"><em>+5</em><label for="pExperts">Experts suivis</label><kbd>scan audience</kbd></div><input id="pExperts" placeholder="5 profils max."></div>
-      <div class="cr"><div class="ch"><em>+6</em><label for="pExclus">Liste noire</label><kbd>blocage total</kbd></div><input id="pExclus" placeholder="Clients, concurrents"></div>
-      <div class="cr"><div class="ch"><em>+7</em><label for="pSignes">Signaux d'achat</label><kbd>qualification</kbd></div><input id="pSignes" placeholder="Recrute, s'agrandit"></div>
-      <div class="cr"><div class="ch"><em>+8</em><label for="pProbleme">Problème réglé</label><kbd>accroche</kbd></div><input id="pProbleme" placeholder="Gestion le soir"></div>
-      <div class="cr"><div class="ch"><em>+9</em><label for="pRdv">RDV qualifié si</label><kbd>seuil RDV</kbd></div><input id="pRdv" placeholder="Projet &lt; 3 mois"></div>
+      <div class="cr"><div class="ch"><em>+4</em><label for="pIdeal">Profils modèles</label><kbd>calibrage</kbd></div><input autocomplete="off" id="pIdeal" placeholder="2 ou 3 liens LinkedIn"></div>
+      <div class="cr"><div class="ch"><em>+5</em><label for="pExperts">Experts suivis</label><kbd>scan audience</kbd></div><input autocomplete="off" id="pExperts" placeholder="5 profils max."></div>
+      <div class="cr"><div class="ch"><em>+6</em><label for="pExclus">Liste noire</label><kbd>blocage total</kbd></div><input autocomplete="off" id="pExclus" placeholder="Clients, concurrents"></div>
+      <div class="cr"><div class="ch"><em>+7</em><label for="pSignes">Signaux d'achat</label><kbd>qualification</kbd></div><input autocomplete="off" id="pSignes" placeholder="Recrute, s'agrandit"></div>
+      <div class="cr"><div class="ch"><em>+8</em><label for="pProbleme">Problème réglé</label><kbd>accroche</kbd></div><input autocomplete="off" id="pProbleme" placeholder="Gestion le soir"></div>
+      <div class="cr"><div class="ch"><em>+9</em><label for="pRdv">RDV qualifié si</label><kbd>seuil RDV</kbd></div><input autocomplete="off" id="pRdv" placeholder="Projet &lt; 3 mois"></div>
     </div>
   </section>
 
@@ -464,6 +466,16 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   // Ouverte par-dessus la présentation : on cache l'en-tête et on prévient la page des piliers.
   var EMBED = qs.get("embed") === "1" && window.parent !== window;
   if (EMBED) document.documentElement.classList.add("embed");
+  // Nouvelle arrivée sur la page = page vide. On ne garde la recherche que pendant la même démo : retour en arrière
+  // ou lien depuis une autre page du site, il y a moins de 3 h. Dans la présentation, la page reste ouverte derrière,
+  // donc rien ne se perd en fermant et en rouvrant la démo. Le code (localStorage) n'est jamais effacé.
+  function oublier() { try { ["titres", "motCle", "prenom", "offre", "zones", "data", "vu"].forEach(function (k) { sessionStorage.removeItem("demo-" + k); }); } catch (e) {} }
+  (function () {
+    var nav = (performance.getEntriesByType("navigation")[0] || {}).type, site = document.referrer.indexOf(location.origin + "/") === 0, vu = 0;
+    try { vu = Number(sessionStorage.getItem("demo-vu")) || 0; } catch (e) {}
+    if (EMBED || !(nav === "back_forward" || (nav === "navigate" && site)) || Date.now() - vu > 3 * 3600 * 1000) oublier();
+  })();
+  window.addEventListener("pagehide", function () { try { sessionStorage.setItem("demo-vu", String(Date.now())); } catch (e) {} });
   // La conversation (pilier 3) ne s'affiche que quand on vient du bouton du pilier 3.
   // La conversation reprend le prospect choisi pour le premier message, l'offre et le prénom tapés plus haut.
   function fillConversation() {
@@ -568,6 +580,10 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     return localStorage.getItem(KEY);
   }
   $("setcode").onclick = askCode;
+  // « Nouvelle recherche » : on vide tout (sauf le code) et on repart d'une page neuve.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-neuf]"), function (b) {
+    b.onclick = function () { oublier(); tell("reset"); history.scrollRestoration = "manual"; window.scrollTo(0, 0); location.reload(); };
+  });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function cls(score) { return score >= 75 ? "k" : score >= 50 ? "m" : "x"; }

@@ -775,7 +775,7 @@ window.roi = (function () {
 <script>
 (function () {
   // À changer à chaque mise à jour de demo.html / marche.html : oblige le navigateur à recharger les pages intégrées.
-  var VERSION = "2026-12-25a";
+  var VERSION = "2026-12-25b";
   var api = new URLSearchParams(location.search).get("api");
   var layer = document.getElementById("layer"), frames = {}, pill = document.getElementById("demoPill");
   var TITLES = { demo: "Démo en direct", marche: "Votre marché", rapport: "Exemple de rapport", tests: "Tests en parallèle" };
@@ -803,6 +803,7 @@ window.roi = (function () {
   // La démo prévient quand la recherche avance : un petit bouton en bas à droite le montre pendant qu'on présente.
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin || !e.data || e.data.agendo !== "demo") return;
+    if (e.data.state === "reset") { pill.hidden = true; return; }
     pill.hidden = false;
     pill.textContent = e.data.state === "done" ? "✅ Démo : résultats prêts · Voir" : e.data.state === "error" ? "⚠️ Démo : à relancer" : "⏳ Démo : recherche en cours…";
   });
