@@ -270,26 +270,26 @@ section { margin-bottom: 56px; }
   #sysLayer .bar button { padding: 8px 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(20,28,43,.08); }
   #sysLayer .bar span { display: none; }
   .sys-page { padding: 0; overflow: hidden; display: grid; place-items: center; }
-  .sys-page .sys { flex: none; width: 1500px; max-width: none; margin: 0; padding: 6px 4px; border: 0; background: none; font-size: 18px; line-height: 1.18; }
-  .sys-page .sys .g > * { max-width: none; }
-  .sys-page .n { box-sizing: border-box; width: 640px; padding: 4px 8px 5px; border-radius: 10px; white-space: nowrap; background: #fff; box-shadow: 0 2px 6px rgba(20,28,43,.06); }
-  .sys-page .sys small { display: inline; font-size: 15.8px; margin-left: 9px; }
-  .sys-page .sys .k, .sys-page .sys .fin { font-size: 18.5px; }
+  .sys-page .sys { flex: none; width: 1120px; max-width: none; margin: 0; padding: 8px 0; border: 0; background: none; font-size: 17px; line-height: 1.17; }
+  .sys-page .sys .g > * { max-width: 1000px; }
+  .sys-page .n { box-sizing: border-box; width: 550px; padding: 3px 8px 4px; border-radius: 9px; white-space: nowrap; background: #fff; border-width: 1px; box-shadow: 0 2px 6px rgba(20,28,43,.05); }
+  .sys-page .sys small { display: inline; font-size: 15.2px; margin-left: 8px; }
+  .sys-page .sys .k, .sys-page .sys .fin { font-size: 17.5px; }
   .sys-page .sys .k { background: var(--navy); }
   .sys-page .sys .ok { background: #fff8ec; }
   .sys-page .sys .fin { background: #eef8f2; }
-  .sys-page .f .n { width: 100%; display: block; padding-inline: 4px; }
-  .sys-page .a { height: 17px; }
-  .sys-page .t { height: 8px; margin-bottom: -8px; }
-  .sys-page .f { padding: 23px 0 9px; }
-  .sys-page .f::before { top: 7px; }
-  .sys-page .f .n::before { top: -16px; height: 12px; }
-  .sys-page .bas { display: grid; grid-template-columns: 800px 652px; gap: 40px; margin-top: 20px; }
-  .sys-page .bas .n:not(.k) { padding-block: 6px 7px; }
-  .sys-page .bas .k { width: 410px; }
-  .sys-page .bas .f small { display: block; margin: 0; font-size: 14.4px; }
-  .sys-page .bas .f { gap: 12px; --e: calc((100% - (var(--c) - 1) * 12px) / var(--c) / 2); }
-  .sys-page .sys h3 { font-size: 18px; text-align: center; margin: 0 auto 7px; }
+  .sys-page .f .n { width: 100%; padding-inline: 4px; }
+  .sys-page .sys .f small { display: block; margin: 0; }
+  .sys-page .a { height: 25px; }
+  .sys-page .f + .a { height: 18px; }
+  .sys-page .t { height: 11px; margin-bottom: -11px; }
+  .sys-page .f { gap: 18px; --e: calc((100% - (var(--c) - 1) * 18px) / var(--c) / 2); padding: 28px 0 10px; }
+  .sys-page .bas { display: grid; grid-template-columns: 650px 440px; gap: 30px; margin-top: 30px; }
+  .sys-page .bas .k { width: 390px; }
+  .sys-page .bas .f { gap: 10px; --e: calc((100% - (var(--c) - 1) * 10px) / var(--c) / 2); }
+  .sys-page .bas .f .n { font-size: 15.4px; white-space: normal; }
+  .sys-page .bas .f small { font-size: 14.2px; }
+  .sys-page .sys h3 { font-size: 17px; text-align: center; margin: 0 auto 8px; }
 }
 @media (max-width: 960px) {
   .offer, .rg { grid-template-columns: minmax(0, 1fr); }
