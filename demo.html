@@ -243,8 +243,6 @@ summary { cursor: pointer; color: var(--muted); font-size: 15px; }
 .pick button.on { background: var(--navy); color: #fff; }
 
 /* L'équipe modifie : boutons + contenu offert (lead magnet) */
-.from { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0 18px; font-size: 15px; color: var(--muted); }
-.from span { background: var(--paper); color: var(--ink); border-radius: 99px; padding: 6px 12px; font-size: 14.5px; }
 .cap .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13px; margin-right: 8px; letter-spacing: 0; }
 .cap .n.t { background: var(--gold); color: var(--navy); }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; font-size: 14.5px; color: var(--muted); }
@@ -278,7 +276,44 @@ summary { cursor: pointer; color: var(--muted); font-size: 15px; }
 #reponses[hidden], #premier[hidden] { display: none; }
 /* Pilier 3 : on ne montre que le message et la conversation */
 .only-msg .duo, .only-msg #wait, .only-msg #res, .only-msg main > h1, .only-msg main > .lead { display: none !important; }
-.only-msg main { padding-top: 24px; }
+/* Messages d'exemple : colonne étroite au milieu de l'écran, textes plus petits */
+.only-msg main { padding-top: 18px; }
+@media (min-width: 900px) {
+  .only-msg main { display: grid; grid-template-columns: 350px minmax(0, 620px); justify-content: center; align-items: start; column-gap: 18px; }
+  .only-msg main > * { grid-column: 2; }
+  .only-msg #formu { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 18px; }
+}
+#formu { display: none; } .only-msg #formu { display: block; }
+#formu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+#formu li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 9px; padding: 6px 9px; border-radius: 10px; background: var(--fc); border: 1.5px solid transparent; }
+#formu li b { font-size: 12.5px; line-height: 20px; } #formu li > span { grid-column: 2; margin-top: 3px; padding: 5px 8px; background: #fff; border-radius: 7px; font-size: 12.5px; line-height: 1.4; color: #3d4757; }
+#formu li > .ch { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; background: none; } #formu .ch u { text-decoration: none; background: #fff; border-radius: 99px; padding: 2px 9px; font-size: 12px; color: #8a93a3; } #formu .ch u:first-child { background: var(--fd); color: #fff; font-weight: 600; }
+#formu .suite { margin: 10px 0 0; padding: 9px 11px; border: 1.5px dashed var(--line); border-radius: 10px; font-size: 12px; line-height: 1.45; color: var(--muted); } #formu .suite b { color: var(--ink); }
+[data-f="1"] { --fc: #fdebcf; --fd: #a05f0a; } [data-f="2"] { --fc: #dfe8f8; --fd: #2c4f8a; } [data-f="3"] { --fc: #ece3f8; --fd: #6a45a0; }
+[data-f="4"] { --fc: #fbe0dd; --fd: #ad3c30; } [data-f="5"] { --fc: #dcf1e5; --fd: #23764a; }
+[data-f="6"] { --fc: #d9f0f3; --fd: #17717f; }
+i[data-f], #formu li > i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fd); color: #fff; font: 700 11.5px/1 var(--body); letter-spacing: 0; }
+.nums { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; font-style: normal; } .pf { margin-left: 7px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+mark[data-f] { background: var(--fc); color: inherit; border-bottom: 2px solid var(--fd); border-radius: 3px; padding: 0 2px; }
+#formu li, mark[data-f], i[data-f] { transition: box-shadow .15s; } #formu li.lit { border-color: var(--fd); } mark.lit, i.lit { box-shadow: 0 0 0 2px var(--fd); }
+.only-msg main > .card { padding: 16px 20px; margin-bottom: 14px; border-radius: 14px; }
+.only-msg main h2 { font-size: 20px; margin-bottom: 6px; }
+.only-msg .sub { font-size: 13.5px; line-height: 1.45; margin-bottom: 12px; }
+.only-msg .ex { font-size: 10px; padding: 2px 8px; margin-left: 5px; }
+.only-msg .cap { font-size: 11px; margin-bottom: 6px; }
+.only-msg .msg { grid-template-columns: minmax(0, 1fr); }
+.only-msg .bubble { font-size: 14px; line-height: 1.45; padding: 10px 13px; min-height: 0; border-radius: 12px; }
+.only-msg .tools { font-size: 12px; gap: 5px; margin: 8px 0 0; }
+.only-msg .tools button { font-size: 12px; padding: 4px 9px; }
+.only-msg .src, .only-msg .src b { font-size: 11px; }
+.only-msg .pick button { font-size: 12.5px; padding: 4px 10px; }
+.only-msg .att { font-size: 13px; padding: 7px 11px; margin-top: 7px; }
+.only-msg .chat { gap: 8px; max-width: none; }
+.only-msg .chat .line { font-size: 14px; line-height: 1.45; padding: 8px 12px; }
+.only-msg .chat small { font-size: 10.5px; }
+.pj { display: flex; flex-direction: column; gap: 1px; margin-top: 7px; padding: 8px 12px; background: var(--fc); border: 1.5px solid var(--fd); border-radius: 10px; font-size: 13px; } .pj > span { font-size: 12px; color: var(--fd); } .pj.lit { box-shadow: 0 0 0 2px var(--fd); }
+.only-msg .booked, .only-msg .booked span { font-size: 13.5px; } .only-msg .booked { padding: 9px 14px; }
+.only-msg .book { padding: 8px 13px; margin-top: 7px; } .only-msg .note { font-size: 12.5px; } .only-msg .who { font-size: 11px; }
 .book { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 16px; max-width: 340px; }
 .book > span:last-child { font-size: 13.5px; color: #c9d5ec; }
 .booked { justify-self: center; display: flex; flex-direction: column; gap: 2px; background: #e3f3e9; border: 1px solid #b9dfc8; border-radius: 14px; padding: 14px 18px; text-align: center; margin-top: 6px; }
@@ -419,38 +454,45 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   </div>
 
   <!-- 4. Le message -->
+  <section class="card" id="formu">
+    <h2>Votre formulaire <span class="ex">Aperçu</span></h2>
+    <p class="sub">Version courte, avec des exemples. Le vrai va beaucoup plus loin.</p>
+    <ol>
+      <li data-f="1"><i>1</i><b>Ce que vous vendez, en une phrase</b><span id="fOffre">Je gère les devis et les relances des petites boîtes du bâtiment, pour que le patron n'y passe plus ses soirées.</span></li>
+      <li data-f="2"><i>2</i><b>Le ton de vos messages</b><span class="ch"><u>✓ Professionnel et chaleureux</u><u>Direct</u></span></li>
+      <li data-f="3"><i>3</i><b>Un message qui a bien marché</b><span id="fMsg">Bonjour Julien, j'ai vu les photos de votre chantier à Tours. Vous êtes combien dans l'équipe maintenant ?</span></li>
+      <li data-f="4"><i>4</i><b>Ce que vos clients vous disent souvent</b><span id="fProb">« Je fais mes devis le soir, après les chantiers. »<br>« J'oublie de relancer les factures. »</span></li>
+      <li data-f="5"><i>5</i><b>Ce que votre expérience vous a appris</b><span id="fExp">Tout seul, ça passe. Dès qu'ils ont 3 ou 4 gars, la paperasse déborde sur les soirées.</span></li>
+      <li data-f="6"><i>6</i><b>Vos 2 ressources à offrir</b><span id="fRes">📄 Guide PDF : Relancer ses factures sans y passer ses soirées<br>🎥 Vidéo : Un devis propre en 10 minutes</span></li>
+    </ol>
+    <p class="suite"><b>Et aussi dans le vrai :</b> vos clients idéaux, les objections, vos résultats, vos prix…</p>
+  </section>
   <section class="card" id="premier" hidden>
     <h2>Radar propose, l'équipe modifie <span class="ex" id="exTag">Exemple</span></h2>
-    <div class="from"><b style="color:var(--ink)">Tout vient de votre formulaire :</b> <span>Votre offre</span><span>Votre ton</span><span>Vos messages qui marchent</span><span>Les problèmes de vos clients</span><span>Votre expérience du métier</span> + le profil du prospect</div>
     <div class="pick" id="pick"></div>
     <div class="msg">
-      <div><div class="cap"><span class="n">1</span>Radar propose le premier message</div><div class="bubble r" id="msgRobot"></div></div>
-      <div><div class="cap"><span class="n t">2</span>Un membre de l'équipe le modifie</div><div class="tools"><button type="button" class="edit" data-edit="msgHuman">✏️ Modifier le message</button></div>
-        <div class="tools"><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="msgHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="msgHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="msgHuman">⭐ Étude de cas</button></div>
-        <div class="bubble h" id="msgHuman" contenteditable="true" spellcheck="true" lang="fr"></div>
+      <div><div class="cap">Le premier message <em class="nums"><i data-f="2">2</i><i data-f="3">3</i></em><span class="pf">+ le profil du prospect</span></div>        <div class="bubble h" id="msgHuman" contenteditable="true" spellcheck="true" lang="fr"></div>
         <div class="att" id="att-msgHuman" hidden></div>
-        <div class="src">📋 L'équipe se base aussi sur votre formulaire : <b>Votre ton</b><b>Vos messages qui marchent</b></div>
+        <div class="tools"><button type="button" class="edit" data-edit="msgHuman">✏️ Modifier</button><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="msgHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="msgHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="msgHuman">⭐ Étude de cas</button></div>
       </div>
     </div>
   </section>
 
   <!-- 5. Quand il répond -->
   <section class="card" id="reponses" hidden>
-    <span class="who human">Ce que fait l'équipe</span>
-    <h2>Quand un prospect répond <span class="ex">Exemple</span></h2>
-    <p class="sub">Aucune réponse ne part sans être relue : Radar propose, et l'équipe vérifie que tout se passe correctement. On garde le contrôle sur chaque message. Dès qu'un prospect est intéressé, il reçoit votre lien de rendez-vous et réserve directement dans votre agenda.</p>
+    <h2>Quand un prospect répond</h2>
+    <p class="sub">Dès qu'un prospect est intéressé, il reçoit votre lien et réserve directement dans votre agenda.</p>
     <div class="chat">
       <div class="line p"><small>Le prospect</small><span id="cvP1">Oui, un des deux est resté ! Par contre la gestion, je la fais le soir, je n'ai plus le temps en journée.</span></div>
-      <div class="line r"><small>Proposé par Radar</small><span id="cvRobot">Un des deux est resté, tant mieux. Quand l'équipe grandit, la gestion finit souvent le soir. C'est comme ça depuis longtemps ?</span><div class="src">📋 D'après votre formulaire : <b>Les problèmes de vos clients</b><b>Votre expérience du métier</b></div></div>
-      <div class="line h"><small>Modifié par un membre de l'équipe</small><div class="tools"><button type="button" class="edit" data-edit="cvHuman">✏️ Modifier le message</button></div>
-        <div class="tools"><span>Ajouter un de vos contenus :</span><button type="button" data-res="guide" data-for="cvHuman">📄 Guide PDF</button><button type="button" data-res="video" data-for="cvHuman">🎥 Vidéo</button><button type="button" data-res="cas" data-for="cvHuman">⭐ Étude de cas</button></div>
-        <span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Tant mieux pour celui qui est resté. La gestion le soir, on voit ça souvent quand l'équipe grandit. C'est quoi qui vous prend le plus de temps ?</span>
-        <div class="att" id="att-cvHuman" hidden></div>
-        <div class="src">📋 L'équipe se base aussi sur votre formulaire : <b>Les problèmes de vos clients</b><b>Votre expérience du métier</b></div></div>
-      <div class="line p"><small>Le prospect</small><span id="cvP2">Surtout les devis et les relances. Vous faites quoi exactement ?</span></div>
-      <div class="line h"><small>Envoyé</small><span id="cvOffre">Justement, on reprend cette partie pour les dirigeants qui la font le soir. Ça vous dirait qu'on en parle 30 minutes ?</span><div class="src">📋 D'après votre formulaire : <b>Votre offre</b></div></div>
+      <div class="line h"><small>Notre réponse <em class="nums"><i data-f="4">4</i><i data-f="5">5</i></em></small><span id="cvHuman" class="edit-in" contenteditable="true" spellcheck="true" lang="fr">Tant mieux pour celui qui est resté. <mark data-f="4">La gestion le soir</mark>, on voit ça souvent <mark data-f="5">quand l'équipe grandit</mark>. C'est quoi qui vous prend le plus de temps ?</span>
+        <div class="att" id="att-cvHuman" hidden></div></div>
+      <div class="line p"><small>Le prospect</small><span id="cvP2">Surtout les devis et les relances.</span></div>
+      <div class="line h"><small>Notre réponse <em class="nums"><i data-f="6">6</i></em></small><span id="cvGuide">Les relances, c'est souvent ce qui passe en dernier. J'ai un guide là-dessus, je vous le mets ici si ça peut vous aider.</span>
+        <span class="pj" data-f="6"><b>📄 <span id="cvPj">Relancer ses factures sans y passer ses soirées</span></b><span>Votre guide PDF, offert au prospect</span></span></div>
+      <div class="line p"><small>Le prospect</small>Merci, je regarde ça ce soir. Vous faites quoi exactement ?</div>
+      <div class="line h"><small>Notre réponse <em class="nums"><i data-f="1">1</i></em></small><span id="cvOffre">Justement, <mark data-f="1">on reprend cette partie</mark> pour les dirigeants qui la font le soir. Ça vous dirait qu'on en parle 30 minutes ?</span></div>
       <div class="line p"><small>Le prospect</small>Oui, pourquoi pas.</div>
-      <div class="line h"><small>Envoyé</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
+      <div class="line h"><small>Notre réponse</small>Parfait ! Voici mon agenda, choisissez le créneau qui vous arrange :
         <span class="book"><b>📅 Réserver 30 min avec <span class="me">vous</span></b><span>Votre lien de rendez-vous</span></span></div>
       <div class="booked"><b>✅ Nouveau rendez-vous dans votre agenda</b><span><span id="cvWho">Claire D.</span> · mardi, 10 h 00 à 10 h 30</span><span>Vous recevez la fiche sur le prospect pour préparer l'appel.</span></div>
     </div>
@@ -490,10 +532,15 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     // Même méthode que le vrai robot : on reprend ses mots, on creuse, et on parle de l'offre seulement quand il la demande.
     var offre = $("offre").value.trim().replace(/[.\s]+$/, "");
     $("cvP1").textContent = "Ça fait quelques années maintenant. Le plus dur, c'est de trouver le temps pour tout.";
-    $("cvRobot").textContent = "Quelques années, ça commence à compter. Quand tout passe par le dirigeant, c'est le temps qui manque en premier. Vous arrivez à déléguer un peu ?";
-    $("cvHuman").textContent = "Quand tout passe par vous, c'est le temps qui manque en premier. C'est quoi qui vous en prend le plus ?";
-    $("cvP2").textContent = "Un peu tout, à vrai dire. Vous faites quoi exactement ?";
-    $("cvOffre").textContent = "En deux mots : " + (offre || "j'accompagne des dirigeants dans votre situation") + ". Ça vous dirait qu'on en parle 30 minutes ?";
+    $("fProb").innerHTML = "« Je n'ai jamais le temps. »<br>« Si je ne le fais pas, personne ne le fait. »";
+    $("fExp").textContent = "Au début, le dirigeant fait tout. Le jour où tout passe par lui, il n'a plus une minute.";
+    $("fMsg").textContent = "Bonjour Julien, ça fait longtemps que vous êtes à votre compte ?";
+    $("fOffre").textContent = offre ? offre.charAt(0).toUpperCase() + offre.slice(1) + "." : "J'accompagne des dirigeants qui n'ont plus le temps de tout faire.";
+    $("cvHuman").innerHTML = "<mark data-f='5'>Quand tout passe par vous</mark>, <mark data-f='4'>c'est le temps qui manque</mark> en premier. C'est quoi qui vous en prend le plus ?";
+    $("cvP2").textContent = "Un peu tout, à vrai dire.";
+    $("cvGuide").textContent = "C'est souvent la réponse qu'on me donne. J'ai un guide là-dessus, je vous le mets ici si ça peut vous aider.";
+    $("cvPj").textContent = "Dirigeant, reprendre 5 heures par semaine"; $("fRes").innerHTML = "📄 Guide PDF : Dirigeant, reprendre 5 heures par semaine<br>🎥 Vidéo : Déléguer sans tout recontrôler";
+    $("cvOffre").innerHTML = "En deux mots : <mark data-f='1'>" + esc(offre || "j'accompagne des dirigeants dans votre situation") + "</mark>. Ça vous dirait qu'on en parle 30 minutes ?";
     $("cvWho").textContent = p.name;
     $("cvNote").textContent = "Exemple construit avec " + p.name + ", trouvé dans la recherche. Ses réponses sont imaginées.";
   }
@@ -744,8 +791,8 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   // Sans recherche lancée : un prospect inventé, signalé par « Exemple ».
   function renderExample() {
     if ($("msgHuman").dataset.for) return;
-    var txt = "Claire, votre post sur vos deux alternants m'a parlé. Ils sont restés chez vous après ?";
-    $("msgRobot").innerText = txt; $("msgHuman").innerText = txt; $("msgHuman").dataset.for = "exemple";
+    var txt = "Claire, votre post sur vos deux alternants m'a parlé. Ils sont restés chez vous après\u00a0?";
+    $("msgHuman").innerText = txt; $("msgHuman").dataset.for = "exemple";
   }
 
   // Contenu offert (lead magnet) : une phrase dans le message + la pièce jointe dessous. Un seul à la fois.
@@ -782,7 +829,7 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
     $("pick").innerHTML = withOpen.map(function (p) { return '<button data-pick="' + p.id + '" class="' + (p.id === chosen ? "on" : "") + '">' + esc(p.name) + '</button>'; }).join("");
     var p = data.people.filter(function (x) { return x.id === chosen; })[0];
     var txt = p ? fullMsg(p, p.opening) : "";
-    $("msgRobot").innerText = txt;
+    
     fillConversation();
     if (!$("msgHuman").dataset.for || $("msgHuman").dataset.for !== String(chosen)) { clearRes("msgHuman"); $("msgHuman").innerText = txt; $("msgHuman").dataset.for = String(chosen); }
   }
@@ -816,6 +863,11 @@ footer { color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
   function meName() { var v = $("prenom").value.trim(); document.querySelectorAll(".me").forEach(function (s) { s.textContent = v || "vous"; }); }
   $("prenom").addEventListener("input", meName); meName();
   drawZones();
+  // Survol d'un numéro ou d'un passage : on éclaire la réponse du formulaire et tout ce qui en vient.
+  document.addEventListener("mouseover", function (e) {
+    var n = e.target.closest && e.target.closest("[data-f]"), f = n && n.dataset.f;
+    document.querySelectorAll("[data-f]").forEach(function (x) { x.classList.toggle("lit", x.dataset.f === f); });
+  });
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (t.dataset.edit) editMsg(t.dataset.edit);
