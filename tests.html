@@ -41,7 +41,9 @@ h1 { font: 800 clamp(22px, 2.6vw, 28px)/1.15 var(--display); margin: 0; }
 .m { border: 2px solid var(--line); border-radius: 14px; padding: 13px 14px; transition: border-color .4s, background .4s, opacity .4s; display: flex; flex-direction: column; }
 .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14.5px; }
 .pill { font: 700 11.5px var(--body); padding: 3px 9px; border-radius: 99px; white-space: nowrap; background: var(--sky); color: var(--navy); }
-.bulle { background: var(--sky); border-radius: 4px 14px 14px 14px; padding: 10px 13px; font-size: 14.5px; line-height: 1.45; margin: 10px 0 12px; flex: 1; min-height: 84px; }
+.ctx { background: var(--paper); border-left: 4px solid var(--navy-2); border-radius: 4px 12px 12px 4px; padding: 9px 13px; font-size: 14px; margin-bottom: 12px; } .ctx b { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--navy-2); }
+.bulles { flex: 1; min-height: 88px; margin: 10px 0 12px; }
+.bulle { background: var(--sky); border-radius: 4px 14px 14px 14px; padding: 9px 13px; font-size: 14.5px; line-height: 1.45; width: fit-content; } .bulle + .bulle { margin-top: 6px; }
 .big { font: 800 34px/1 var(--display); color: var(--navy); } .big small { font: 500 13.5px var(--body); color: var(--muted); margin-left: 5px; }
 .bar { height: 9px; background: var(--paper); border-radius: 99px; margin: 9px 0 8px; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 99px; background: var(--navy-2); }
 .fun { font-size: 12.5px; color: var(--muted); } .fun b { color: var(--ink); }
@@ -57,7 +59,7 @@ h1 { font: 800 clamp(22px, 2.6vw, 28px)/1.15 var(--display); margin: 0; }
 .c.stop .hd span b { text-decoration: line-through; } .c.stop em { color: var(--drop); } .c.new em { color: #a05f0a; } .c.new .bar i { background: var(--gold); }
 svg { display: block; width: 100%; height: auto; } svg text { font-family: var(--body); }
 @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 620px) { .duel { grid-template-columns: minmax(0, 1fr); } .bulle { min-height: 0; } .dec { flex-direction: column; align-items: flex-start; gap: 3px; } }
+@media (max-width: 620px) { .duel { grid-template-columns: minmax(0, 1fr); } .bulles { min-height: 0; } .dec { flex-direction: column; align-items: flex-start; gap: 3px; } }
 </style>
 <script>if (new URLSearchParams(location.search).get("embed") === "1" && window.parent !== window) document.documentElement.classList.add("embed");</script>
 </head>
@@ -71,7 +73,7 @@ svg { display: block; width: 100%; height: auto; } svg text { font-family: var(-
 <main class="wrap">
   <div class="head"><h1>Chaque semaine, on améliore vos messages <span class="ex">Exemple</span></h1><div class="weeks" id="weeks"></div></div>
   <div class="cols" id="cols">
-    <section class="card"><h2>Le duel de messages</h2><p class="sub" id="quoi"></p><div class="duel" id="duel"></div><div class="dec"><b>On décide</b><span id="dec"></span></div></section>
+    <section class="card"><h2>Le duel de messages</h2><p class="sub" id="quoi"></p><div class="ctx" id="ctx"></div><div class="duel" id="duel"></div><div class="dec"><b>On décide</b><span id="dec"></span></div></section>
     <div class="side">
       <section class="card"><h2>Les cibles</h2><p class="sub">Qui accepte l'invitation ?</p><div id="cibles"></div></section>
       <section class="card"><h2>Taux de réponse</h2><p class="sub">Prospects qui répondent, par semaine</p><div id="courbe"></div></section>
@@ -81,35 +83,41 @@ svg { display: block; width: 100%; height: auto; } svg text { font-family: var(-
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  // Les 3 duels vraiment menés dans une campagne : message 1 (humain ou direct), message 2 (question ou document), message 3 (nouvelles ou « vous connaissez quelqu'un »).
-  var D1 = { q: "Le premier message", o: "faire connaissance, ou aller droit au but ?",
-    A: ["Approche humaine", "Julien, chez vous, c'est plutôt de la rénovation ou du neuf ?"],
-    B: ["Approche directe", "Julien, si on pouvait vous aider à ne plus faire vos devis et vos relances le soir, seriez-vous ouvert à un court échange ?"] };
-  var D2 = { q: "Le 2e message, 3 jours après", o: "poser une question, ou offrir un guide ?",
-    A: ["Une question sur son quotidien", "Julien, les devis à faire le soir après les chantiers, ça vous arrive aussi ?"],
-    B: ["Un document offert", "Julien, on a un guide pour relancer ses factures sans y passer ses soirées. Je vous l'envoie ?"] };
-  var D3 = { q: "Le 3e message, 4 jours après", o: "prendre des nouvelles, ou demander s'il connaît quelqu'un ?",
-    A: ["Prendre des nouvelles", "Julien, comment ça se passe sur vos chantiers en ce moment ?"],
-    B: ["Demander un contact", "Julien, vous connaissez quelqu'un dans le bâtiment qui fait encore toute sa paperasse le soir ?"] };
-  // Total depuis le début du duel : e = envoyés, r = réponses, v = rendez-vous. On décide à partir de 50 envois par message, sur les rendez-vous d'abord.
+  // Les vrais tests menés par Agendo : message 1 (à partir de son post ou direct), message 2 (question ou document), réponse (un bloc ou 2 petits messages).
+  // ctx = ce que le prospect a écrit juste avant ; un tableau de textes = plusieurs bulles.
+  var U = ["envoyés", "réponses", "répondent"];
+  var D1 = { q: "Le premier message", o: "partir de son post, ou aller droit au but ?", u: U,
+    ctx: ["Le post de Julien", "Nos deux alternants terminent leur formation ce mois-ci. Deux ans sur les chantiers avec nous, ça passe vite."],
+    A: ["À partir de son post", ["Julien, votre post sur vos deux alternants m'a parlé. Ils sont restés chez vous après ?"]],
+    B: ["Approche directe", ["Julien, si on pouvait vous aider à ne plus faire vos devis le soir, seriez-vous ouvert à un court échange ?"]] };
+  var D2 = { q: "Le 2e message", o: "poser une question, ou offrir un guide ?", u: U,
+    ctx: ["3 jours après", "Julien n'a pas répondu au premier message."],
+    A: ["Une question", ["Julien, les devis à faire le soir après les chantiers, ça vous arrive aussi ?"]],
+    B: ["Un guide offert", ["Julien, on a un guide pour relancer ses factures sans y passer ses soirées. Je vous l'envoie ?"]] };
+  var D3 = { q: "Nos réponses", o: "un seul message, ou 2 petits ?", u: ["échanges", "continuent", "continuent la discussion"],
+    ctx: ["Julien répond", "Oui, un des deux est resté ! Par contre la gestion, je la fais le soir."],
+    A: ["Un seul message", ["Tant mieux pour celui qui est resté. Et le soir, c'est quoi qui vous prend le plus de temps, les devis ou les relances ?"]],
+    B: ["2 petits messages", ["Tant mieux pour celui qui est resté.", "Et le soir, c'est quoi qui vous prend le plus de temps, les devis ou les relances ?"]] };
+  // Total depuis le début du duel : e = envoyés (ou conversations), r = réponses, v = rendez-vous.
   function m(e, r, v, st) { return { e: e, r: r, v: v, st: st }; }
   function c(n, v, i, a, st) { return { n: n, v: v, i: i, a: a, st: st }; }
   var S = [
     { d: D1, duel: [m(25, 8, 1, ""), m(24, 4, 0, "")], taux: 24,
       cib: [c("Gérants, rénovation", "Lyon", 42, 20, ""), c("Gérants, menuiserie", "Grenoble", 42, 18, ""), c("Chefs de chantier", "Paris", 41, 11, "")],
-      dec: "A est devant, mais c'est trop tôt. On attend 50 envois par message pour décider." },
+      dec: "A est devant, mais c'est trop tôt. On attend d'avoir plus d'envois pour décider." },
     { d: D1, avant: 0, duel: [m(52, 16, 2, "win"), m(50, 9, 0, "stop")], taux: 25,
       cib: [c("Gérants, rénovation", "Lyon", 84, 41, ""), c("Gérants, menuiserie", "Grenoble", 84, 38, ""), c("Chefs de chantier", "Paris", 82, 23, "stop")],
-      dec: "On garde A : plus de réponses, et surtout plus de rendez-vous. Paris accepte peu, on change de cible." },
+      dec: "On garde A : partir de son post amène plus de rendez-vous. Paris accepte peu, on change de cible." },
     { d: D2, duel: [m(50, 7, 0, "stop"), m(50, 11, 2, "win")], taux: 33,
       cib: [c("Gérants, rénovation", "Lyon", 42, 20, ""), c("Gérants, menuiserie", "Grenoble", 42, 18, ""), c("Gérants, électricité", "Bordeaux", 41, 17, "new")],
       dec: "On garde B : offrir un guide marche mieux que poser une question." },
-    { d: D3, duel: [m(50, 5, 0, "stop"), m(50, 8, 1, "win")], taux: 38, avantCib: 2,
+    { d: D3, duel: [m(30, 13, 1, "stop"), m(32, 21, 4, "win")], taux: 38, avantCib: 2,
       cib: [c("Gérants, rénovation", "Lyon", 84, 40, ""), c("Gérants, menuiserie", "Grenoble", 84, 37, ""), c("Gérants, électricité", "Bordeaux", 82, 34, "")],
-      dec: "On garde B. Le mois suivant, on repart des 3 messages gagnants et on en teste de nouveaux." }
+      dec: "On garde B : 2 petits messages, ça fait plus naturel. Le mois suivant, on repart des gagnants et on teste autre chose." }
   ];
   S[1].avantCib = 0;
   var LAB = { "": "En test", win: "✓ Gagnant", stop: "Arrêté" };
+  function esp(t) { return t.replace(/ ([?!])/g, "\u00a0$1"); }
   function pc(x, y) { return y ? Math.round(100 * x / y) : 0; }
   var TAUX = S.map(function (s) { return s.taux; });
   var cur = 0, image = 0;
@@ -123,10 +131,10 @@ svg { display: block; width: 100%; height: auto; } svg text { font-family: var(-
     var s = S[cur], prec = s.avant == null ? null : S[s.avant].duel, base = s.avantCib == null ? null : S[s.avantCib], fin = p >= 1;
     var v = function (x, y) { return Math.round((y || 0) + (x - (y || 0)) * p); };
     $("cols").classList.toggle("att", !fin);
-    $("quoi").innerHTML = "<b>" + s.d.q + "</b> : " + s.d.o; $("dec").textContent = s.dec;
+    $("quoi").innerHTML = "<b>" + s.d.q + "</b> : " + s.d.o; $("ctx").innerHTML = "<b>" + s.d.ctx[0] + "</b>" + esp(s.d.ctx[1]); $("dec").textContent = s.dec;
     $("duel").innerHTML = s.duel.map(function (x, n) {
       var b = prec ? prec[n] : {}, k = n ? "B" : "A", st = fin ? x.st : "", t = Math.round(pc(b.r || 0, b.e) * (1 - p) + pc(x.r, x.e) * p), rv = v(x.v, b.v);
-      return '<div class="m ' + st + '"><div class="hd"><b>' + s.d[k][0] + '</b><span class="pill">' + LAB[st] + '</span></div><span class="fun">Message ' + k + '</span><div class="bulle">' + s.d[k][1].replace(/ ([?!])/g, "\u00a0$1") + '</div><div class="big">' + t + ' %<small>répondent</small></div><div class="bar"><i style="width:' + t * 2.5 + '%"></i></div><div class="fun"><b>' + v(x.e, b.e) + "</b> envoyés → <b>" + v(x.r, b.r) + "</b> réponses → <b>" + rv + "</b> rendez-vous</div></div>";
+      return '<div class="m ' + st + '"><div class="hd"><b>' + s.d[k][0] + '</b><span class="pill">' + LAB[st] + '</span></div><span class="fun">Message ' + k + '</span><div class="bulles">' + s.d[k][1].map(function (b) { return '<div class="bulle">' + esp(b) + "</div>"; }).join("") + '</div><div class="big">' + t + ' %<small>' + s.d.u[2] + '</small></div><div class="bar"><i style="width:' + Math.min(100, t * (s.d === D3 ? 1.4 : 2.5)) + '%"></i></div><div class="fun"><b>' + v(x.e, b.e) + "</b> " + s.d.u[0] + " → <b>" + v(x.r, b.r) + "</b> " + s.d.u[1] + " → <b>" + rv + "</b> rendez-vous</div></div>";
     }).join('<div class="vs">VS</div>');
     $("cibles").innerHTML = s.cib.map(function (x, n) {
       var b = base ? base.cib[n] : null, t = Math.round((b ? pc(b.a, b.i) : 0) * (1 - p) + pc(x.a, x.i) * p), st = fin || x.st === "new" ? x.st : "";
